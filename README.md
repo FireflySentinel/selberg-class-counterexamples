@@ -12,10 +12,10 @@ $$
 
 Selberg conjectured that $C_x(P,P)=\log\log x+O(1)$ for every primitive function $P$ and that $C_x(P,Q)=O(1)$ for distinct primitive functions $P,Q$.
 
-**Theorem.** There are distinct primitive functions $P,Q$ in the Selberg class and a constant $c>0$ such that, for infinitely many $x=2^j$,
+**Theorem.** There are distinct primitive functions $P,Q$ in the Selberg class and a positive constant $c$ such that, for infinitely many $x=2^j$,
 
 $$
-\min\bigl\{C_x(P,P),\ C_x(Q,Q),\ -\operatorname{Re} C_x(P,Q)\bigr\}\ge c\log x.
+\min\bigl\lbrace C_x(P,P),\ C_x(Q,Q),\ -\operatorname{Re} C_x(P,Q)\bigr\rbrace\ge c\log x.
 $$
 
 The proof constructs two entire functions $F_+$ and $F_-$ of degree $101$ with the same functional equation. Both diagonal sums are asymptotic to $(\log 2)^{39}\log x$, and their mixed sum satisfies
