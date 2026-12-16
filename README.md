@@ -1,5 +1,7 @@
 # Counterexamples to Selberg's orthogonality conjectures
 
+[![Lean](https://github.com/FireflySentinel/selberg-orthogonality/actions/workflows/lean.yml/badge.svg)](https://github.com/FireflySentinel/selberg-orthogonality/actions/workflows/lean.yml)
+
 Qiyuan (Alex) Gu
 
 [Paper](paper/selberg.pdf) · [LaTeX source](paper/selberg.tex) · [Zenodo](https://doi.org/10.5281/zenodo.25259392)
@@ -25,3 +27,14 @@ C_x(F_+,F_-)=-C_x(F_+,F_+)+O(1).
 $$
 
 In any primitive factorizations of $F_+$ and $F_-$, one can choose $P$ and $Q$ as in the theorem, one from each factorization.
+
+## Lean formalization
+
+The Lean 4 formalization is in `lean/`. To build it:
+
+```
+cd lean
+lake exe mathlib/cache get && lake build
+```
+
+`lean/SelbergChallenge.lean` states the main results over Mathlib alone.
