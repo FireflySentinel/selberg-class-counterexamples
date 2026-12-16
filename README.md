@@ -14,23 +14,29 @@ $$
 
 Selberg conjectured that $C_x(P,P)=\log\log x+O(1)$ for every primitive function $P$ and that $C_x(P,Q)=O(1)$ for distinct primitive functions $P,Q$.
 
-**Theorem.** There are distinct primitive functions $P,Q$ in the Selberg class and a positive constant $c$ such that, for infinitely many $x=2^j$,
+The paper disproves both assertions in every integer degree $d\ge 7$. At every prime the Euler factor is the reciprocal of a polynomial of degree $d$ with distinct roots on the unit circle.
+
+**Theorem 1.3.** For each integer $k\ge 1$ there is a family of distinct primitive entire functions $G_\zeta$ of degree $d$, indexed by $|\zeta|=1$, with a common functional equation. Every Dirichlet coefficient has absolute value zero or one, and
 
 $$
-\min\bigl\lbrace C_x(P,P),\ C_x(Q,Q),\ -\operatorname{Re} C_x(P,Q)\bigr\rbrace\ge c\log x.
+C_x(G_\zeta,G_\xi)=\frac{\zeta\overline{\xi}}{k}\log\log x+O_{d,k}(1).
 $$
 
-The proof constructs two entire functions $F_+$ and $F_-$ of degree $101$ with the same functional equation. Both diagonal sums are asymptotic to $(\log 2)^{39}\log x$, and their mixed sum satisfies
+For $k=2$, the diagonal sums of $G_1$ and $G_{-1}$ have leading coefficient $1/2$ and their mixed sum has leading coefficient $-1/2$. For $k=1$, every prime coefficient has absolute value one, yet the mixed sum is $-\log\log x+O(1)$.
+
+**Theorem 1.4.** For $m$ distinct primitive functions of degree $d$ with the stated Euler factors, the possible matrices $M$ in
 
 $$
-C_x(F_+,F_-)=-C_x(F_+,F_+)+O(1).
+\bigl(C_x(F_j,F_\ell)\bigr)_{j,\ell=1}^m=M\log\log x+O(1)
 $$
 
-In any primitive factorizations of $F_+$ and $F_-$, one can choose $P$ and $Q$ as in the theorem, one from each factorization.
+form the closed convex hull of the matrices $ww^*$ with $w\in\mathbb C^m$ and $|w_j|\le d$ for all $j$. In particular, every diagonal coefficient in $[0,d^2]$ occurs.
 
 ## Lean formalization
 
-The Lean 4 formalization is in `lean/`. To build it:
+The Lean 4 formalization in [`lean/`](lean/) disproves both conjectures using the construction in version 2 of the paper. The theorem numbers in the Lean files refer to that version.
+
+To build the formalization, run
 
 ```
 cd lean
@@ -39,4 +45,4 @@ lake exe mathlib/cache get && ./fetch-grh-cache.sh && lake build
 
 The primes in short intervals are counted with the Riemann hypothesis, from the `grh-compact` edition of [lsernau/grh-lean](https://github.com/lsernau/grh-lean). `fetch-grh-cache.sh` downloads its compiled files for Linux x86_64. Without this step `lake build` compiles that package from source.
 
-`lean/SelbergChallenge.lean` states the main results over Mathlib alone.
+[`lean/SelbergChallenge.lean`](lean/SelbergChallenge.lean) states the formalized results over Mathlib alone.
