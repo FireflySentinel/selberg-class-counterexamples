@@ -8,8 +8,9 @@ relaxedAutoImplicit = false
 
 [[require]]
 name = "GRH"
-git = "https://github.com/leanprover-community/riemann-hypothesis"
-rev = "686902ae1da717a63faf52d2dc6a50e5722942cd"
+git = "https://github.com/lsernau/grh-lean"
+rev = "72fead102f663d5c7a407964a13dc0cf9d977207"
+subDir = "grh-compact"
 
 [[require]]
 name = "RHPrimeError"
