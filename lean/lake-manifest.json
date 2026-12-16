@@ -15,14 +15,14 @@
    "configFile": "lakefile.lean"
   },
   {
-   "url": "https://github.com/leanprover-community/riemann-hypothesis",
+   "url": "https://github.com/lsernau/grh-lean",
    "type": "git",
-   "subDir": null,
+   "subDir": "grh-compact",
    "scope": "",
-   "rev": "686902ae1da717a63faf52d2dc6a50e5722942cd",
+   "rev": "72fead102f663d5c7a407964a13dc0cf9d977207",
    "name": "GRH",
    "manifestFile": "lake-manifest.json",
-   "inputRev": "686902ae1da717a63faf52d2dc6a50e5722942cd",
+   "inputRev": "72fead102f663d5c7a407964a13dc0cf9d977207",
    "inherited": false,
    "configFile": "lakefile.toml"
   },

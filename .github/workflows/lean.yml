@@ -35,16 +35,9 @@ jobs:
           curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
       - name: Fetch the Mathlib cache
-        # The GRH package has an executable named `cache` as well, so Mathlib's is named in full.
         run: lake exe mathlib/cache get
-      - name: Fetch the cache of the GRH package
-        # Its cache script expects GRH to be the root package, with its dependencies in
-        # `.lake/packages`. They are the same revisions as the ones already fetched here.
-        run: |
-          mkdir -p .lake/packages/GRH/.lake
-          ln -sfn ../.. .lake/packages/GRH/.lake/packages
-          (cd .lake/packages/GRH && ulimit -Sn "$(ulimit -Hn)" && LAKE_CACHE_DIR="$PWD/.lake/cache" python3 scripts/ci-cache-get.py)
-          rm -rf .lake/packages/GRH/.lake/packages .lake/packages/GRH/.lake/cache
+      - name: Fetch the compiled GRH package
+        run: ./fetch-grh-cache.sh
       - name: Build
         run: lake build
       - name: Check axioms of the main theorems

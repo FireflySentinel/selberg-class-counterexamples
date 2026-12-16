@@ -34,7 +34,9 @@ The Lean 4 formalization is in `lean/`. To build it:
 
 ```
 cd lean
-lake exe mathlib/cache get && lake build
+lake exe mathlib/cache get && ./fetch-grh-cache.sh && lake build
 ```
+
+The primes in short intervals are counted with the Riemann hypothesis, from the `grh-compact` edition of [lsernau/grh-lean](https://github.com/lsernau/grh-lean). `fetch-grh-cache.sh` downloads its compiled files for Linux x86_64. Without this step `lake build` compiles that package from source.
 
 `lean/SelbergChallenge.lean` states the main results over Mathlib alone.
