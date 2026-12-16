@@ -1,0 +1,30 @@
+name = "SelbergOrthogonality"
+defaultTargets = ["SelbergOrthogonality", "SelbergChallenge"]
+
+[leanOptions]
+pp.unicode.fun = true
+autoImplicit = false
+relaxedAutoImplicit = false
+
+[[require]]
+name = "GRH"
+git = "https://github.com/leanprover-community/riemann-hypothesis"
+rev = "686902ae1da717a63faf52d2dc6a50e5722942cd"
+
+[[require]]
+name = "RHPrimeError"
+git = "https://github.com/AIOvernight/rh-prime-error"
+rev = "c55887da891944dc9f9cc42de53b2216744e746b"
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "56a005855ea17e0b0958f73ec801ae140b0a1679"
+
+[[lean_lib]]
+name = "SelbergOrthogonality"
+globs = ["SelbergOrthogonality", "SelbergOrthogonality.+"]
+
+[[lean_lib]]
+name = "SelbergChallenge"
+globs = ["SelbergChallenge", "SelbergChallenge.+"]
