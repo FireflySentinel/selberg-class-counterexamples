@@ -7,7 +7,7 @@
 \usepackage{microtype}
 \usepackage{amsmath,amssymb,amsthm,mathtools}
 \usepackage{cite}
-\usepackage{tikz,needspace}
+\usepackage{needspace}
 \usepackage{thm-restate}
 \usepackage[hidelinks,pdfencoding=auto,psdextra]{hyperref}
 \usepackage[nameinlink,noabbrev]{cleveref}
@@ -34,6 +34,13 @@
 \newcommand{\Sel}{\mathcal S}
 \newcommand{\B}{\mathcal B}
 \newcommand{\K}{\mathcal K}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Primes}{\mathcal P}
+\newcommand{\X}{\mathcal X}
+\newcommand{\RF}{\mathcal R}
+\newcommand{\1}{\mathbf 1}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Var}{\operatorname{Var}}
 \newcommand{\R}{\mathbb R}
 \newcommand{\N}{\mathbb N}
 \newcommand{\pair}[3][x]{\langle #2,#3\rangle_{#1}}
@@ -54,7 +61,7 @@
 \maketitle
 
 \begin{abstract}
-Selberg conjectured that $\sum_{p\le x}|a_F(p)|^2/p=\log\log x+O(1)$ for every primitive function $F$ in his class and that the corresponding mixed sum is bounded for distinct primitive functions. We disprove both assertions. We construct two entire functions of degree~$101$ with the same functional equation and opposite coefficients on a sparse set of primes. Their diagonal sums are asymptotic to $(\log 2)^{39}\log x$ and differ from the negative of their mixed sum by $O(1)$. From any primitive factorizations we obtain distinct factors, one from each factorization. For some $c>0$ and infinitely many $x=2^j$ both factors have diagonal sums at least $c\log x$ and their mixed sum has real part at most $-c\log x$. For each $\alpha\ge0$ we also construct a function with diagonal sum $\alpha\log\log x+O(1)$. A degree~$25$ example has abscissa of absolute convergence at most $3/5$.
+Selberg conjectured that the sum of $a_F(p)\overline{a_G(p)}/p$ over primes $p\le x$ is $\log\log x+O(1)$ for $F=G$ and bounded for $F\ne G$ when $F,G$ are primitive functions in his class. We disprove both assertions in every integer degree $d\ge7$. The local factors are reciprocals of polynomials of degree $d$ with distinct roots on the unit circle. Even when all Dirichlet coefficients have absolute value zero or one and every prime coefficient has absolute value one, two distinct primitive functions can have mixed sum $-\log\log x+O(1)$. We characterize the matrices of leading coefficients for any finite number of primitive functions with these local degrees and roots. In particular, the diagonal coefficient ranges over $[0,d^2]$. We impose the functional equation by interpolation at primes and prove primitivity in the full Selberg class by estimating an oscillatory sum.
 \end{abstract}
 
 \section{Introduction}
@@ -65,7 +72,7 @@ For two primitive Dirichlet characters $\chi$ and $\psi$, the sum
 \]
 is $\log\log x+O(1)$ if $\chi=\psi$ and is bounded otherwise. Indeed, $\chi\overline{\psi}$, viewed as a character modulo the least common multiple of the conductors, is principal precisely when $\chi=\psi$. The assertion follows from Mertens~\cite[p.~62, (28)--(29)]{Mer}. In his 1989 Amalfi lecture Selberg proposed that the same estimates hold for primitive functions in a class of Dirichlet series defined by analytic continuation, a functional equation, a Ramanujan bound and an Euler product~\cite{Sel}.
 
-Write $\Sel$ for the Selberg class, whose axioms we recall in \Cref{sec:fourier}. A function $P\in\Sel$ is \emph{primitive} if $P\ne1$ and every factorization $P=GH$ in $\Sel$ has $G=1$ or $H=1$. For $F,G\in\Sel$ with Dirichlet coefficients $a_F(n),a_G(n)$, put
+Write $\Sel$ for the Selberg class, whose axioms we recall in \Cref{sec:products}. A function $P\in\Sel$ is \emph{primitive} if $P\ne1$ and every factorization $P=GH$ in $\Sel$ has $G=1$ or $H=1$. For $F,G\in\Sel$ with Dirichlet coefficients $a_F(n),a_G(n)$, put
 \[
   \pair{F}{G}=\sum_{p\le x}\frac{a_F(p)\overline{a_G(p)}}{p},
 \]
@@ -83,43 +90,65 @@ If $F$ is primitive, then $n_F=1$.
 If $P,Q\in\Sel$ are distinct primitive functions, then $\pair{P}{Q}=O(1)$.
 \end{conjecture}
 
-Kaczorowski and Perelli proved both conjectures in degree one~\cite[Theorem~3 and its corollary]{KP99}. They showed that every function of degree one in $\Sel$ is either the Riemann zeta function or a vertical translate of a Dirichlet $L$-function attached to a primitive nonprincipal character.
+In degree one both conjectures follow from the classification of Kaczorowski and Perelli~\cite[Theorem~3 and its corollary]{KP99}. There is also a close analogue for the standard $L$-functions of unitary cuspidal automorphic representations of $\mathrm{GL}_m$ over $\mathbb Q$. In this setting one compares the representations up to equivalence. Liu, Wang and Ye~\cite{LWY} treated the case of two ranks at most four with at least one representation self-dual. Jiang~\cite[Theorem~8.6]{Jia} proved the general automorphic result.
 
-For standard $L$-functions of unitary cuspidal automorphic representations of $\mathrm{GL}_m$ and $\mathrm{GL}_n$ over $\mathbb Q$, the analogous sum is $\log\log x+O(1)$ for equivalent representations and $O(1)$ otherwise. Liu, Wang and Ye~\cite{LWY} proved this when $m,n\le4$ and at least one representation is self-dual. The general case follows by applying Jiang's theorem~\cite[Theorem~8.6]{Jia} to the first representation and the contragredient of the second.
+The conjectures also concern factorization in $\Sel$. Every nonconstant member is a product of primitive functions~\cite[Corollary~3.3]{CG}. If $F=\prod_i P_i^{e_i}$ with distinct primitive $P_i$, then $a_F(p)=\sum_i e_i a_{P_i}(p)$. The two conjectures would give $n_F=\sum_i e_i^2$ and would recover each multiplicity $e_i$ from the mixed sum with $P_i$. In particular they would imply unique factorization~\cite[Proposition~4.4]{CG}. Murty~\cite[Theorem~3.1]{Mur} used this connection to deduce Artin's holomorphy conjecture from the orthogonality relations.
 
-Every nonconstant member of $\Sel$ admits a factorization into primitive functions~\cite[Corollary~3.3]{CG}. If $F=P_1^{e_1}\dotsm P_h^{e_h}$ with the $P_i$ distinct and primitive, then $a_F(p)=\sum_i e_i a_{P_i}(p)$. Thus the two estimates for primitive functions would give $n_F=\sum_i e_i^2$ and would determine the multiplicity of any primitive $P$ in $F$ from the coefficient of $\log\log x$ in $\pair{F}{P}$. In particular, they would imply uniqueness of factorization~\cite[Proposition~4.4]{CG}. Murty used this connection to deduce Artin's holomorphy conjecture from the orthogonality relations~\cite[Theorem~3.1]{Mur}.
+We show that both conjectures fail even with strong restrictions on the local factors. For an integer $d$ consider functions of degree $d$ with Euler products
+\begin{equation}\label{eq:unit}
+ F(s)=\prod_p\prod_{\nu=1}^{d}(1-\alpha_{p,\nu}p^{-s})^{-1},
+ \qquad |\alpha_{p,\nu}|=1,\qquad
+ \alpha_{p,\nu}\ne\alpha_{p,\mu}\quad(\nu\ne\mu).
+\end{equation}
+Thus the local degree equals the global degree at every prime. Such products are examples of polynomial Euler products in the terminology of Kaczorowski and Perelli~\cite[p.~3 of the preprint]{KPpoly}. Primitivity will always refer to factorization in the whole of $\Sel$.
 
-We disprove \Cref{conj:diag,conj:mixed} separately. The two functions in the next theorem have opposite coefficients on a sparse set of primes. The remaining primes contribute $O(1)$ to each of the three sums.
+Write $p_j$ for the $j$th prime. Our first examples have a particularly simple sequence of absolute values.
 
-\begin{restatable}{theorem}{largeSums}\label{thm:large}
-There are two entire functions $F_+,F_-\in\Sel$ of degree~$101$ with real coefficients and the same functional equation such that, for $\varepsilon,\delta\in\{+1,-1\}$,
+\Needspace{10\baselineskip}
+\begin{restatable}{theorem}{phaseFamily}\label{thm:phase}
+For every pair of integers $d\ge7$ and $k\ge1$ there are pairwise distinct primitive entire functions $G_\zeta\in\Sel$, indexed by $|\zeta|=1$, of degree $d$ with the same functional equation and with Euler products \eqref{eq:unit}. They satisfy
 \[
- \pair{F_\varepsilon}{F_\delta}=\varepsilon\delta\,W(x)+O(1),
- \qquad W(x)=(\log 2)^{39}\log x+\frac{39}{2}(\log 2)^{40}\log\log x .
+ |a_{G_\zeta}(n)|\in\{0,1\}\quad(n\ge1),\qquad
+ |a_{G_\zeta}(p_j)|=\1_{k\mid j},
+ \qquad
+ \pair{G_\zeta}{G_\xi}=\frac{\zeta\bar\xi}{k}\log\log x+O_{d,k}(1).
 \]
-Both functions have Euler products $\prod_p(1+a_{F_\varepsilon}(p)p^{-s})$ converging absolutely on $\Real s\ge1$.
 \end{restatable}
 
-The diagonal sums in \Cref{thm:large} grow faster than $\log\log x$. The fact that $\Real\pair{F_+}{F_-}\to-\infty$ disproves \Cref{conj:mixed} independently of \Cref{conj:diag}. Indeed, factor $F_+$ and $F_-$ into primitive functions and expand the mixed sum. Each common factor contributes a nonnegative diagonal term, and \Cref{conj:mixed} would bound all terms arising from distinct factors. In fact the same pair of primitive factors can violate both conjectures along a common sequence.
-
-\begin{restatable}{theorem}{primitivePair}\label{thm:primitive}
-Factor $F_+$ and $F_-$ from \Cref{thm:large} into primitive functions in any way. There are distinct factors $P$ of $F_+$ and $Q$ of $F_-$ and a constant $c>0$ such that
+For $k=1$ the diagonal sum is exactly $\sum_{p\le x}1/p$, yet the mixed sum of $G_1$ and $G_{-1}$ is $-\log\log x+O(1)$. For $k=2$ the same two choices give
 \[
-  \min\big\{\pair{P}{P},\,\pair{Q}{Q},\,-\Real\pair{P}{Q}\big\}
-     \ge c\log x
+ \begin{pmatrix}
+ \pair{G_1}{G_1}&\pair{G_1}{G_{-1}}\\
+ \pair{G_{-1}}{G_1}&\pair{G_{-1}}{G_{-1}}
+ \end{pmatrix}
+ =\frac12\begin{pmatrix}1&-1\\-1&1\end{pmatrix}\log\log x+O(1).
 \]
-for infinitely many $x=2^j$ with $j\in\N$.
+Thus a single pair disproves both parts of \Cref{conj:diag} as well as \Cref{conj:mixed}.
+
+Which matrices can occur if we impose only \eqref{eq:unit} on the local factors? Since $a_F(p)=\sum_\nu\alpha_{p,\nu}$, each prime contributes a positive multiple of $ww^*$ with $|w_j|\le d$. This elementary restriction gives the complete answer.
+
+\Needspace{9\baselineskip}
+\begin{restatable}{theorem}{matrixRange}\label{thm:range}
+Let $d\ge7$ and $m\ge1$ be integers. A matrix $M$ occurs in
+\begin{equation}\label{eq:range}
+ \big(\pair{F_j}{F_l}\big)_{j,l=1}^{m}=M\log\log x+O(1)
+\end{equation}
+for distinct primitive functions of degree $d$ in $\Sel$ satisfying \eqref{eq:unit} if and only if
+\[
+ M\in \K_{d,m}:=\overline{\operatorname{conv}}\{ww^*:w\in\C^m,\ |w_j|\le d\}.
+\]
+One may take all $F_j$ entire with the same functional equation. For functions with real coefficients the same assertion holds with $w\in\R^m$.
 \end{restatable}
 
-Even a diagonal sum of order $\log\log x$ need not have an integer leading coefficient. For example, \Cref{cor:arbitrary} gives a function with diagonal sum $\tfrac12\log\log x+O(1)$. More generally, for each $\alpha\ge0$ the same construction gives $\alpha\log\log x+O(1)$.
+In particular, all diagonal coefficients in $[0,d^2]$ occur. Two distinct primitive functions with real coefficients can have both diagonal coefficients equal to $d^2$ and mixed coefficient $-d^2$. The endpoints are attained even though $|a_F(p)|<d$ at each prime. Allowing the common degree to vary, we obtain every positive semidefinite Hermitian matrix.
 
-The Euler products in \Cref{thm:large} exhibit a further difference between $\Sel$ and the standard automorphic $L$-functions. Kaczorowski and Perelli~\cite[p.~443, Remark~2]{KPtw} describe the expected local factors as reciprocals of polynomials in $p^{-s}$. At infinitely many primes our factors are the nonconstant polynomials $1\pm(\log p)^{20}p^{-s}$. By uniqueness of Dirichlet coefficients, neither $F_+$ nor $F_-$ can be a finite product of standard automorphic $L$-functions, whose local factors are reciprocal polynomials~\cite[Section~1]{Boo}.
+The functional equation imposes a family of linear identities on all the Dirichlet coefficients, whereas the Euler product determines the coefficients at composite numbers multiplicatively. We begin with an Euler product giving the desired prime sums up to a bounded error. By moving this product onto the test functions in a Fourier summation formula, we can interpolate at primes where we still have freedom to change a coefficient. A contraction argument then gives the functional equation.
 
-The construction starts with the Euler product $\prod_p(1+c_p p^{-s})$. Once we choose the $c_p$, the coefficient at each squarefree integer $n$ is the product of the $c_p$ with $p\mid n$. The functional equation, on the other hand, imposes linear relations on these coefficients. We obtain the relations by evaluating a Gaussian and its Fourier transform at the radii $n^{1/d}/L$. The key step is to recover their difference at every radius from its values at radii indexed by a set of primes. This determines the coefficients at those primes in terms of all the other coefficients. A fixed point then gives the required Euler product.
+Primitivity poses a different problem. The factors of a function in $\Sel$ need not satisfy the restrictions in \eqref{eq:unit}. Instead we bound a smooth oscillatory sum for every nontrivial product in $\Sel$. The interpolation leaves room to prescribe a term in the summation formula which vanishes on the tests for the functional equation but forces this oscillatory sum to exceed the bound for products.
 
-In \Cref{sec:fourier} we prove the interpolation formula and the fixed point lemma. In \Cref{sec:prescribe} we prescribe the coefficients on a sparse set of primes and use the remaining large primes for interpolation, proving \Cref{thm:large}. In \Cref{sec:primitive} we prove \Cref{thm:primitive} and give a rule for choosing the two primitive factors. In Appendix~\ref{sec:bounded} we use an average over one interval to construct a function of degree~$25$ whose Dirichlet series converges absolutely for $\Real s\ge3/5$. The public repository \url{https://github.com/FireflySentinel/selberg-orthogonality} contains a Lean formalization of the proof and the latest version of this manuscript.
+In \Cref{sec:products} we deduce \Cref{thm:range} from a prescription theorem for prime coefficients. In \Cref{sec:primitivity} we prove the bound for products and construct a Fourier invariant function with the required oscillation. In \Cref{sec:local,sec:recovery,sec:fixed} we choose the Euler factors, prove the interpolation formula and solve for the remaining coefficients. We finish the proofs in \Cref{sec:finish}. Appendix~\ref{sec:bounded} gives an example of degree $25$ with \eqref{eq:unit} and abscissa of absolute convergence at most $3/5$. Appendix~\ref{sec:large} gives a second proof of the failure of both conjectures, using prime sums of order $\log x$ and passage to primitive factors. The public repository \url{https://github.com/FireflySentinel/selberg-orthogonality} contains a Lean formalization of the proof and the latest version of this manuscript.
 
-\section{Euler products and radial Fourier transforms}\label{sec:fourier}
+\section{Polynomial Euler products and prime sums}\label{sec:products}
 
 We recall the axioms of the Selberg class in the form of Booker~\cite[Definition~1.1]{Boo}. A Dirichlet series $F(s)=\sum_{n\ge1}a_F(n)n^{-s}$ in the Selberg class converges absolutely for $\Real s>1$, has $a_F(1)=1$ and satisfies $a_F(n)\ll_\eta n^\eta$ for every $\eta>0$. For some integer $m\ge0$, $(s-1)^mF(s)$ extends to an entire function of finite order. The completed function and its functional equation are given by
 \begin{equation}\label{eq:fe}
@@ -135,276 +164,899 @@ where $Q,\lambda_j>0$, $\Real\mu_j\ge0$ and $|\omega|=1$. The degree is $d_F=2\s
 \]
 Here the logarithm tends to zero as $\Real s\to+\infty$.
 
-\subsection{Gaussians and the functional equation}
-
-Fix an odd integer $d=2m+1\ge3$ and a real number $L>1$. For $n\ge1$ and $\tau>0$ put
+The degree is intrinsic. Indeed, for fixed $\sigma>1$, \eqref{eq:fe} and Stirling's formula give
 \[
- r_n=\frac{n^{1/d}}L,\qquad
- g_\tau(r)=e^{-\pi\tau r^2},\qquad
- f_\tau(r)=g_\tau(r)-\tau^{-d/2}g_{1/\tau}(r).
+ |F(1-\sigma+it)|/|F(\sigma+it)|\asymp |t|^{d_F(\sigma-1/2)}
+ \qquad (|t|\to\infty).
 \]
-We identify a function of the radius with the corresponding radial function on $\R^d$. For the Fourier transform with kernel $e^{-2\pi i x\cdot y}$ we have $\widehat g_\tau=\tau^{-d/2}g_{1/\tau}$, so $\widehat f_\tau=-f_\tau$.
+Multiplication of functional equations shows that the degree is additive.
 
-The relation between Fourier invariance of measures on concentric spheres and transformation laws for theta series is described by Alfes, Kiefer and Maz\'a\v{c}~\cite[Theorem~1.4 and Remark~1.5]{AKM}. For our purposes it suffices to impose the transformation law on the Gaussians above.
-
-\begin{lemma}\label{lem:mellin}
-Let $a$ be a real multiplicative function supported on the squarefree integers, with $a(1)=1$, $a(p)\ll_\eta p^\eta$ for every $\eta>0$ and $|a(p)|\le p^\theta$ for some $\theta<1/2$. Suppose that
-\begin{equation}\label{eq:test}
-  \sum_{n\ge1}a(n)f_\tau(r_n)=0\qquad(\tau>0).
+The local factors in \eqref{eq:unit} give
+\begin{equation}\label{eq:localbound}
+ |a_F(p^l)|\le\binom{l+d-1}{d-1},\qquad
+ b_F(p^l)=\frac1l\sum_{\nu=1}^d\alpha_{p,\nu}^{\,l}\quad(l\ge1).
 \end{equation}
-Then
+In particular the logarithmic bound holds with $\theta=0$. Multiplicativity gives the Ramanujan bound, uniformly for fixed $d$. Indeed, for all sufficiently large primes the binomial coefficient is at most $p^{l\eta}$ for every $l$, and at the finitely many smaller primes the ratios to $p^{l\eta}$ are bounded. Thus absolute convergence for $\Real s>1$ is automatic.
+
+\subsection{Prescribing products of prime coefficients}
+
+The families in \Cref{thm:phase,thm:range} will have functional equations of the form
+\begin{equation}\label{eq:completion}
+ \Lambda_F(s)=(L^2/\pi)^{ds/2}\Gamma(ds/2)F(s)
+             =\overline{\Lambda_F(1-\bar s)}
+\end{equation}
+for a positive integer $L$. The following result allows arbitrary changes in the desired coefficients from prime to prime. A common sign at each prime will disappear on taking pairwise products.
+
+\Needspace{10\baselineskip}
+\begin{restatable}{theorem}{prescription}\label{thm:prescription}
+Let $v_1,\ldots,v_m$ be complex functions on the primes with $|v_j(p)|\le1$. There exist pairwise distinct primitive entire functions
 \[
- F(s)=\sum_{n\ge1}a(n)n^{-s}=\prod_p(1+a(p)p^{-s})\qquad(\Real s>1)
+ F_{d,j,t}\in\Sel\qquad
+ (d\in\N,\ d\ge7,\quad 1\le j\le m,\quad t\in\C,\ |t|\le d)
 \]
-extends to an entire function in $\Sel$ of degree $d$. Its completion is
+satisfying \eqref{eq:unit} and \eqref{eq:completion}, with a common $L=L_d$ for each $d$. The coefficients are real if $v_j$ and $t$ are real. For any $F=F_{d,j,t}$ and $G=F_{d',l,u}$, including $d\ne d'$, one has
+\begin{equation}\label{eq:prescription}
+ \sum_p\frac{\big|a_F(p)\overline{a_G(p)}-t\bar u\,v_j(p)\overline{v_l(p)}\big|}{p}<\infty .
+\end{equation}
+\end{restatable}
+
+To deduce \Cref{thm:range} we use Mertens' formula~\cite[p.~52, (13)]{Mer}
+\begin{equation}\label{eq:mertens}
+ \sum_{p\le x}\frac1p=\log\log x+O(1).
+\end{equation}
+
+\matrixRange*
+\begin{proof}
+With $w(p)=(a_{F_j}(p))_{j=1}^m$, the matrix on the left of \eqref{eq:range} divided by $\sum_{p\le x}1/p$ is a convex combination of the matrices $w(p)w(p)^*$. Each coordinate of $w(p)$ has modulus at most $d$. Taking the limit proves necessity.
+
+For sufficiency we choose one vector $w_n$ for each prime $p_n$. Give the Hermitian matrices the real inner product $(A,B)=\operatorname{tr}(AB)$ and let $E_0=0$. Choose $w_n$ in the closed polydisc $|w_j|\le d$ so that
 \[
- \Lambda_F(s)=(L^2/\pi)^{ds/2}\Gamma(ds/2)F(s),
- \qquad \Lambda_F(s)=\Lambda_F(1-s).
+ (E_{n-1},w_nw_n^*-M)\le0,\qquad E_n=E_{n-1}+w_nw_n^*-M .
 \]
+Such a vector exists since the minimum is attained and $M\in\K_{d,m}$. Squaring the norm gives $\norm{E_n}^2\le\norm{E_{n-1}}^2+O_{d,m}(1)$, so $\norm{E_n}\ll\sqrt n$. Partial summation gives convergence of $\sum_n(E_n-E_{n-1})/p_n$. Indeed $\sqrt n/p_n\to0$, and
+\[
+ \sum_n\sqrt n\left(\frac1{p_n}-\frac1{p_{n+1}}\right)<\infty
+\]
+by a second partial summation and $p_n\ge n$. Apply \Cref{thm:prescription} with $v_j(p_n)=(w_n)_j/d$ and take $F_j=F_{d,j,d}$. Equations \eqref{eq:prescription} and \eqref{eq:mertens} give \eqref{eq:range}. The proof with real vectors is identical.
+\end{proof}
+
+If $M=QQ^*$ is any positive semidefinite Hermitian matrix of order $m$, it is the average of the outer products of the columns of $\sqrt m\,Q$. Hence every integer $d\ge7$ with $d\ge\sqrt m\max_{j,l}|Q_{jl}|$ suffices. For real $M$ one may take $Q$ real.
+
+\subsection{Extremal values and failure of an asymptotic formula}
+
+Take $m=1$ and $v_1(p)=1$. In the notation of \Cref{thm:prescription},
+\begin{equation}\label{eq:constant}
+ \pair{F_{d,1,t}}{F_{d',1,u}}=t\bar u\log\log x+O_{d,d'}(1).
+\end{equation}
+The uniformity in $t,u$ will follow from the proof. Taking $t=\sqrt\alpha$ realizes the diagonal coefficient $\alpha$ for $0\le\alpha\le d^2$. The choices $t=d$ and $u=-d$ in the same degree give the simultaneous extreme values stated in the introduction. Taking $d(t)=\max(7,\lceil|t|\rceil)$ gives a single family indexed by all real $t$ with mixed coefficients $tu$.
+
+For some pairs even the normalized sums fail to converge. Let $b_0=0$, $b_n=2^{n^2}$ for $n\ge1$ and $X_n=\exp(\exp b_n)$. Put $v_1(p)=1$ on $(X_{n-1},X_n]$ for odd $n$ and zero elsewhere. Write $W_0(x)=\sum_{p\le x}v_1(p)/p$. At $X_n$ this is $b_n+O(b_{n-1}+1)$ for odd $n$ and $O(b_{n-1}+1)$ for even $n$, by \eqref{eq:mertens}. Set $F_\pm=F_{d,1,\pm d}$. Each of
+\[
+ \pair{F_+}{F_+},\qquad \pair{F_-}{F_-},\qquad -\pair{F_+}{F_-}
+\]
+equals $d^2W_0(x)+O(1)$. All three tend to infinity, and after division by $\log\log x$ each has lower limit $0$ and upper limit $d^2$. Thus even an arbitrary real leading coefficient with error $o(\log\log x)$ need not exist.
+
+\section{An oscillatory sum detecting primitivity}\label{sec:primitivity}
+
+Fix $d\ge7$, an integer $L\ge2$ and a nonnegative, nonzero $\psi\in C_c^\infty((1,2))$. Put
+\begin{equation}\label{eq:phase}
+ r(x)=x^{1/d}/L,\qquad \theta(x)=\pi r(x)^2-\pi d/8,\qquad
+ \phi_X(x)=\psi(x/X)\cos\theta(x).
+\end{equation}
+The scale $T=X^{2/d}/L^2$ is the order of the variation of the phase on the support of $\phi_X$. A nontrivial factorization would give a mean value estimate at height $T$ strong enough to force cancellation in the sum against $\phi_X$.
+
+\Needspace{6\baselineskip}
+\begin{proposition}\label{prop:product}
+If $F\in\Sel$ has degree $d$ and is a product of two nonconstant members of $\Sel$, then
+\[
+ \sum_{n\ge1}a_F(n)\phi_X(n)\ll_{F,L,\psi}X^{1-1/(2d(d-1))}.
+\]
+\end{proposition}
+
+\begin{proof}
+By the degree bound of Conrey and Ghosh~\cite[Theorem~3.1]{CG}, both factors have degree at most $d-1$. Choose
+\[
+ \sigma=1-\frac12\left(\frac1d+\frac1{d-1}\right),\qquad
+ \frac{d-1}{2}<b<\frac1{2(1-\sigma)}.
+\]
+For either factor $G$, of degree $h$, we claim that
+\begin{equation}\label{eq:meansquare}
+ M(T):=\left(\frac1T\int_{-T}^T|G(\sigma+it)|^2\dd t\right)^{1/2}
+ \ll_G 1 \qquad (T\ge2).
+\end{equation}
+We give the details since we use only the axioms for the factors. Absolute convergence on the right, the functional equation and Stirling's formula on the left, and the Phragm\'en--Lindel\"of principle applied after removal of the pole give polynomial growth in fixed vertical strips away from the pole.
+
+Take $N=T^b$ and a smooth weight $W$ equal to one on $(0,1]$ and zero on $[2,\infty)$. Its Mellin transform $\widehat W(w)=\int_0^\infty W(y)y^w\dd y/y$ has a simple pole of residue one at zero and otherwise is entire, with rapid decay in vertical strips. This follows by integrating by parts using $W'$. For $s=\sigma+it$ shift the integral in
+\[
+ \sum_n a_G(n)n^{-s}W(n/N)
+ =\frac1{2\pi i}\int_{(2)} G(s+w)N^w\widehat W(w)\dd w
+\]
+to $\Real w=1-2\sigma$. The residues give $G(s)$ and a possible contribution at $w=1-s$.
+
+The mean square of the sum on the left, with the normalization of \eqref{eq:meansquare}, is bounded. The diagonal terms are summable, and the off-diagonal contribution is
+\[
+ \ll_\eps\frac1T\sum_{m<n\le2N}
+ \frac{(mn)^{-\sigma+\eps}}{\log(n/m)}
+ \ll_\eps\frac{N^{2-2\sigma+2\eps}\log(2N)}T,
+\]
+by splitting at $m=n/2$. This is bounded for sufficiently small $\eps>0$. The possible residue at $1-s$ is
+\[
+ O_{A,G}\big(N^{1-\sigma}(1+\log N)^{O_G(1)}(1+|t|)^{-A}\big)
+\]
+and also has bounded mean square.
+
+On the new line, the functional equation gives
+\[
+ |G(1-\sigma+iu)|\ll_G (1+|u|)^{h(\sigma-1/2)}|G(\sigma+iu)|.
+\]
+For $|\Imag w|\le T$ take the $L^2$ norm in $t$ inside the integral, using $|t+\Imag w|\le2T$. The remaining tail is negligible by polynomial growth and rapid decay. Consequently
+\[
+ M(T)\ll 1+N^{1-2\sigma}T^{h(\sigma-1/2)}M(2T)
+       =1+T^{-(2\sigma-1)(b-h/2)}M(2T).
+\]
+The exponent $(2\sigma-1)(b-h/2)$ is positive. Starting with a polynomial bound for $M(T)$ and iterating this inequality a fixed number of times proves \eqref{eq:meansquare}. Applied to the two factors, Cauchy--Schwarz now gives $\int_{-T}^T|F(\sigma+it)|\dd t\ll_F T$.
+
+Set $T=X^{2/d}/L^2$. For $X$ sufficiently large the Mellin transform of $\phi_X$ satisfies
+\begin{equation}\label{eq:oscdecay}
+ |\widehat\phi_X(\sigma+it)|\ll_{A,d,\psi} X^\sigma T^{-1/2}(1+|t|/T)^{-A}.
+\end{equation}
+In fact, writing $x=Xe^u$ gives phases $tu\pm\pi T e^{2u/d}$ up to additive constants. Their second derivatives have absolute value comparable to $T$ on the support. The part where the first derivative has modulus at most $\sqrt T$ has length $O(T^{-1/2})$. On each side, one integration by parts gives the same bound by monotonicity of the first derivative. For $|t|$ larger than a sufficiently large multiple of $T$, repeated integration by parts gives \eqref{eq:oscdecay}.
+
+Shift the Mellin integral for $\sum_n a_F(n)\phi_X(n)$ from $\Real s=2$ to $\Real s=\sigma$. At $s=1$ the phase has no stationary point, so the possible residue is $O_A(X(1+\log X)^{O_F(1)}T^{-A})$, including derivatives of the transform. On the new line use \eqref{eq:oscdecay} and the mean value bound on $|t|\le T$ and on successive dyadic intervals. The result is $O(X^\sigma\sqrt T)$, as required since $\sigma+1/d=1-1/(2d(d-1))$.
+\end{proof}
+
+\subsection{Fourier transforms and the functional equation}
+
+We now explain how to obtain a larger sum without changing the functional equation. We use $x$ as a continuous index, so that the point $x$ corresponds to radius $r(x)$ in $\R^d$. A radial Schwartz function $f$ in this notation means that $y\mapsto f((L|y|)^d)$ is Schwartz. Let $Rf$ be its Fourier transform in the same coordinates, with kernel $e^{-2\pi i y\cdot z}$. Polar integration gives
+\begin{align}
+ Rf(x)&=\frac{|\mathbb S^{d-1}|}{dL^d}
+    \int_0^\infty\Omega\big((xy)^{1/d}/L^2\big) f(y)\dd y,\label{eq:R}\\
+ \Omega(v)&=\frac{\int_{-1}^1 e^{-2\pi i v u}(1-u^2)^{(d-3)/2}\dd u}
+                  {\int_{-1}^1 (1-u^2)^{(d-3)/2}\dd u}.\notag
+\end{align}
+In particular the kernel is real and symmetric. We use the real-linear involution $\RF f=\overline{Rf}$ on radial Schwartz functions. Write $\mathcal T$ for the space of such functions satisfying $\RF f=-f$.
+
+\Needspace{6\baselineskip}
+\begin{lemma}\label{lem:mellin}
+Suppose a Dirichlet series $F(s)=\sum_n a(n)n^{-s}$ satisfies the coefficient and Euler product axioms of $\Sel$. If
+\begin{equation}\label{eq:test}
+ \Real\sum_{n\ge1}a(n)f(n)=0\qquad(f\in\mathcal T),
+\end{equation}
+then $F$ extends to an entire function in $\Sel$ with \eqref{eq:completion}.
 \end{lemma}
 
 \begin{proof}
-For a given $\eta>0$, $|a(p)|\le p^\eta$ for all sufficiently large $p$, by the hypothesis with $\eta/2$. Each of the remaining primes occurs at most once in a squarefree integer. This proves $a(n)\ll_\eta n^\eta$, hence absolute convergence and the Euler product in the indicated half-plane. The coefficient of $p^{-\nu s}$ in $\log F(s)$ is $(-1)^{\nu-1}a(p)^\nu/\nu$, so the Euler product satisfies the required bound.
-
-Writing out \eqref{eq:test} gives
+Put $h_y(x)=e^{-\pi y r(x)^2}$ and $\Theta(y)=\sum_n a(n)h_y(n)$ for $y>0$. The Gaussian transform is $Rh_y=y^{-d/2}h_{1/y}$. Both $h_y-Rh_y$ and $i(h_y+Rh_y)$ belong to $\mathcal T$. The two tests give the real and imaginary parts, respectively, of
 \[
-  \Theta(t):=\sum_{n\ge1}a(n)e^{-\pi t n^{2/d}/L^2}
-     =t^{-d/2}\Theta(1/t) \qquad(t>0).
+ \Theta(y)=y^{-d/2}\overline{\Theta(1/y)}.
 \]
-For $t\ge1$ the series is $O_{a,L}(e^{-\pi t/(2L^2)})$, by factoring this exponential out of each summand. For $\Real s>1$ we obtain
+For $\Real s>1$, absolute convergence justifies integrating term by term. Splitting at one gives
 \begin{align*}
  (L^2/\pi)^{ds/2}\Gamma(ds/2)F(s)
- &=\int_0^\infty\Theta(t)t^{ds/2}\frac{\dd t}{t}\\
- &=\int_1^\infty\Theta(t)
-       \big(t^{ds/2}+t^{d(1-s)/2}\big)\frac{\dd t}{t}.
+ &=\int_0^\infty\Theta(y)y^{ds/2}\frac{\dd y}y\\
+ &=\int_1^\infty\left(\Theta(y)y^{ds/2}
+                 +\overline{\Theta(y)}y^{d(1-s)/2}\right)\frac{\dd y}y.
 \end{align*}
-In the first integral the sum of the integrals of the absolute values is a constant times $\sum_n|a(n)|n^{-\Real s}$. The last integral defines an entire function invariant under $s\mapsto1-s$. Since the coefficients are real, it satisfies \eqref{eq:fe} with root number one.
-
-For $|s|\le R$ and $R\ge1$, comparison with the real gamma integral bounds the last expression by $\exp(O_{a,L,d}(R\log(2R)))$. Since $1/\Gamma$ is entire of order one and vanishes at zero, multiplication by $(\pi/L^2)^{ds/2}/\Gamma(ds/2)$ gives an entire function of finite order with $F(0)=0$. In particular $F\ne1$.
+For $y\ge1$ one has $\Theta(y)\ll_{F,L}e^{-\pi y/(2L^2)}$ by factoring this exponential out of the sum. The last integral is entire and gives the required symmetry. For $|s|\le R_0$, $R_0\ge1$, comparison with the real gamma integral bounds it by $\exp(O_{F,L,d}(R_0\log(2R_0)))$. Division by the gamma factor preserves finite order since $1/\Gamma$ is entire of order one. In particular $F(0)=0$.
 \end{proof}
 
-\subsection{Interpolation of the Gaussian differences}
+\subsection{A Fourier invariant function}
 
-Let $\B$ be the set of primes at which we are free to change the coefficients. If we can write $f_\tau(r)$ as a linear combination of the $f_\tau(r_p)$ for $p\in\B$, we can cancel the contribution of any given coefficient to \eqref{eq:test}. The same combination must work for every $\tau>0$.
-
-We first approximate a function $f$ by
+The next lemma gives a continuous integral which vanishes on the same tests as \eqref{eq:test} but is large on $\phi_X$. We shall make the Dirichlet coefficients reproduce this integral on $\phi_X$ up to a smaller error. Fix
 \[
- Df(r)=\sum_{p\in\B}d_p(r)f(r_p),
+ \tau=\frac1{100d(d-1)},\qquad \nu=d\tau/2 .
 \]
-where the $d_p$ are real measurable functions and the sum is finite at each $r>0$. To correct the error we use the identity $\widehat f_\tau=-f_\tau$. Let $A_d$ be the surface area of the unit sphere in $\R^d$. Integrating in polar coordinates, with the polar axis in the direction of the Fourier variable, gives for radial Schwartz functions
+
+\Needspace{8\baselineskip}
+\begin{lemma}\label{lem:V}
+There is a real function $V$ on $(0,\infty)$ with $|V(x)|\le x^{-\tau}$ and
 \[
- \widehat f(r)=A_d\int_0^\infty t^{d-1}\Omega_d(rt)f(t)\dd t,\qquad
- \Omega_d(v)=
-   \frac{\int_{-1}^1 e^{-2\pi i v u}(1-u^2)^{m-1}\dd u}
-        {\int_{-1}^1(1-u^2)^{m-1}\dd u}.
-\]
-The kernel $\Omega_d$ is real by symmetry. The error $\widehat f-D\widehat f$ is $\K f$, where
-\begin{equation}\label{eq:kernel}
- \begin{aligned}
- k(r,t)&=A_d t^{d-1}\left(\Omega_d(rt)-\sum_{p\in\B}d_p(r)\Omega_d(r_pt)\right),\\
- \K f(r)&=\int_0^\infty k(r,t)f(t)\dd t.
- \end{aligned}
-\end{equation}
-Thus $\K f_\tau=\widehat f_\tau-D\widehat f_\tau=-f_\tau+Df_\tau$, or equivalently
-\begin{equation}\label{eq:first}
- f_\tau=Df_\tau-\K f_\tau .
-\end{equation}
-We will choose the $d_p$ so that the last term becomes small under iteration.
-
-For a positive nonincreasing continuous weight $w$ on $(0,\infty)$ with $1/w$ of at most polynomial growth at infinity, put $w_n=w(r_n)$ and $\norm{h}_{w,\infty}=\sup_{r>0}|h(r)|/w(r)$. Define
-\begin{equation}\label{eq:weights}
- C_D=\sup_{r>0}\frac{\sum_{p\in\B}|d_p(r)|w_p}{w(r)},\qquad
- \kappa=\sup_{r>0}\frac{\int_0^\infty |k(r,t)|w(t)\dd t}{w(r)}.
-\end{equation}
-Then $\norm{f_\tau}_{w,\infty}<\infty$. If $\kappa<\infty$, every measurable $h$ of finite norm satisfies $\norm{\K h}_{w,\infty}\le\kappa\norm{h}_{w,\infty}$.
-
-\begin{lemma}\label{lem:correction}
-Suppose that $C_D<\infty$ and $\kappa<1$. For each $p\in\B$ let
-\[
- P_p=\sum_{j\ge0}(-\K)^j d_p .
-\]
-Then for $r,\tau>0$ we have
-\begin{equation}\label{eq:exact}
- f_\tau(r)=\sum_{p\in\B}P_p(r)f_\tau(r_p),\qquad
- \sum_{p\in\B}w_p|P_p(r)|\le\frac{C_D}{1-\kappa}w(r).
-\end{equation}
-For $\sum_n |z_n|w_n<\infty$ define $Tz$ by
-\begin{equation}\label{eq:operator}
- (Tz)_p=-\sum_n z_n P_p(r_n)\quad(p\in\B),\qquad (Tz)_n=0\quad(n\notin\B).
-\end{equation}
-Then
-\begin{equation}\label{eq:corrected}
- \sum_n(z+Tz)_n f_\tau(r_n)=0,\qquad
- \sum_{p\in\B}w_p|(Tz)_p|\le\frac{C_D}{1-\kappa}\sum_n w_n|z_n|.
-\end{equation}
-\end{lemma}
-
-\begin{proof}
-For $j\ge0$ we have
-\begin{equation}\label{eq:iterate}
- \sum_{p\in\B} w_p|(\K^j d_p)(r)|\le C_D\kappa^j w(r).
-\end{equation}
-The case $j=0$ follows from the definition of $C_D$. Integrating the bound at $t$ against $|k(r,t)|\dd t$ gives the next case. In particular the defining series for $P_p$ converges absolutely and the bound in \eqref{eq:exact} follows by summation.
-
-Iterating \eqref{eq:first} gives
-\[
- f_\tau(r)=\sum_{p\in\B}\left(\sum_{j=0}^N(-\K)^j d_p\right)(r)f_\tau(r_p)
-                  +\big((-\K)^{N+1}f_\tau\big)(r).
-\]
-The remainder is bounded by $\kappa^{N+1}w(r)\norm{f_\tau}_{w,\infty}$. The estimate \eqref{eq:iterate} justifies the interchanges of sums and integrals and passage to the limit. This proves \eqref{eq:exact}. Multiplying by $z_n$ at $r=r_n$ and summing over $n$ now gives \eqref{eq:corrected}, with absolute convergence by the same bound.
-\end{proof}
-
-The same argument applies to every radial Schwartz function with $\widehat f=-f$. For instance, if $\phi^\circ$ denotes the spherical average of a Schwartz function $\phi$, take $f=\phi^\circ-(\widehat\phi)^\circ$. Spherical averaging commutes with the Fourier transform, and reflection fixes radial functions. Using this $f$ in \eqref{eq:corrected} shows that the measure distributing each mass $(z+Tz)_n$ uniformly on the sphere of radius $r_n$ is Fourier invariant. For spherical averages and radial distributions see Grafakos and Teschl~\cite[Section~3]{GT}.
-
-The series for $P_p$ and its tail starting with $-\K d_p$ give the useful bounds
-\begin{equation}\label{eq:tail}
- \norm{P_p}_{w,\infty}\le\frac{\norm{d_p}_{w,\infty}}{1-\kappa},
+ \Real\int_0^\infty V(x)f(x)\dd x=0\quad(f\in\mathcal T),
  \qquad
- \norm{P_p-d_p}_{w,\infty}\le\frac{\norm{\K d_p}_{w,\infty}}{1-\kappa}.
+ \int_0^\infty V(x)\phi_X(x)\dd x
+   \sim \frac{X^{1-\tau}}2\int_1^2\psi(y)y^{-\tau}\dd y.
+\]
+\end{lemma}
+
+\begin{proof}
+For $0<u<1$ put $z=z(u)=u-i\sqrt{1-u^2}$ and take principal powers. Define
+\[
+ V(x)=\frac{\pi^\nu}{L^{2\nu}\Gamma(\nu)}
+  \int_0^1 u^{\nu-1}\Real\!\left(z^{d/4} e^{-\pi z r(x)^2}\right)\dd u .
+\]
+Since $1/z=\bar z$, the Fourier transform of the complex Gaussian inside the real part is its conjugate. This follows from the Gaussian formula by analytic continuation to $\Real z>0$. Its real part is therefore fixed by $R$. Since $R(\Real f)=-\Real f$ for $f\in\mathcal T$, symmetry of \eqref{eq:R} gives the vanishing for each $u$. Integration in $u$ is justified by the integrable bound $u^{\nu-1}|f(x)|$.
+
+Taking absolute values and extending the integral in $u$ to infinity gives $|V(x)|\le x^{-\tau}$. In fact,
+\[
+ V(x)=x^{-\tau}\big(\cos\theta(x)+o(1)\big)\qquad(x\to\infty).
+\]
+To see this, substitute $y=\pi r(x)^2u$ and factor out $e^{i\pi r(x)^2}$ before taking real parts. For fixed $y$ we have $z^{d/4}\to e^{-i\pi d/8}$ and $\pi r(x)^2(\sqrt{1-u^2}-1)\to0$. Dominated convergence with majorant $y^{\nu-1}e^{-y}$ gives the assertion. The integral against $\phi_X$ now contains $\cos^2\theta(Xy)$. Its constant term gives the claimed main term, and the term of double frequency is $O_{L,d,\psi}(X^{1-\tau-2/d})$ by integration by parts.
+\end{proof}
+
+\section{The local factors and the choice of signs}\label{sec:local}
+
+We shall prove \Cref{thm:prescription,thm:phase} together. Write $Z=p^{-s}$ at the prime $p$. In each case we start with a product with coefficients $A(n)$ and multiply it by a second product with coefficients $B_c(n)$, depending on small parameters $c$ at a set $\B$ of primes. Thus the final coefficients are $a_c=A*B_c$, where $*$ denotes Dirichlet convolution. Let $b$ be the convolution inverse of $A$. For a radial Schwartz function $f$ put
+\[
+ Sf(x)=\sum_{m\ge1} A(m)f(mx).
+\]
+Writing $g=Sf$, we have
+\begin{equation}\label{eq:change}
+ \sum_{n\ge1}a_c(n)f(n)=\sum_{n\ge1}B_c(n)g(n),
+ \qquad f(x)=\sum_{m\ge1} b(m)g(mx) \quad (x>0).
 \end{equation}
+Both identities follow by absolute convergence from the coefficient bounds below. In the first identity $g(p)$ already includes the effect of $A$ at every multiple of $p$. After separating the terms with $n$ prime, we will only need to control the constant term and the composite coefficients of the second product, together with a quadratic error at primes in the phase construction.
 
-\subsection{Choosing the interpolation nodes}\label{sec:interpolation}
-
-We construct $D$ by averaging Lagrange interpolation formulas. Two estimates will be useful. First, for each integer $\ell\ge0$ we have
-\begin{equation}\label{eq:bessel}
- |\Omega_d^{(\ell)}(v)|\ll_{d,\ell}(1+v)^{-m}\qquad(v\ge0).
-\end{equation}
-Indeed, after differentiating under the integral we integrate by parts $m$ times. The polynomial $u^\ell(1-u^2)^{m-1}$ vanishes to order $m-1$ at both endpoints, so boundary terms first occur at the last integration.
-
-Second, we use the estimate for primes in short intervals of Guth and Maynard~\cite[Corollary~1.3]{GM}. With their $\epsilon=1/10$ it gives, uniformly for $y^{7/10}\le h\le y^{99/100}$,
+We take $Y=L^{d/2}$ and $\B\subset\{p:p>Y\}$. To interpolate at these primes we use the following consequence of Guth and Maynard~\cite[Corollary~1.3]{GM}. Uniformly for $y^{57/100}\le h\le y^{99/100}$,
 \begin{equation}\label{eq:primes}
- \pi(y+h)-\pi(y)=\frac{h}{\log y}
-  +O\big(h\exp(-(\log y)^{1/4})\big).
+ \pi(y+h)-\pi(y)=\frac h{\log y}
+       +O\big(h\exp(-(\log y)^{1/4})\big).
 \end{equation}
-Indeed $17/30+1/10=2/3<7/10$.
+Here we take $\eps=1/500$ in their corollary, so $17/30+\eps<57/100$.
 
-Let $q\ge1$ be an integer and $H(x)=x^{1-\rho}$ with $0<\rho<1$. Set $R=L^{-1/2}$ and $Y=(LR)^d=L^{d/2}$. For $r\ge R$ put $x=(Lr)^d$ and consider the $q$ sets
+\subsection{Prescribed coefficients}
+
+For \Cref{thm:prescription} take $\B_0$ to consist of the primes where
 \[
-  \mathcal P_j(r)=\B\cap\big(x+2jH(x),\,x+(2j+1)H(x)\big],
-  \qquad 0\le j<q.
+ \left\lfloor\sum_{3\le p\le y}\frac1{\log p}\right\rfloor
 \]
-We assume that $\#\mathcal P_j(r)\gg H(x)/\log x$ uniformly in $r\ge R$ and $j$, and take $L$ large enough that $(2q-1)H(x)\le x/2$ for $x\ge Y$. The constants in the following bounds may depend on $d,q,\rho$ and the constant in the prime count, but are independent of $L$.
+increases, and put $\B=\B_0\cap(Y,\infty)$. The count in any interval differs from the corresponding sum by at most one. Consequently, in the range of \eqref{eq:primes},
+\begin{equation}\label{eq:Bprimes}
+ \#\big(\B_0\cap(y,y+h]\big)\sim\frac h{(\log y)^2},
+ \qquad \sum_{p\in\B_0}\frac1p<\infty .
+\end{equation}
+The second assertion follows by partial summation from $\sum_p1/(p\log p)<\infty$, itself a consequence of \eqref{eq:mertens}.
 
-\begin{lemma}\label{lem:interpolation}
-There are measurable interpolation weights $d_p(r)$, zero for $r<R$, for which $C_D\ll1$ for every weight $w$ as above. They satisfy
-\begin{equation}\label{eq:local}
- |d_p(r)|\ll\frac{\log p}{H(p)},\qquad
- d_p(r)\ne0\ \Longrightarrow\
- p-(2q-1)H(p)\le (Lr)^d\le p .
+Fix $j$ and $t$ as in the theorem. We first describe the factors of $A$ before making a common substitution $Z\mapsto\epsilon_p Z$, $\epsilon_p=\pm1$, at every prime. The factor is $1$ on $\B$ and $(1-Z^d)^{-1}$ for $2<p\le Y$. At the remaining primes prescribe the linear coefficient
+\begin{equation}\label{eq:Tp}
+ T_2=\frac{j+t/(4d)}{m+1},\qquad
+ T_p=t v_j(p)(1-1/\log p)\quad (p>Y,\ p\notin\B).
 \end{equation}
-The kernel in \eqref{eq:kernel} satisfies
-\begin{equation}\label{eq:error}
- |k(r,t)|\ll t^{d-1}(1+rt)^{-m}
- \begin{cases}
-    1,&r<R,\\
-    x^{-q\rho}(rt)^q,&r\ge R,\quad x=(Lr)^d .
- \end{cases}
+The value at $2$ distinguishes the parameters. The value at each large prime has modulus strictly less than $d$ even at the endpoint $|t|=d$.
+
+For $T=T_p$ write $T=|T|\xi$ with $|\xi|=1$. Put $h=\lfloor d/2\rfloor$, $e=d-2h$ and
+\[
+ u=\frac{|T|-e}{2h},\qquad
+ u_i=u+(1-|u|)\frac{2i-h-1}{2h}\quad(1\le i\le h).
+\]
+Use the reciprocal of
+\[
+ R_T(Z)=(1-\xi Z)^e\prod_{i=1}^{h}(1-2u_i\xi Z+\xi^2 Z^2).
+\]
+The $u_i$ are distinct points of $(-1,1)$ with average $u$. Hence all roots are simple and on the unit circle, and the linear coefficient of the reciprocal is $\xi(e+2hu)=T$. To specify the choice of $\xi$ also when $T=0$, write $t=r_0 e^{i\vartheta}$ with $\vartheta=0$ at $t=0$. For $p>Y$ take $\xi=e^{i\vartheta}v_j(p)/|v_j(p)|$ if $v_j(p)\ne0$, and $\xi=1$ otherwise. At $2$ take $\xi=T_2/|T_2|$. This gives real factors for real $t,v_j$.
+
+At $p\in\B$ the entire local factor comes from $B_c$. Take it to be $1/P_{c_p}(Z)$, where
+\begin{equation}\label{eq:Pc}
+ P_c(Z)=(1-cZ/2)^2-Z^{d-2}(Z-\bar c/2)^2,\qquad
+ |c_p|\le r_p:=(\log p)^{-3}.
 \end{equation}
-For $q=1$ we have $C_D\le1$.
+Thus $B_c(p)=c_p$. There are no roots in $|Z|<1$ since $|Z-\bar c/2|<|1-cZ/2|$ there for $|c|<2$. The identity $Z^d\overline{P_c(1/\bar Z)}=-P_c(Z)$ excludes roots outside the circle. At $Z=e^{i\varphi}$ the argument of
+\[
+ Z^{d-2}\left(\frac{Z-\bar c/2}{1-cZ/2}\right)^2
+\]
+has derivative $d-2+2(1-|c|^2/4)/|Z-\bar c/2|^2>0$. Thus all roots are simple.
+
+\subsection{Prescribed absolute values}
+
+For \Cref{thm:phase} write $\Primes=\{p_{kj}:j\ge1\}$ and $\B=\Primes\cap(Y,\infty)$. On $\Primes$ put
+\[
+ \chi_{p_{kj}}=\begin{cases}1&\text{if }4\mid j,\\ i&\text{if }4\nmid j,\end{cases}
+ \qquad \alpha_p=\epsilon_p\zeta\chi_p .
+\]
+The two parts of $\Primes$ have respective proportions $1/(4k)$ and $3/(4k)$ among the primes, with bounded counting errors in any interval. Take the factor of $A$ to be $(1-(\epsilon_p Z)^d)^{-1}$ off $\Primes$, and on $\Primes$ take
+\begin{equation}\label{eq:Halpha}
+ H_{\alpha_p}(Z),\qquad
+ H_\alpha(Z)=\frac1{(1-\alpha Z)(1+(\alpha Z)^{d-1})}
+   =\frac{\sum_{j=0}^{d-2}(\alpha Z)^j}{1-(\alpha Z)^{2(d-1)}} .
+\end{equation}
+For $|\alpha|=1$ the first expression gives distinct roots of modulus one in the denominator. The second shows that all coefficients have modulus zero or one. These properties are unchanged when we vary the argument of $\alpha$. Accordingly, at $p\in\B$ take the factor of $B_c$ to be
+\[
+ \frac{H_{\alpha_p e^{ic_p}}(Z)}{H_{\alpha_p}(Z)},\qquad
+ c_p\in\R,\quad |c_p|\le r_p .
+\]
+In both constructions $B_c$ has factor $1$ off $\B$.
+
+\subsection{The linear terms}
+
+For $|\lambda|=1$ let $\ell_\lambda(z)=\Real(\lambda z)$. At each $p\in\B$ use the following real coordinates.
+\[
+\begin{array}{c|c|c}
+ &\Gamma_p&\text{coordinates of }c_p\\ \hline
+ \text{\Cref{thm:prescription}}&\{1,i\}
+       &c_{p,1}=\Real c_p,\quad c_{p,i}=\Imag c_p\\
+ \text{\Cref{thm:phase}}&\{i\alpha_p\}&c_{p,i\alpha_p}=c_p
+\end{array}
+\]
+Define $z_c(n)$ by
+\begin{equation}\label{eq:zc}
+ B_c(n)=z_c(n)+\sum_{\substack{p\in\B\\p=n}}
+                      \sum_{\lambda\in\Gamma_p}\lambda c_{p,\lambda}.
+\end{equation}
+Thus $z_c(1)=1$. At $p\in\B$ we have $z_c(p)=0$ in the first case and $z_c(p)=\alpha_p(e^{ic_p}-1-ic_p)$ in the second. Taking real parts in \eqref{eq:change}, the linear terms give precisely the samples $\ell_\lambda(g(p))$ with real multipliers $c_{p,\lambda}$. In the second case one sample at each prime suffices because the two values of $\chi_p$ give perpendicular directions.
+
+\subsection{Choosing the signs}
+
+We need cancellation in short sums of $A$ and $b$, and in sums of $A$ against the kernels in \eqref{eq:phase} and \eqref{eq:R}. The signs can be chosen independently of $t$ or $\zeta$. The essential point is that
+\begin{equation}\label{eq:sign}
+ A(n)=A_0(n)\epsilon(n),\qquad b(n)=b_0(n)\epsilon(n),\qquad
+ \epsilon(n)=\prod_{p^l\parallel n}\epsilon_p^l,
+\end{equation}
+where $A_0,b_0$ are obtained by setting every sign equal to one.
+
+The absolute values of $A_0(n),b_0(n)$ and their Lipschitz constants in $(r_0,\vartheta)\in[0,d]\times[0,2\pi]$ or $\arg\zeta\in[0,2\pi]$ are $O_{d,\eta}(n^\eta)$ for any $\eta>0$, uniformly in $L$. In taking these bounds extend the polar formula at $r_0=0$ to all angles. Indeed the local denominators have bounded coefficients and Lipschitz constants depending only on $d$, using $|j+t/(4d)|\ge3/4$ at $2$. For reciprocals use $1/P-1/Q=(Q-P)/(PQ)$ and \eqref{eq:localbound} with $2d$ in place of $d$. The coefficient of order $l$ then has Lipschitz constant $O_d((1+l)^{2d})$. Taking differences one prime at a time and arguing as after \eqref{eq:localbound} proves the assertion. The number of terms in the difference is at most the number of distinct prime factors of $n$.
+
+Write $I_M=[M,2M)\cap\N$ for $M=2^l$, $l\ge0$. Put
+\[
+ \eps_0=1/1000,\qquad \alpha=1/2+\eps_0,\qquad B_d=\lfloor(d-1)/2\rfloor.
+\]
+We shall use the bound
+\begin{equation}\label{eq:Omega}
+ |\Omega^{(j)}(v)|\ll_{d,j}(1+v)^{-B_d}\qquad(v\ge0).
+\end{equation}
+For $v\ge1$ this follows by integrating by parts $B_d$ times in \eqref{eq:R} after differentiation. In odd degree the last integration can give a boundary term. In even degree the last integrand has at worst an inverse square root singularity at either endpoint.
+
+\begin{lemma}\label{lem:signs}
+Give the signs at the primes independent uniform distributions. In either construction, for each fixed $L\ge2$ the following bounds hold simultaneously with probability at least $1-2^{-d}$. The implied constants can be chosen independently of $L$ and of the parameters in the family, with $d,\psi$ and the list of columns or $k$ fixed.
+
+For $D_0=A,b$ and all integer intervals $I\subset I_M$,
+\begin{equation}\label{eq:interval}
+ \left|\sum_{n\in I}D_0(n)\right|\ll M^{\eps_0}\sqrt{\#I}.
+\end{equation}
+For $1\le r\le2$, $0\le h\le1$ and $v\ge0$ put
+\[
+ \Phi_M(r,h,v)=\sum_{n\in I_M} A(n)\Omega\big(v(rn/M+h)^{1/d}\big).
+\]
+For $w=r,h$ and $0\le j\le3$ one has
+\begin{equation}\label{eq:Phi}
+ |\partial_w^j\Phi_M(r,h,v)|\ll M^\alpha(1+v)^{-B_d+j+1/200}.
+\end{equation}
+Finally, for $1/2\le r\le2$ and $0\le v\le M^4$,
+\begin{equation}\label{eq:phaseblock}
+ \left|\sum_{n\in I_M} A(n)\psi(rn/M)e^{\pm i\pi v(n/M)^{2/d}}\right|
+       \ll M^\alpha .
+\end{equation}
 \end{lemma}
 
 \begin{proof}
-Set $Df(r)=0$ for $r<R$. For $r\ge R$ choose one $p_j$ from each $\mathcal P_j(r)$ and write $u_j=r_{p_j}$. Define $Df(r)$ to be the average, with equal weights over the Cartesian product of these sets, of
-\begin{equation}\label{eq:lagrange}
-   \sum_{j=0}^{q-1}\ell_j(r) f(u_j),
-   \qquad \ell_j(r)=\prod_{i\ne j}\frac{r-u_i}{u_j-u_i}.
+For a finite sum over squarefree $s$ and a positive integer $k'$ we first show
+\[
+ \left\|\sum_s c_s\epsilon(s)\right\|_{2k'}^2
+     \le 2\sum_s(2k'-1)^{\omega(s)}|c_s|^2,
+\]
+where $\omega$ counts distinct prime factors and the norm is taken on the probability space of signs. For real coefficients write the sum as $P+\epsilon_p Q$ with $P,Q$ independent of $\epsilon_p$. Expanding the even power, using H\"older's inequality and
+$\binom{2k'}{2j}\le\binom{k'}j(2k'-1)^j$, gives
+\[
+ \norm{P+\epsilon_p Q}_{2k'}^2
+ \le\norm P_{2k'}^2+(2k'-1)\norm Q_{2k'}^2.
+\]
+Induction gives the real inequality without the factor two. Apply it separately to the real and imaginary parts.
+
+For $I\subset I_M$ of length $H_I=\#I>0$, let $N_s$ count integers in $I$ of the form $sn^2$. Consecutive such integers differ by at least $2\sqrt{sM}$. Thus $N_s\le1+H_I/(2\sqrt{sM})$, and $N_s\ge2$ implies $s\le H_I^2/(4M)$. It follows that
+\[
+ \sum_s N_s^2\ll H_I+(H_I^2/M)\log(2M)\ll H_I\log(2M).
+\]
+Group the terms of \eqref{eq:sign} by their squarefree parts, and use $(2k'-1)^{\omega(s)}\ll_{k',\eta}s^\eta$. For fixed parameters and any deterministic weights $|W_n|\le1$, this gives
+\begin{equation}\label{eq:moment}
+ \left\|\sum_{n\in I}D_0(n)W_n\right\|_{2k'}
+       \ll_{d,k',\eta} M^\eta\sqrt{H_I}
+       \qquad(\eta>0).
 \end{equation}
-Thus $d_p(r)$ is the coefficient of $f(r_p)$ in the average. \Cref{fig:prime-nodes} illustrates one choice of nodes. The Lagrange interpolation formula is exact on polynomials of degree less than $q$, so
+
+In \eqref{eq:Phi} multiply by $(1+v)^{B_d-j-1/200}$. The resulting weights are $O_d((1+v)^{-1/200})$ by \eqref{eq:Omega}, since $1\le rn/M+h\le5$. For $v>M^{200}$ we may therefore sum absolute values. In the remaining range all the sums, with this normalization in \eqref{eq:Phi}, have Lipschitz constants $O_{d,\psi}(M^{C_d})$ in the continuous parameters for some $C_d$ independent of $k'$ and $L$. This follows from the coefficient bounds, \eqref{eq:Omega} and one further differentiation of the weights.
+
+Give each parameter box normalized Lebesgue measure. If a sum exceeds $CM^{\eps_0}\sqrt{H_I}$ in modulus somewhere, then for large $C$ it exceeds half this bound throughout a neighborhood of radius $M^{-C_d-2}$ in the box. The measure of the neighborhood is $\gg M^{-C'_d}$ for some $C'_d$ independent of $k'$ and $L$, since the dimension is bounded and all side lengths are $O_d(M^{200})$. In \eqref{eq:Phi} and \eqref{eq:phaseblock} take $H_I=M$. Apply Markov's inequality in \eqref{eq:moment} with $\eta=\eps_0/2$ and integrate over the box. Including the $O(M^2)$ possible intervals $I$ and the finitely many other choices, the total probability of failure for this $M$ is
 \[
- DP(r)=P(r)\qquad(\deg P<q,\ r\ge R).
+ \ll_{d,k',m,\psi} C^{-2k'}M^{C'_d+2-k'\eps_0}.
 \]
-For $q=1$ we simply average $f(r_p)$ over the primes in $\mathcal P_0(r)$.
-
-\begin{figure}[htbp]
-  \centering
-  \begin{tikzpicture}[x=2.36cm,y=1cm,font=\small,>=stealth]
-    \draw[->] (-.18,1.85) -- (5.24,1.85) node[right] {$y$};
-    \draw[->] (-.18,0) -- (5.24,0) node[right] {$u$};
-    \foreach \i/\labeltext in {0/x,1/x+H,2/x+2H,3/x+3H,4/x+4H,5/x+5H}{
-      \draw (\i,1.77) -- (\i,1.93) node[above=1pt] {$\labeltext$};
-    }
-    \draw[densely dotted] (0,1.76) -- (0,.07);
-    \draw (0,.08) -- (0,-.08) node[below] {$r$};
-    \foreach \i/\j/\p/\v/\s in {0/0/.58/.62/+,2/1/2.40/2.52/-,4/2/4.53/4.67/+}{
-      \draw[line width=1.3pt] (\i,1.85) -- +(1,0);
-      \draw[densely dotted] (\p,1.85) -- (\v,0);
-      \fill (\p,1.85) circle[radius=2pt] node[above=1pt] {$p_{\j}$};
-      \fill (\v,0) circle[radius=2pt] node[below=1pt] {$u_{\j}$};
-      \node[fill=white,inner sep=1.5pt] at (\v,.53) {$\s$};
-    }
-    \node[fill=white,inner sep=2pt] at (1.5,1.01) {$u=y^{1/d}/L$};
-  \end{tikzpicture}
-  \caption{One choice of interpolation nodes for $q=3$, with $H=H(x)$. Each thick interval supplies a prime $p_j\in\mathcal P_j(r)$. The signs of the Lagrange weights alternate because $r<u_0<u_1<u_2$.}
-  \label{fig:prime-nodes}
-\end{figure}
-
-On $[x,2x]$ the derivative of $y^{1/d}/L$ is comparable to $r/x$. Thus $0<u_j-r\ll rx^{-\rho}$ and, by the gaps between the intervals, $|u_j-u_i|\gg rx^{-\rho}$ for $i\ne j$. It follows that $|\ell_j(r)|\ll1$. Since $w(u_j)\le w(r)$, we get $C_D\ll1$, with $C_D\le1$ for $q=1$. The weights are measurable in $r$ because membership in each interval is a Borel condition and the averages are locally finite.
-
-A given $p\in\mathcal P_j(r)$ occurs in a proportion $1/\#\mathcal P_j(r)$ of the choices. Since $x\le p\le x+(2q-1)H(x)$, this proves both bounds in \eqref{eq:local}. For $r\ge R$ subtract from $u\mapsto \Omega_d(ut)$ its Taylor polynomial at $r$ through degree $q-1$ in \eqref{eq:kernel}. The polynomial cancels, and \eqref{eq:bessel} bounds the remainder at every node by
-\[
-  O\big((rx^{-\rho}t)^q(1+rt)^{-m}\big).
-\]
-This proves \eqref{eq:error} for $r\ge R$. For $r<R$ it follows directly from \eqref{eq:bessel}.
+First choose $k'\eps_0>C'_d+3$, then sum over dyadic $M$ and increase $C$ to obtain the stated probability.
 \end{proof}
 
-\subsection{Imposing the Euler product}\label{sec:fixed}
+We use the bounds of \Cref{lem:signs} from now on. In particular the partial sums of both $A$ and $b$ up to $x$ are $O(x^\alpha)$. All estimates used to choose $L$ will be uniform over the signs satisfying the lemma. Once $L$ is fixed in each degree we can therefore choose the same signs in all degrees.
 
-Suppose that $C_D<\infty$ and $\kappa<1$. Fix a real coefficient $\alpha_p$ at each prime $p\notin\B$. For a real sequence $c$ supported on $\B$, let $a_c$ be the multiplicative function supported on squarefree integers with
+\section{Interpolation at primes}\label{sec:recovery}
+
+Suppose $f\in\mathcal T$ and $g=Sf$. Our aim is to recover $f$ from the real numbers $\ell_\lambda(g(p))$ with $p\in\B$ and $\lambda\in\Gamma_p$. We first interpolate $g$ locally from these samples. The error in this interpolation is a function of $f$. We use the relation $f=-\RF f$ to make the corresponding operator small after applying the second identity of \eqref{eq:change}.
+
+\subsection{Local interpolation}
+
+Put
 \[
- a_c(1)=1,\qquad
- a_c(p)=
- \begin{cases}
-   \alpha_p,&p\notin\B,\\
-   c_p,&p\in\B.
- \end{cases}
+ \rho=17/40,\qquad H(x)=x^{1-\rho}=x^{23/40},\qquad q=3.
 \]
-Extend $c$ by zero to all positive integers and put $z_c=a_c-c$. This removes just the terms at primes in $\B$. Products involving $c_p$ at composite indices remain in $z_c$. By \Cref{lem:correction}, $a_c$ satisfies \eqref{eq:test} if
+For \Cref{thm:prescription} use one set of primes $\B$ and put $\mu=2$. For \Cref{thm:phase} divide $\B$ into the two sets with fixed $\chi_p$ and put $\mu=1$. In either case, for each such set $\mathcal D$ there is a constant $c_{\mathcal D}>0$ such that
+\begin{equation}\label{eq:density}
+ \#\{p\in\mathcal D:x+sH(x)<p\le x+tH(x)\}
+ \sim c_{\mathcal D}(t-s)H(x)/(\log x)^\mu
+\end{equation}
+for fixed $0\le s<t\le1$ as $x\to\infty$, $x\ge Y$. This follows from \eqref{eq:primes} and \eqref{eq:Bprimes} since $23/40>57/100$.
+
+We give the construction for any fixed positive integer $q$ and $0<\rho<1$ for which \eqref{eq:density} holds. This will allow us to use it again in Appendix~\ref{sec:large}. Choose a smooth function $\eta$ supported on $[0,1]$ and positive in $(0,1)$. For $x\ge Y$ put
+\[
+ v(u)=(1,u,\ldots,u^{q-1})^{\mathsf T},\quad e=v(0),\quad
+ u_p=\frac{p-x}{H(x)},\quad
+ M_x=\frac{(\log x)^\mu}{H(x)}\sum_{p\in\mathcal D}
+             \eta(u_p)v(u_p)v(u_p)^{\mathsf T}.
+\]
+By \eqref{eq:density} and approximation by step functions,
+\[
+ M_x\longrightarrow c_{\mathcal D}\int_0^1\eta(u)v(u)v(u)^{\mathsf T}\dd u .
+\]
+The limit is positive definite since a nonzero polynomial cannot vanish on an interval. Thus $M_x^{-1}$ is uniformly bounded for $Y$ large. For $p\in\mathcal D$ set
+\[
+ d_p(x)=\frac{(\log x)^\mu}{H(x)}
+        \eta(u_p)e^{\mathsf T}M_x^{-1}v(u_p)\quad (x\ge Y),
+ \qquad d_p(x)=0\quad(x<Y).
+\]
+The matrix is formed separately for each set $\mathcal D$. Using the resulting weights on all of $\B$, put
+\begin{equation}\label{eq:interpolate}
+ Dg(x)=\sum_{p\in\B}\sum_{\lambda\in\Gamma_p}
+              \bar\lambda d_p(x)\ell_\lambda(g(p)),\qquad \Delta=I-D.
+\end{equation}
+
+\begin{lemma}\label{lem:weights}
+The weights are supported where $Y\le x<p\le x+H(x)$ and satisfy
+\begin{equation}\label{eq:variation}
+ \sum_p|d_p(x)|\ll1,\qquad
+ \sup_{x>0}|d_p(x)|+\Var_{x>0}d_p(x)\ll\frac{(\log p)^\mu}{H(p)} .
+\end{equation}
+For $x\ge Y$, $D$ reproduces complex polynomials of degree less than $q$. In particular, for $h\in C^q([x,2x])$,
+\begin{equation}\label{eq:taylor}
+ |\Delta h(x)|\ll
+ \min\left(\sup_{x\le u\le2x}|h(u)|,\,
+       x^{-q\rho}\sup_{x\le u\le2x}|u^q h^{(q)}(u)|\right).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+The support follows from the definition of $\eta$. By \eqref{eq:density} there are $O(H(x)/(\log x)^\mu)$ nonzero terms, each of size $O((\log x)^\mu/H(x))$. This gives the row sum bound. On the support $u'_p=O(1/H(x))$, so the derivatives of $M_x$ and $M_x^{-1}$ are $O(1/H(x))$. Hence for $x>Y$ we have $|d_p'(x)|\ll(\log p)^\mu/H(p)^2$ on an interval of length at most $H(p)$. Allowing for the jump at $Y$ proves \eqref{eq:variation}.
+
+For each set $\mathcal D$ the identity $\sum_{p\in\mathcal D}d_p(x)v(u_p)^{\mathsf T}=e^{\mathsf T}$ gives polynomial reproduction for its scalar weights. Now $z\mapsto\bar\lambda\ell_\lambda(z)$ is orthogonal projection onto the real line spanned by $\bar\lambda$. In the first construction the two projections at each prime sum to the identity. In the second, changing a sign does not change a projection, so the projection is constant on each set and the two sets give complementary projections. This proves the reproduction assertion. Subtracting the Taylor polynomial at $x$ and applying \eqref{eq:variation} gives \eqref{eq:taylor}.
+\end{proof}
+
+\subsection{The interpolation error}
+
+We return to $q=3$ and $\rho=17/40$. Put
+\[
+ a=\delta=1/1000,\qquad
+ \X=L^1((0,\infty),x^{-a}\dd x),\qquad
+ \norm f=\int_0^\infty |f(x)|x^{-a}\dd x.
+\]
+We regard $\X$ as a real Banach space of complex functions. By \eqref{eq:Omega} and $B_d>da$, formula \eqref{eq:R} defines $Rf$ pointwise on $(0,\infty)$ for $f\in\X$, with
+\begin{equation}\label{eq:Rbound}
+ |Rf(x)|\ll L^{-d(1-2a)}x^{-a}\norm f .
+\end{equation}
+We apply $S$ and $D$ only to functions with specified point values.
+
+\begin{proposition}\label{prop:error}
+There is a real-linear operator $E$ on $\X$ taking values in measurable functions on $\{1\}\cup[Y,\infty)$ such that
+\begin{equation}\label{eq:E}
+ |Ef(x)|\ll x^{-1-\delta}\norm f,\qquad
+ Ef(x)=\Delta(Sf)(x)\quad\text{if }f\in\mathcal T .
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+For small $m$ we can replace $f(mu)$ by $-(\RF f)(mu)$ in $Sf(u)$ and use the smoothness of the Fourier kernel. For large $m$ this would require summing too many terms. We instead average $f(mu)$ over a short interval in $m$ and apply the Fourier transform only to the difference from that average.
+
+We first record an estimate used in both cases. Put $q_*=149/50$. For $0<\lambda\le1$, $v>0$ and $w=r,h$, \eqref{eq:Phi} gives
+\begin{equation}\label{eq:twoScale}
+ \min\left(\sup_{r,h}|\Phi_M|,\ \lambda^3\sup_{r,h}|\partial_w^3\Phi_M|\right)
+       \ll M^\alpha\lambda^{q_*}v^{-da}.
+\end{equation}
+Indeed take the geometric mean of the two bounds with weights $1-q_*/3,q_*/3$. We have $B_d-1/200\ge q_*+da$ for $d=7,8$, and increasing $d$ by two increases the left side by one and the right side by $2a$.
+
+Fix $x=1$ or $x\ge Y$. For each dyadic $M$ define $P_M f(u)$ on $x\le u\le2x$ as below, with the choice of formula depending on $x$. We set
+\[
+ Ef(x)=\sum_M \big(\Delta(P_M f)\big)(x).
+\]
+Here $\Delta$ acts in $u$, with $x$ held fixed, and for $x=1$ it just evaluates at $1$. We show absolute convergence and the bound in \eqref{eq:E}.
+
+\smallskip
+\noindent\emph{The terms with $M\le x^\rho$.} Put
+\[
+ P_M f(u)=-\sum_{m\in I_M} A(m)(\RF f)(mu).
+\]
+In \eqref{eq:R} the sum in the integrand becomes $\Phi_M(u/x,0,v)\overline{f(y)}$ with $v=(Mxy)^{1/d}/L^2$. Apply \eqref{eq:taylor} to this product as a function of $u$, keeping the complex factor inside the real-linear map $\Delta$. Then use \eqref{eq:twoScale} with $\lambda=x^{-\rho}$ and $w=r$. For $x=1$ the zeroth order bound in \eqref{eq:Phi} suffices. Integration gives
+\[
+ |\Delta(P_M f)(x)|
+ \ll L^{-d(1-2a)}x^{-a-q_*\rho}M^{\alpha-a}\norm f.
+\]
+Summing over these $M$ gives a bound $O(x^{-a-q_*\rho+\rho(\alpha-a)}\norm f)$, with $a+q_*\rho-\rho(\alpha-a)=1.055$.
+
+\smallskip
+\noindent\emph{The terms with $M>x^\rho$.} Choose a real $\kappa\in C_c^\infty((0,1))$ with moments of orders $0,1,2$ equal to $1,0,0$, respectively. Such a function is obtained by multiplying a nonnegative nonzero smooth bump by a quadratic polynomial and solving the positive definite moment system. Put $\gamma=1/40$ and $D_M=M^\gamma$. Set
+\begin{align}
+ P_M f(u)=\sum_{m\in I_M}A(m)\bigg(&
+   \int_0^1\kappa(z)f((m+D_Mz)u)\dd z \notag\\
+   &+\int_0^1\kappa(z)(\RF f)((m+D_Mz)u)\dd z
+                  -(\RF f)(mu)\bigg).\label{eq:average}
+\end{align}
+Write $Q_M f(u)$ for the sum of the first integrals, including their coefficients $A(m)$. Changing variables to $t=(m+D_Mz)u$ gives the kernel multiplying $f(t)$ in $Q_M f(u)$ as
+\[
+ \frac1{uD_M}\sum_{m\in I_M} A(m)\kappa\left(\frac{t/u-m}{D_M}\right).
+\]
+It vanishes outside $Mu\le t\le3Mu$. The sum involves at most $D_M+1$ consecutive integers and the weights have bounded total variation. By \eqref{eq:interval} and partial summation the kernel is $O(M^{\eps_0}D_M^{-1/2}/u)$. Integrating over the support gives
+\begin{equation}\label{eq:direct}
+ |Q_M f(u)|\ll u^{-1+a}M^{\eps_0+a-\gamma/2}\norm f.
+\end{equation}
+
+For the other two terms in \eqref{eq:average}, set $v=(Muy)^{1/d}/L^2$. Their Fourier integral contains the difference
+\[
+ \int_0^1\kappa(z)\Phi_M(1,D_Mz/M,v)\dd z-\Phi_M(1,0,v).
+\]
+The moment conditions and Taylor's formula bound this by a constant times the minimum in \eqref{eq:twoScale} with $w=h$ and $\lambda=D_M/M$. Integration against $\overline{f(y)}$ with the factor in \eqref{eq:R} gives
+\begin{equation}\label{eq:transformed}
+ |P_M f(u)-Q_M f(u)|\ll L^{-d(1-2a)}u^{-a}M^{\alpha-a-q_*(1-\gamma)}\norm f.
+\end{equation}
+Use \eqref{eq:variation} for the outer $\Delta$ and sum \eqref{eq:direct} and \eqref{eq:transformed} over dyadic $M>x^\rho$. The powers of $x$ in the denominators are, respectively,
+\begin{align*}
+ 1-a+\rho(\gamma/2-a-\eps_0)&=1.0034625,\\
+ a+\rho\big(q_*(1-\gamma)+a-\alpha\big)&=1.0233375 .
+\end{align*}
+Both exceed $1+\delta$. This proves absolute convergence and the required bound. All terms are measurable and depend only on the equivalence class of $f$ in $\X$.
+
+If $f\in\mathcal T$, the two integrals in \eqref{eq:average} cancel. In both ranges of $M$ we then have $P_M f(u)=\sum_{m\in I_M}A(m)f(mu)$. Summing proves the identity in \eqref{eq:E}.
+\end{proof}
+
+\subsection{Recovery of the test function}
+
+We now invert $S$ after interpolating $g$. For $f\in\X$ and $p\in\B$, $\lambda\in\Gamma_p$, define
+\begin{align}
+ Uf(x)&=\begin{cases}
+    -(\RF f)(x)&(0<x<Y),\\
+    \displaystyle\sum_{m\ge1} b(m)(Ef)(mx)&(x\ge Y),
+           \end{cases}\label{eq:U}\\
+ J_{p,\lambda}(x)&=\1_{\{x\ge Y\}}\bar\lambda
+                        \sum_{m\ge1} b(m)d_p(mx).\label{eq:J}
+\end{align}
+The first formula uses only integrals of $f$. The sum in \eqref{eq:J} is finite at each $x$.
+
+\begin{proposition}\label{prop:recover}
+For sufficiently large $L$ one has $\norm U\le1/2$ on $\X$. For some $\sigma_0>0$ the functions $K_{p,\lambda}=(I-U)^{-1}J_{p,\lambda}$ satisfy
+\begin{equation}\label{eq:K}
+ \norm{K_{p,\lambda}}+\int_0^\infty x^{-\tau}|K_{p,\lambda}(x)|\dd x
+            \ll p^{-\sigma_0}.
+\end{equation}
+For $g$ rapidly decreasing at infinity define
+\[
+ Jg=\sum_{p,\lambda}\ell_\lambda(g(p))J_{p,\lambda},\qquad
+ Kg=\sum_{p,\lambda}\ell_\lambda(g(p))K_{p,\lambda},
+\]
+where the sums run over $p\in\B$ and $\lambda\in\Gamma_p$. If $f\in\mathcal T$ and $g=Sf$, then
+\begin{equation}\label{eq:recover}
+ f=Kg\ \text{in }\X,\qquad
+ g(x)=Dg(x)+E(Kg)(x)\quad(x=1\ \text{or }x\ge Y).
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+By \eqref{eq:Rbound}, \Cref{prop:error} and $\sum_m|b(m)|m^{-1-\delta}\ll1$,
+\begin{equation}\label{eq:Ubound}
+ |Uf(x)|\ll\norm f
+ \begin{cases}
+  L^{-d(1-2a)}x^{-a}&(x<Y),\\
+  x^{-1-\delta}&(x\ge Y).
+ \end{cases}
+\end{equation}
+Thus $\norm U\ll L^{-d(1-2a)}Y^{1-2a}+Y^{-a-\delta}=o(1)$ since $Y=L^{d/2}$. Also $\int_0^\infty x^{-\tau}|Uf(x)|\dd x\ll\norm f$.
+
+Partial summation in \eqref{eq:J} using the bound for the partial sums of $b$ and \eqref{eq:variation} gives
+\[
+ |J_{p,\lambda}(x)|\ll\1_{\{Y\le x<p\}}
+                    (p/x)^\alpha(\log p)^2/H(p).
+\]
+For $s=a$ or $s=\tau$ we obtain
+\[
+ \int_0^{p^{1/20}}x^{-s}|J_{p,\lambda}(x)|\dd x
+ \ll p^{\alpha+\rho-1+(1-\alpha-s)/20}(\log p)^2 ,
+\]
+where the exponent is less than $-0.049$. For larger $x$ use
+\[
+ \int_0^\infty |J_{p,\lambda}(x)|\dd x
+ \le\sum_{m<p}\frac{|b(m)|}m\int_0^\infty |d_p(u)|\dd u
+ \ll_\eta p^\eta(\log p)^2 .
+\]
+Taking $\eta=s/40$ and using $x^{-s}\le p^{-s/20}$ gives a power saving in both weighted integrals of $J_{p,\lambda}$. This proves \eqref{eq:K} by the bounded inverse on $\X$ and the identity $K_{p,\lambda}=J_{p,\lambda}+UK_{p,\lambda}$.
+
+For $f\in\mathcal T$, \Cref{prop:error} gives $g=Dg+Ef$ at $1$ and on $[Y,\infty)$. Apply the second identity of \eqref{eq:change} to obtain $f=Jg+Uf$ for $x\ge Y$. The same identity holds below $Y$ by $f=-\RF f$. All sums converge absolutely by the bounds just proved and rapid decay of $g$ at infinity. The multipliers $\ell_\lambda(g(p))$ are real, so inversion gives $f=Kg$ in $\X$. Substituting into $Ef$ proves the pointwise assertion of \eqref{eq:recover} without taking point values of an arbitrary element of $\X$.
+\end{proof}
+
+\section{Solving for the coefficients}\label{sec:fixed}
+
+We now determine the parameters $c_p$. The equation for each real coordinate is
 \begin{equation}\label{eq:fixed}
- c=Tz_c.
+ c_{p,\lambda}=\Real\left\{\int_0^\infty V(x)K_{p,\lambda}(x)\dd x
+  -\sum_n z_c(n)\big(\bar\lambda d_p(n)+(EK_{p,\lambda})(n)\big)\right\}.
 \end{equation}
+To see why this is the desired equation, let $f$ be any radial Schwartz function and $g=Sf$. Multiply by $\ell_\lambda(g(p))$ and sum over $p,\lambda$. Using \eqref{eq:change}, \eqref{eq:zc} and \eqref{eq:interpolate} gives
+\begin{equation}\label{eq:master}
+ \Real\sum_n a_c(n)f(n)=\Real\left\{\int_0^\infty V(x)Kg(x)\dd x
+          +\sum_n z_c(n)\big(\Delta g(n)-E(Kg)(n)\big)\right\}.
+\end{equation}
+When $f\in\mathcal T$, the right side vanishes by \Cref{prop:recover} and \Cref{lem:V}. For $f=\phi_X$ we shall show that the integral gives the main term. We prove convergence and solvability together.
 
-For a nonnegative sequence $v$ supported on $\B$, let $Z_v$ be the sequence obtained from $z_c$ by replacing $\alpha_p$ by $|\alpha_p|$ and $c_p$ by $v_p$. A bound on a ball of twice the radius will control both the image of the ball and the differences of two images.
+\subsection{Bounds for the nonlinear terms}
 
-\begin{lemma}\label{lem:midpoint}
-Let $X$ be a real Banach space of sequences supported on $\B$ such that $|c|\in X$ and $\norm{\,|c|\,}=\norm{c}$ for $c\in X$. Fix $b_0>0$. Suppose that for every nonnegative $v\in X$ with $\norm{v}\le2b_0$, all sequences $z$ satisfying $|z_n|\le Z_v(n)$ lie in the domain of $T$ and satisfy
+Equip the sequences $c$ indexed by $\B$ with the norm
 \[
- Tz\in X,\qquad \norm{Tz}\le b_0/2 .
+ \norm c_*=\sup_{p\in\B} |c_p|/r_p,\qquad r_p=(\log p)^{-3}.
 \]
-Then \eqref{eq:fixed} has a unique solution in $\norm{c}\le b_0$.
+Work on its closed unit ball, with complex entries for \Cref{thm:prescription} and real entries for \Cref{thm:phase}. Take a nonnegative multiplicative function $h$ supported on integers all of whose prime factors belong to $\B$, with
+\[
+ h(p)=2r_p,\qquad h(p^l)=C_d(1+l)^{2d}\quad(l\ge2,\ p\in\B)
+\]
+for a sufficiently large constant $C_d$. Set $u(n)=h(n)$ except that $u(p)=r_p^2$ at each $p\in\B$.
+
+\begin{lemma}\label{lem:majorant}
+For $\norm c_*,\norm{c'}_*\le1$ we have
+\begin{equation}\label{eq:lip}
+ |z_c(n)|\le u(n),\qquad |z_c(n)-z_{c'}(n)|\le\norm{c-c'}_*u(n).
+\end{equation}
+As $L\to\infty$,
+\begin{equation}\label{eq:hsum}
+ \sum_{n>1}\frac{h(n)}n=o(1),\qquad
+ \sum_{\substack{l\ge1\\p\mid l\,\Rightarrow\,p^2\mid l}}
+           \frac{h(l)}{l^{11/20}}\ll1 .
+\end{equation}
 \end{lemma}
 
 \begin{proof}
-Taking $v=|c|$ shows that $c\mapsto Tz_c$ maps the closed ball into itself. For distinct $c,c'$ in the ball write
-\[
- m_0=\tfrac12(c+c'),\qquad
- t=\frac{\norm{c-c'}}{2b_0}\in(0,1],\qquad
- h=\frac{c-c'}{2t}.
-\]
-Then $c=m_0+th$, $c'=m_0-th$ and $\norm{h}=b_0$. Thus $v=|m_0|+|h|$ has norm at most $2b_0$.
+At a prime in $\B$ the only possible remainder is $\alpha_p(e^{ic_p}-1-ic_p)$. Its modulus is at most $r_p^2/2$ and its derivative has modulus at most $r_p$. At prime powers $p^l$ with $l\ge1$, the modulus of $B_c(p^l)$ and its Lipschitz constant for the norm $\norm\cdot_*$ are each at most $h(p^l)/2$. For $l=1$ this follows from $B_c(p)=c_p$ or $B_c(p)=\alpha_p(e^{ic_p}-1)$. For $l\ge2$ use \eqref{eq:localbound} for $1/P_c$ and the difference of reciprocals as in \Cref{sec:local}. In the other case the reciprocal of $H_{\alpha_p}$ has four terms, so \eqref{eq:Halpha} gives bounds $4$ and $4l$ for the coefficient and its derivative. For a composite $n$ take the difference one prime power at a time. The resulting multiplier is at most $\omega(n)2^{-\omega(n)}\le1$, giving \eqref{eq:lip}.
 
-For each $n$, the polynomial $z_{m_0+uh}(n)$ in $u$ is zero or a product of constant and linear factors. Expanding the product bounds the sum of the absolute values of its coefficients by $Z_v(n)$. Subtracting its values at $t$ and $-t$ and dividing by $2t$ leaves only the terms of odd degree, with each coefficient multiplied by a power of $t^2$. Since $t\le1$,
-\[
- \left|\frac{z_c(n)-z_{c'}(n)}{2t}\right|\le Z_v(n).
-\]
-By linearity, $\norm{Tz_c-Tz_{c'}}\le 2t\cdot b_0/2=\norm{c-c'}/2$. The contraction mapping theorem gives the assertion.
+For the first Euler product in \eqref{eq:hsum} the sum of the nonconstant terms at $p>Y$ is $O_d(r_p/p+p^{-2})$, with summable tail. In the second product the term of degree one is absent, so the nonconstant terms sum to $O_d(p^{-11/10})$ at each prime.
 \end{proof}
 
-\section{Prescribing coefficients at a sparse set of primes}\label{sec:prescribe}
+\begin{lemma}\label{lem:short}
+Uniformly for $x\ge Y/2$ as $L\to\infty$,
+\begin{equation}\label{eq:short}
+ \sum_{x\le n\le x+4H(x)}u(n)
+       =o\left(\frac{H(x)}{(\log x)^{3+\mu}}\right).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Write $H=H(x)$. By \eqref{eq:primes} the primes contribute $O(H/(\log x)^7)$. Consider first the composite $n$ with $p\parallel n$ for some $p\ge x^{99/100}$. Write $n=mp$ and $y=x/m$. Then $m>1$ and $y\ge x^{99/100}/2$. For fixed $m$ the interval for $p$ has length $4H/m=4yx^{-17/40}$, between $y^{57/100}$ and $y^{99/100}$ since $(99/100)(43/100)>17/40$. By \eqref{eq:primes} or \eqref{eq:Bprimes} the sum of $h(p)$ in this interval is $O(H/(m(\log x)^{3+\mu}))$. Multiplying by $h(m)$ and summing over $m>1$ proves the required bound for these terms by \eqref{eq:hsum}.
+
+For the remaining $n$, write $n=lm$ where $l$ is the product of all the exact prime powers in $n$ of exponent at least two. Thus $m$ is squarefree, coprime to $l$, and $h(m)\le1$. For $l>x^{1/500}$, the second estimate of \eqref{eq:hsum} bounds the contribution by
+\[
+ \sum_{\substack{x^{1/500}<l\le2x\\p\mid l\,\Rightarrow\,p^2\mid l}}
+     h(l)(4H/l+1)\ll Hx^{-9/10000}+x^{11/20}.
+\]
+This suffices because $11/20<23/40$.
+
+Otherwise $m\ge x^{499/500}$, and every prime divisor of $m$ is less than $x^{99/100}$. Multiply these primes until the product first reaches $x^{1/500}$. The product is less than $x^{496/500}$, so we have $m=m_1m_2$ with both factors at least $x^{1/500}$. For a squarefree $v>1$ one has $h(v)\ll(\log v)^{-3}$. Indeed, when $h(v)>0$ the numbers $(\log p)/2^{1/3}$ for $p\mid v$ are at least two and hence their product is at least their sum. It follows that $h(m)\ll(\log x)^{-6}$. For each $l\le x^{1/500}$ there are $O(H/l)$ multiples in the interval. Summing by \eqref{eq:hsum} gives $O(H/(\log x)^6)$, as desired.
+\end{proof}
+
+\subsection{The fixed point}
+
+\begin{proposition}\label{prop:fixed}
+For all sufficiently large $L$, \eqref{eq:fixed} has a unique solution in the closed unit ball of $\norm\cdot_*$. It satisfies \eqref{eq:master} for every radial Schwartz function. The choice of $L$ can be made uniformly in the parameters of each family.
+\end{proposition}
+
+\begin{proof}
+The support and size bounds in \Cref{lem:weights} give
+\begin{equation}\label{eq:column}
+ \sum_n u(n)|d_p(n)|
+ \ll\frac{(\log p)^\mu}{H(p)}\sum_{p-H(p)\le n\le p}u(n)
+ =o(r_p)
+\end{equation}
+uniformly for $p\in\B$, by \Cref{lem:short}. Indeed $p-H(p)\ge Y/2$ and $H(p)\le2H(p-H(p))$. By \Cref{prop:error,prop:recover} and \Cref{lem:V},
+\begin{equation}\label{eq:columnE}
+ \int_0^\infty |V(x)K_{p,\lambda}(x)|\dd x
+ +\sum_n u(n)|(EK_{p,\lambda})(n)|
+ \ll p^{-\sigma_0}\left(1+\sum_n u(n)/n\right)=o(r_p).
+\end{equation}
+Here and in \eqref{eq:fixed} and \eqref{eq:master}, we sum over the support of $u$, which lies in $\{1\}\cup(Y,\infty)$. At $1$ we have $d_p(1)=0$.
+
+These estimates and \eqref{eq:lip} show that the right side of \eqref{eq:fixed} maps the closed unit ball into itself with Lipschitz constant $o(1)$, since there are at most two real coordinates at each prime. The contraction mapping theorem gives the solution. The same estimates, \eqref{eq:K} and the rapid decay of $g$ at infinity justify the exchanges of sums and integrals in \eqref{eq:master}.
+\end{proof}
+
+For real $t$ and real $v_j$ the solution in \Cref{thm:prescription} is real. Indeed $A,b$ are then real, $D$ acts separately on the real and imaginary parts, and $E,U$ preserve both the real and the purely imaginary subspaces. Thus $K_{p,i}$ is purely imaginary. For real $c$, $z_c$ is real and the right side of \eqref{eq:fixed} vanishes for $\lambda=i$. Iterating from zero proves the assertion.
+
+We can now make the choices simultaneously. For each $d$ fix a sufficiently large integer $L_d$ so that \Cref{lem:weights} and \Cref{prop:recover,prop:fixed} apply whenever the bounds of \Cref{lem:signs} hold with the constants in its proof. Those constants were independent of $L$. The probability that the signs fail to satisfy any one of the required degree conditions is at most $\sum_{d\ge7}2^{-d}<1$. Choose one sequence satisfying them all. This argument is applied to each given list of columns in \Cref{thm:prescription}, and separately for each $k$ in \Cref{thm:phase}. No uniformity in $L$ of the signs themselves is needed.
+
+With these choices let $F(s)=\sum_n a_c(n)n^{-s}$. Its local factors have the form \eqref{eq:unit}, so the coefficient and Euler product axioms hold by \eqref{eq:localbound}. For $f\in\mathcal T$, \eqref{eq:recover} and \Cref{lem:V} make both terms on the right of \eqref{eq:master} zero. By \Cref{lem:mellin}, $F$ is entire and belongs to $\Sel$ with functional equation \eqref{eq:completion}.
+
+\section{Primitivity and the prime sums}\label{sec:finish}
+
+We finish the argument by applying \eqref{eq:master} to $\phi_X$. This function need not belong to $\mathcal T$, so we must estimate how well the interpolation recovers it. In this section $L$ is fixed and $X\to\infty$.
+
+\begin{proposition}\label{prop:asymptotic}
+Every function constructed in \Cref{sec:fixed} satisfies
+\[
+ \Real\sum_{n\ge1} a_c(n)\phi_X(n)
+ =\frac{X^{1-\tau}}2\int_1^2\psi(y)y^{-\tau}\dd y+o(X^{1-\tau}).
+\]
+In particular each such function is primitive in $\Sel$.
+\end{proposition}
+
+\begin{proof}
+Put $g=S\phi_X$ and $\beta=1-a$. First we show
+\begin{equation}\label{eq:DeltaX}
+ |\Delta g(x)|\ll X^\beta x^{-1-\delta}\qquad(x=1\ \text{or }x\ge Y).
+\end{equation}
+For $1\le x\le X^{3/4}$ and $x\le u\le2x$, only a bounded number of dyadic blocks $M\asymp X/u$ contribute to $g(u)$. In \eqref{eq:phaseblock} take $r=Mu/X$ and $v=(Mu)^{2/d}/L^2$. On a contributing block $1/2\le r\le2$ and $v\le M^4$ for large $X$, since $M\gg X^{1/4}$. Writing the cosine as a sum of two exponentials gives $|g(u)|\ll(X/x)^\alpha$. Thus by \eqref{eq:variation},
+\[
+ x^{1+\delta}|\Delta g(x)|
+  \ll X^{\alpha+(3/4)(1+\delta-\alpha)}=X^{0.876}.
+\]
+For $X^{3/4}<x\le2X$ use \Cref{lem:weights} on each term $A(m)\phi_X(mu)$. From \eqref{eq:phase}, $\sup_y|y^3\phi_X^{(3)}(y)|\ll X^{6/d}$. Since $m\le2X/x$ and $A(m)\ll m^{\eps_0}$, we obtain
+\[
+ x^{1+\delta}|\Delta g(x)|
+ \ll x^{1+\delta-3\rho}X^{6/d}(X/x)^{1+\eps_0}
+ \ll X^{1+\eps_0+6/d-9\rho/4}.
+\]
+The exponent is less than $\beta$ already at $d=7$. For $x>2X$ the left side is zero, proving \eqref{eq:DeltaX}.
+
+Write $f_*=Kg$. By \eqref{eq:change} and \eqref{eq:J}, for $x\ge Y$ we have
+\[
+ \phi_X(x)-Jg(x)=\sum_{m\ge1}b(m)(\Delta g)(mx)
+                    \ll X^\beta x^{-1-\delta}.
+\]
+Since $\norm{\phi_X}\ll X^{1-a}=X^\beta$ and $Jg$ vanishes below $Y$, this gives $\norm{Jg}\ll X^\beta$ and hence $\norm{f_*}\ll X^\beta$. Taking the representative $f_*=Jg+Uf_*$ and using \eqref{eq:Ubound} yields
+\[
+ |\phi_X(x)-f_*(x)|\ll X^\beta x^{-1-\delta}\qquad(x\ge Y).
+\]
+On $(0,Y)$ use $\tau<a$ to bound $\int_0^Y|V f_*|\dd x$ by $Y^{a-\tau}\norm{f_*}$. It follows that
+\[
+ \int_0^\infty V(x)f_*(x)\dd x
+       =\int_0^\infty V(x)\phi_X(x)\dd x+O_L(X^\beta).
+\]
+The sum involving $z_c$ in \eqref{eq:master} is $O(X^\beta)$ by \eqref{eq:DeltaX}, \Cref{prop:error} and $\sum_n u(n)/n\ll1$. We obtain the asymptotic formula by \Cref{lem:V} since $\beta<1-\tau$. Its leading coefficient is positive. As $\tau<1/(2d(d-1))$, \Cref{prop:product} precludes every nontrivial factorization in $\Sel$.
+\end{proof}
+
+\prescription*
+\begin{proof}
+All the required analytic and local properties, including primitivity, have now been proved. The degree distinguishes different $d$, and for fixed $d$ the coefficient $\epsilon_2(j+t/(4d))/(m+1)$ distinguishes the parameters since $|t/(4d)|\le1/4$. For $p>\max(L_d^{d/2},L_{d'}^{d'/2})$ outside $\B_0$ the common sign cancels, giving
+\[
+ a_F(p)\overline{a_G(p)}
+ =t\bar u\,v_j(p)\overline{v_l(p)}(1-1/\log p)^2 .
+\]
+The error in \eqref{eq:prescription} is summable there by $\sum_p1/(p\log p)<\infty$. At the remaining primes use $|a_F(p)|\le d$, $|a_G(p)|\le d'$ and \eqref{eq:Bprimes}. These bounds are uniform in $t,u$ for fixed degrees and columns.
+\end{proof}
+
+\phaseFamily*
+\begin{proof}
+The local formulas in \Cref{sec:local} give the two assertions on absolute values. On $\Primes$ they give
+\[
+ a_{G_\zeta}(p)=\zeta\epsilon_p\chi_p+O((\log p)^{-3})
+\]
+uniformly in $\zeta$. Thus two distinct parameters give different coefficients for all sufficiently large $p\in\Primes$. If $w_j$ is periodic with mean $w$, the partial sums of $w_j-w$ are bounded. By partial summation and \eqref{eq:mertens},
+\begin{equation}\label{eq:periodic}
+ \sum_{p_j\le x}w_j/p_j=w\log\log x+O(1).
+\end{equation}
+The indicator of $k\mid j$ has mean $1/k$. Applying \eqref{eq:periodic} and summing the errors proves the formula for $\pair{G_\zeta}{G_\xi}$.
+\end{proof}
+
+\begin{corollary}\label{cor:auto}
+For each $\zeta$ the functions $G_\zeta$ and $G_\zeta^\#(s)=\overline{G_\zeta(\bar s)}$ are distinct primitive functions and
+\[
+ \pair{G_\zeta}{G_\zeta^\#}
+       =-\frac{\zeta^2}{2k}\log\log x+O_{d,k}(1).
+\]
+No $G_\zeta$ is a finite product of standard $L$-functions of unitary cuspidal automorphic representations over $\mathbb Q$, even up to finitely many Euler factors.
+\end{corollary}
+
+\begin{proof}
+Conjugating coefficients preserves $\Sel$ and multiplication, hence primitivity. On $\Primes$ we have $a_{G_\zeta}(p)^2=\zeta^2\chi_p^2+O((\log p)^{-3})$. The mean of $\chi_{p_{kj}}^2$ over $j$ is $-1/2$, giving the stated formula by \eqref{eq:periodic}. Its leading coefficient has half the modulus of that for the diagonal sum, so the functions are distinct.
+
+For two unitary cuspidal representations $\pi,\pi'$ apply Jiang~\cite[Theorem~8.6 and Remark~8.7]{Jia} to $\pi$ and the contragredient of $\pi'$. At unramified primes the latter has prime coefficient $\overline{a_{\pi'}(p)}$. The coefficient of $\log\log x$ is one for equivalent representations and zero otherwise. In the case of a nonzero imaginary twist the integral $\int_{\log x}^\infty e^{-iuv}\dd v/v$ with $u\ne0$ is $O_u(1/\log x)$ by integration by parts. Thus for two finite products the leading coefficient is the sum of the products of the multiplicities of the common representations. It is a nonnegative integer, unchanged by finitely many primes. If $G_\zeta$ were such a product, so would be $G_\zeta^\#$, contradicting $0<|\zeta^2/(2k)|<1$.
+\end{proof}
+
+\appendix
+\section{Absolute convergence in degree 25}\label{sec:bounded}
+
+Let $\sigma_a(F)$ denote the abscissa of absolute convergence. Kaczorowski and Perelli~\cite[Section~1]{KPab} expected $\sigma_a(F)=1$ for every nonconstant $F\in\Sel$. If $\sigma_a(F)<\sigma<1$, the Ramanujan bound $a_F(p)\ll_\sigma p^{1-\sigma}$ gives
+\[
+ \sum_p\frac{|a_F(p)|^2}p\ll_\sigma
+ \sum_p\frac{|a_F(p)|}{p^\sigma}<\infty .
+\]
+Thus $\sigma_a(G_\zeta)=1$ in \Cref{thm:phase}. A different choice of norm in the interpolation argument gives a smaller abscissa.
+
+\begin{theorem}\label{thm:small}
+Two entire functions in $\Sel$ of degree $25$ with the same functional equation \eqref{eq:completion} admit the respective Euler products
+\begin{equation}\label{eq:small}
+ \prod_p(1+c_p p^{-s}),\qquad
+ \prod_p\big(1-c_p p^{-s}+c_p p^{-24s}-p^{-25s}\big)^{-1}.
+\end{equation}
+In each product the real coefficients $c_p$ satisfy $|c_p|<1$ and $\sum_p|c_p|p^{-3/5}\le1/8$. Both the Euler products and the Dirichlet series converge absolutely on $\Real s\ge3/5$, and $\pair{F}{F}\le1/8$ for both functions. The first has $|a_F(n)|\le1$ for all $n$, and the second satisfies \eqref{eq:unit}.
+\end{theorem}
+
+\subsection{Interpolation with nonnegative weights}
+
+Here $d=25$, $Y=L^{25/2}$ and $w(x)=x^{-3/5}$. Take $L$ large. For $x\ge Y$ let $Df(x)$ be the average of $f(p)$ over the primes $x<p\le x+x^{4/5}$. Write $d_p(x)$ for the weights of this average and set them to zero for $x<Y$. Put $E=-(I-D)R$ on real functions. Write $\norm f_w=\sup_{x>0}|f(x)|/w(x)$, and for a sequence put $\seq{z}{w}=\sum_{n\ge1}|z_n|w(n)$.
+
+\begin{lemma}\label{lem:smalloperator}
+For all sufficiently large $L$ there is a real-linear map $T$ taking sequences of finite $\seq{\cdot}{w}$ to sequences supported on primes $p>Y$ such that
+\begin{align}
+ \seq{Tz}{w}&\le (64/63)\seq{z}{w},&
+ \seq{Te_1}{w}&\le1/63,&
+ \sup_p |(Tz)_p|&\le\tfrac12\seq{z}{w},\label{eq:smallop}\\
+ \sum_n(z+Tz)_n f(n)&=0
+       \quad\text{for real } f\in\mathcal T .\notag
+\end{align}
+Here $e_1$ is the sequence supported at one with value one.
+\end{lemma}
+
+\begin{proof}
+Let $e(x,y)$ be the kernel of $E$ in \eqref{eq:R}. Put
+\[
+ C=1+|\mathbb S^{24}|\int_0^\infty
+          \big(v^9|\Omega(v)|+v^{10}|\Omega'(v)|\big)\dd v ,
+\]
+which is finite by \eqref{eq:Omega}. Substitution of $v=(xy)^{1/25}/L^2$ gives
+\[
+ \int_0^\infty |e(x,y)|w(y)\dd y
+ \le C L^{-5}x^{-2/5}
+   \begin{cases}1&(x<Y),\\ x^{-1/5}&(x\ge Y).\end{cases}
+\]
+Indeed in the second range the difference is an average of $\Omega(v)-\Omega(\lambda v)$ with $1\le\lambda=(p/x)^{1/25}\le1+x^{-1/5}$. Integrating the derivative from $1$ to $\lambda$ bounds the integral of this difference against $v^9$ by $(\lambda-1)\int_0^\infty v^{10}|\Omega'(v)|\dd v$. Dividing by $w(x)$ bounds the norm of the operator with absolute kernel by $\kappa=C L^{-5/2}$. Choose $L$ with $\kappa\le1/64$.
+
+Set $P_p=\sum_{j\ge0} E^j d_p$. Since $\sum_p w(p)d_p(x)\le w(x)$, iterating the absolute kernel gives
+\[
+ \sum_p w(p)|P_p(x)|\le\frac{w(x)}{1-\kappa},\qquad
+ \sum_p w(p)|P_p(1)|\le\frac{\kappa}{1-\kappa}.
+\]
+The second sum starts at $j=1$ since $d_p(1)=0$. For real $f\in\mathcal T$ we have $f=Df+Ef$ and $\norm f_w<\infty$, so iteration gives $f(x)=\sum_p P_p(x)f(p)$. Setting $(Tz)_p=-\sum_n z_nP_p(n)$ gives the vanishing and the two weighted norm estimates.
+
+By \eqref{eq:primes} the average has at least $x^{4/5}/(2\log x)$ terms for $x\ge Y$ if $L$ is large. Hence $\norm{d_p}_w\le 2\cdot2^{1/5}p^{-1/5}\log p$ since $p/2\le x\le p$ on its support. Thus $\norm{P_p}_w\le4p^{-1/5}\log p$. Choosing $L$ so that $8x^{-1/5}\log x\le1$ for $x\ge Y$ gives the pointwise bound.
+\end{proof}
+
+\begin{proof}[Proof of \Cref{thm:small}]
+For either product in \eqref{eq:small} let $a_c$ denote its coefficient sequence. We take $c$ supported on primes $p>Y$ with $\seq c w\le1/8$, and work in the Banach algebra for Dirichlet convolution with norm $\seq{\cdot}w$. For the second product put
+\[
+ u_p=c_p e_p-c_p e_{p^{24}}+e_{p^{25}},\qquad
+ a_c=\prod_p(e_1-u_p)^{-1},\qquad U(c)=a_c-e_1-c,
+\]
+where $e_n$ has unit mass at $n$. Then
+\[
+ \sum_p\seq{u_p}w
+ \le (1+2^{-69/5})\seq c w+\sum_{n\ge2}n^{-15}<1/6.
+\]
+The sum of the terms of first order in the $u_p$, after subtracting $c$, has norm and Lipschitz constant less than $10^{-3}$, since $\sum_{n\ge2}n^{-15}\le2^{-15}+2^{-14}/14$. For the terms of order $k\ge2$ we can sum over all ordered $k$-tuples of primes to bound the absolute values. For the difference of two products take the difference one position at a time. We obtain
+\begin{align*}
+ \seq{U(c)}w&\le10^{-3}+\sum_{k\ge2}6^{-k}<0.035,\\
+ \seq{U(c)-U(c')}w
+ &\le\left(10^{-3}+1.001\sum_{k\ge2} k6^{1-k}\right)\seq{c-c'}w
+       <0.45\seq{c-c'}w .
+\end{align*}
+The same bounds hold for the first product, where $u_p=c_pe_p$ and only distinct primes occur in each term of $\prod_p(e_1+u_p)$.
+
+By \Cref{lem:smalloperator}, $c\mapsto T(e_1+U(c))$ maps the ball into itself since $1/63+(64/63)\cdot0.035<1/8$, and is a contraction. At its fixed point $|c_p|\le(1+0.035)/2<1$. Also $a_c=e_1+U(c)+T(e_1+U(c))$, so \eqref{eq:test} follows by taking the real part of $f\in\mathcal T$ in \Cref{lem:smalloperator}.
+
+For the second product write the denominator as $(1-c_pZ)-Z^{24}(Z-c_p)$. The same argument as for \eqref{eq:Pc} puts all its roots on the unit circle, with simplicity following from the positive argument derivative $24+(1-c_p^2)/|Z-c_p|^2$ there. For the first product the coefficients are bounded by one and the logarithmic coefficients at $p^l$ are $(-1)^{l+1}c_p^l/l$. Thus \Cref{lem:mellin} applies in both cases. The norm convergence already proved gives absolute convergence on $\Real s\ge3/5$ and equality there by analytic continuation and continuity. Finally $|c_p|^2/p\le |c_p|p^{-3/5}$.
+\end{proof}
+
+\section{Prime sums of order \texorpdfstring{$\log x$}{log x}}\label{sec:large}
+
+Without the local restriction \eqref{eq:unit} the prime sums can grow much faster. We give a second construction in which the coefficients vanish off the squarefree integers. The mixed sum will be negative of order $\log x$, even though the two series converge absolutely on $\Real s=1$.
+
+\begin{restatable}{theorem}{largeSums}\label{thm:large}
+There are two entire functions $F_+,F_-\in\Sel$ of degree~$101$ with real coefficients and the same functional equation such that, for $\varepsilon,\delta\in\{+1,-1\}$,
+\[
+ \pair{F_\varepsilon}{F_\delta}=\varepsilon\delta\,W(x)+O(1),
+ \qquad W(x)=(\log 2)^{39}\log x+\frac{39}{2}(\log 2)^{40}\log\log x .
+\]
+Both functions have Euler products $\prod_p(1+a_{F_\varepsilon}(p)p^{-s})$ converging absolutely on $\Real s\ge1$.
+\end{restatable}
+
+Kaczorowski and Perelli~\cite[p.~443, Remark~2]{KPtw} describe the expected local factors as reciprocals of polynomials. The factors in \Cref{thm:large} are nonconstant polynomials at infinitely many primes. Also $\sigma_a(F_\pm)=1$ by the argument at the start of Appendix~\ref{sec:bounded}.
+
+\subsection{A sparse set of primes}
 
 To make $\pair{F_+}{F_+}$ grow like $\log x$, we want the contribution of each interval $[2^j,2^{j+1})$ to tend to a positive constant. For large $j$ we shall take $a_{F_\pm}(p)=\pm(\log p)^{20}$ at every $j^{39}$th prime in this interval. The remaining primes will contribute a bounded sum over all intervals.
 
-For each $j\ge1$, list the primes in $[2^j,2^{j+1})$ in increasing order, starting with index one. Let $S$ consist of the primes whose indices in their respective intervals are divisible by $j^{39}$. Write
+For each $j\ge1$, list the primes in $[2^j,2^{j+1})$ in increasing order, starting with index one. Let $S_0$ consist of the primes whose indices in their respective intervals are divisible by $j^{39}$. Write
 \[
- M_{a,j}=\sum_{\substack{2^j\le p<2^{j+1}\\p\in S}}\frac{(\log p)^a}{p}.
+ M_{a,j}=\sum_{\substack{2^j\le p<2^{j+1}\\p\in S_0}}\frac{(\log p)^a}{p}.
 \]
 
 \Needspace{6\baselineskip}
 \begin{lemma}\label{lem:sparse}
 For $y^{7/10}\le h\le y^{99/100}$ and $y$ sufficiently large,
 \begin{equation}\label{eq:sparse}
- \#\{y<p\le y+h:p\in S\}\ll\frac h{(\log y)^{40}},
+ \#\{y<p\le y+h:p\in S_0\}\ll\frac h{(\log y)^{40}},
  \qquad
- \#\{y<p\le y+h:p\notin S\}\asymp\frac h{\log y}.
+ \#\{y<p\le y+h:p\notin S_0\}\asymp\frac h{\log y}.
 \end{equation}
 For $a=0,34,40$ we have
 \begin{equation}\label{eq:block}
@@ -413,9 +1065,9 @@ For $a=0,34,40$ we have
 \end{equation}
 In particular, with $W$ as in \Cref{thm:large},
 \begin{equation}\label{eq:momentS}
- \sum_{p\in S}\frac{(\log p)^{34}}{p}<\infty,
+ \sum_{p\in S_0}\frac{(\log p)^{34}}{p}<\infty,
  \qquad
- \sum_{\substack{p\le x\\p\in S}}\frac{(\log p)^{40}}{p}=W(x)+O(1).
+ \sum_{\substack{p\le x\\p\in S_0}}\frac{(\log p)^{40}}{p}=W(x)+O(1).
 \end{equation}
 \end{lemma}
 
@@ -443,207 +1095,144 @@ For $a=34$ we obtain $M_{34,j}=O(j^{-6})$. For $a=40$ we obtain
 There are $(\log x)/\log 2+O(1)$ complete intervals, and the last incomplete one contributes $O(1)$. Summation proves \eqref{eq:momentS}.
 \end{proof}
 
-For the rest of this section take $L$ to be a sufficiently large integer and set
-\[
- d=101,\qquad q=40,\qquad H(x)=x^{31/32},\qquad
- Y=L^{101/2},\qquad \B=\{p\ge Y:p\notin S\}.
-\]
+\subsection{Prescribing large coefficients}
 
-\Needspace{6\baselineskip}
-We can now prescribe the coefficients at the selected primes independently.
+Take $d=101$, $Y=L^{101/2}$ and $\B=\{p>Y:p\notin S_0\}$. We prove a prescription result, this time allowing the linear coefficient to grow.
 
 \begin{proposition}\label{prop:prescribe}
-For every sufficiently large $L$ and every family of real numbers $\alpha_p$ indexed by $p\in S$, $p\ge Y$, with $|\alpha_p|\le(\log p)^{20}$, there is an entire function $F\in\Sel$ with
+For every sufficiently large integer $L$ and every choice of real $\alpha_p$ at $p>Y$ in $S_0$ with $|\alpha_p|\le(\log p)^{20}$, there is an entire $F\in\Sel$ with real coefficients, functional equation \eqref{eq:completion} and
 \[
  F(s)=\prod_p(1+a_F(p)p^{-s}),\qquad
- \Lambda_F(s)=(L^2/\pi)^{101s/2}\Gamma(101s/2)F(s)=\Lambda_F(1-s).
+ \sum_n |a_F(n)|/n<\infty,\qquad
+ \begin{cases}
+ a_F(p)=0 & (p\le Y),\\
+ a_F(p)=\alpha_p & (p>Y,\ p\in S_0),\\
+ |a_F(p)|\le(\log p)^{-3}&(p\in\B).
+ \end{cases}
 \]
-Its coefficients are real, $\sum_n |a_F(n)|/n<\infty$, and
-\begin{equation}\label{eq:prescribed}
- \begin{aligned}
- a_F(p)&=0 &&(p<Y),\\
- a_F(p)&=\alpha_p &&(p\ge Y,\ p\in S),\\
- |a_F(p)|&\le(\log p)^{-3} &&(p\in\B).
- \end{aligned}
-\end{equation}
 \end{proposition}
 
-To apply \Cref{lem:midpoint} with $b_0=1$, we first estimate each term of $(Tz)_p$. We then use multiplicativity to bound the sum over indices near $p$.
-
-\subsection{A pointwise bound for the coefficients at primes}
-
-On real sequences supported on $\B$ use the weighted supremum norm
+Here the preliminary product is $1$, so $A=b=e_1$ and $Sf=f$. Use the single set $\B$ in \Cref{lem:weights}, with
 \[
-  \norm{c}_{\B}=\sup_{p\in\B}(\log p)^3|c_p|.
+ q=40,\qquad \rho=1/32,\qquad H(x)=x^{31/32},\qquad
+ \mu=1,\qquad \Gamma_p=\{1,i\}.
 \]
-For a sequence $z$ put $\seq{z}{\beta}=\sum_{n\ge1}|z_n|n^{-\beta}$. When $\seq{z}{1}<\infty$, define
+Equation \eqref{eq:density} holds with constant one by \eqref{eq:primes} and \Cref{lem:sparse}. In particular $D$ acts by the same scalar weights on both real coordinates. We can take $E=-\Delta\RF$ directly. Indeed, for $0\le j\le40$, differentiating \eqref{eq:R} gives
 \[
- \Delta_L(z)=
-   \sup_{x\ge Y/2}\frac{(\log x)^4}{H(x)}
-    \sum_{x\le n\le x+160H(x)}|z_n|.
+ |x^j(Rf)^{(j)}(x)|\ll L^{-d(1-2a)}x^{-a}\norm f
 \]
-Take $w(r)=\min(r^{-100},r^{-101})$. Since $w_n\le L^{101}/n$, every $z$ with $\seq{z}{1}<\infty$ satisfies $\sum_n w_n|z_n|<\infty$. Each interval used in \Cref{lem:interpolation} has left endpoint $y\asymp x$ and length $H(x)$ between $y^{7/10}$ and $y^{99/100}$. Thus \Cref{lem:sparse} supplies the required prime count.
+since $v^l|\Omega^{(l)}(v)|\ll v^{-da}$ for $0\le l\le40$ by $B_d=50>40+da$. Thus \eqref{eq:taylor} gives \eqref{eq:E} for $x\ge Y$ since $q\rho=5/4$. At $x=1$ use \eqref{eq:Rbound}. For $f\in\mathcal T$ we have $Ef=\Delta f$.
 
-For $p\in\B$ set
+The proof of \Cref{prop:recover} now applies with $J_{p,\lambda}=\bar\lambda d_p$. In fact, \eqref{eq:variation} and the support condition give
+$\int_0^\infty x^{-s}|J_{p,\lambda}(x)|\dd x\ll p^{-s}\log p$ for $s=a,\tau$. No choice of signs is needed.
+
+Take $B_c$ to be the squarefree coefficient sequence of the product in \Cref{prop:prescribe}, with $a_F(p)=c_p$ for $p\in\B$. As in \eqref{eq:zc}, $z_c$ is $B_c$ with the coefficients at the individual primes in $\B$ removed. We need a new bound in place of \Cref{lem:short} because prime coefficients at $p\in S_0$ may now be large.
+
+Define $h$ multiplicatively on squarefree integers by $h(1)=1$ and
 \[
- I_p=[p-79H(p),p],\qquad
- B_L(p)=\left(1+\frac{p^{1/101}}{L^{3/2}}\right)^{-10}.
-\]
-
-\begin{lemma}\label{lem:pointwise}
-For all sufficiently large $L$ we have $\kappa\ll L^{-50}(1+\log L)$. The functions $P_p$ of \Cref{lem:correction} satisfy
-\begin{equation}\label{eq:responses}
- |P_p(r_n)|\ll\log p\left(\frac{\mathbf{1}_{I_p}(n)}{H(p)}
-                     +\frac{L^{-50}}{n}B_L(p)\right).
-\end{equation}
-Consequently
-\begin{equation}\label{eq:pointwise}
- \norm{Tz}_{\B}\ll \Delta_L(z)+L^{-50}(1+\log L)^4\seq{z}{1}
-\end{equation}
-whenever the right side is finite.
-\end{lemma}
-
-\begin{proof}
-Here $m=50$ and $q\rho=5/4$. We first show that
-\begin{equation}\label{eq:decay}
- |k(r,t)|\ll L^{-50}w(r)t^{100}(1+t/\sqrt L)^{-10}.
-\end{equation}
-For $r<R=L^{-1/2}$ this follows from \eqref{eq:error}, since $r^{100}(1+rt)^{-50}$ is increasing in $r$. For $r\ge R$ the same estimate \eqref{eq:error} gives
-\[
- |k(r,t)|\ll t^{100} x^{-5/4}(rt)^{40}(1+rt)^{-50}
-       \le t^{100} x^{-5/4}(1+rt)^{-10},
- \qquad x=(Lr)^{101}.
-\]
-Now $x^{-5/4}\le x^{-1}=L^{-101}r^{-101}\le L^{-101}\sqrt L\,w(r)$ on this range. This proves \eqref{eq:decay}. Since $w(t)t^{100}=\min(1,1/t)$, integration in \eqref{eq:weights} gives the stated bound on $\kappa$.
-
-The first term $d_p$ in the series for $P_p$ accounts for the interval $I_p$ in \eqref{eq:responses}, by \eqref{eq:local}. For the rest of the series, \eqref{eq:tail} reduces the problem to estimating $\K d_p$. Only $t$ with $(Lt)^{101}\in I_p$ contribute. Thus \eqref{eq:local} and \eqref{eq:decay} give
-\begin{align*}
- \norm{\K d_p}_{w,\infty}
- &\ll L^{-50}\frac{\log p}{H(p)}
-   \int_{(Lt)^{101}\in I_p} t^{100}(1+t/\sqrt L)^{-10}\dd t\\
- &\ll L^{-151}\log p\,B_L(p).
-\end{align*}
-Indeed, $v=(Lt)^{101}$ gives $t^{100}\dd t=\dd v/(101L^{101})$, and $I_p$ has length $79H(p)$ and lies in $[p/2,p]$. For large $L$ we have $\kappa\le1/2$. By \eqref{eq:tail},
-\[
-  |P_p(r_n)-d_p(r_n)|\le2w_n\norm{\K d_p}_{w,\infty}
-           \ll\frac{L^{-50}}n\log p\,B_L(p),
-\]
-since $w_n\le L^{101}/n$. This proves \eqref{eq:responses}.
-
-Finally multiply \eqref{eq:responses} by $|z_n|$ and sum over $n$. With $x_p=p-79H(p)\ge p/2$ we have $79H(p)\le160H(x_p)$, so the first term contributes $O(\Delta_L(z)/(\log p)^3)$. For the second, putting $u=p^{1/101}/L^{3/2}$ gives $\log p=101(\tfrac32\log L+\log u)$ and hence $(\log p)^4 B_L(p)\ll(1+\log L)^4$. This proves \eqref{eq:pointwise}.
-\end{proof}
-
-\subsection{A sum over squarefree integers in short intervals}
-
-Define $b$ multiplicatively on squarefree integers by $b(1)=1$ and
-\[
- b(p)=
+ h(p)=
  \begin{cases}
-  0,&p<Y,\\
-  2(\log p)^{20},&p\ge Y,\ p\in S,\\
+  0,&p\le Y,\\
+  2(\log p)^{20},&p>Y,\ p\in S_0,\\
   2(\log p)^{-3},&p\in\B.
  \end{cases}
 \]
-Set $b(n)=0$ if $n$ is divisible by a square greater than one. Put $u(n)=b(n)$ unless $n$ itself is a prime in $\B$, in which case set $u(n)=0$. In particular $u(n)=b(n)$ for every composite $n$, including those divisible by primes in $\B$.
+Set $h(n)=0$ if $n$ is divisible by a square greater than one. Put $u(n)=h(n)$ unless $n$ itself is a prime in $\B$, in which case set $u(n)=0$. In particular $u(n)=h(n)$ for every composite $n$, including those divisible by primes in $\B$.
+The inequalities \eqref{eq:lip} hold by the same product difference estimate as in \Cref{lem:majorant}.
 
-\begin{lemma}\label{lem:short}
-As $L\to\infty$ we have $\seq{u}{1}=1+o(1)$ and $\Delta_L(u)=o(1)$.
+\begin{lemma}\label{lem:sparseShort}
+We have $\sum_n u(n)/n=1+o(1)$ and \eqref{eq:short} with $\mu=1$ and $H(x)=x^{31/32}$.
 \end{lemma}
 
 \begin{proof}
 We need two estimates, one for each of the two types of factorization used below.
 \begin{equation}\label{eq:moments}
- \sum_{n>1}\frac{b(n)}{n}=o(1),\qquad
- \sum_{n>1}\frac{b(n)^{3/2}(\log n)^4}{n}=o(1).
+ \sum_{n>1}\frac{h(n)}{n}=o(1),\qquad
+ \sum_{n>1}\frac{h(n)^{3/2}(\log n)^4}{n}=o(1).
 \end{equation}
-Both follow from one Euler product. Define $b^\sharp$ multiplicatively on squarefree integers by $b^\sharp(p)=b(p)^{3/2}(\log p)^4$ and set it to zero elsewhere. If $b(p)>0$, then $\sqrt{b(p)}(\log p)^4\ge1$. For $n>1$ with $b(n)>0$, we have $\log n\le\prod_{p\mid n}\log p$ since each $\log p\ge2$. Thus
+Both follow from one Euler product. Define $h^\sharp$ multiplicatively on squarefree integers by $h^\sharp(p)=h(p)^{3/2}(\log p)^4$ and set it to zero elsewhere. If $h(p)>0$, then $\sqrt{h(p)}(\log p)^4\ge1$. For $n>1$ with $h(n)>0$, we have $\log n\le\prod_{p\mid n}\log p$ since each $\log p\ge2$. Thus
 \[
- \max\{b(n),b(n)^{3/2}(\log n)^4\}\le b^\sharp(n)\qquad(n>1).
+ \max\{h(n),h(n)^{3/2}(\log n)^4\}\le h^\sharp(n)\qquad(n>1).
 \]
-On the $j$th dyadic interval the contribution to $\sum_p b^\sharp(p)/p$ from $S$ is $O(M_{34,j})=O(j^{-6})$. The remaining primes contribute $O(j^{-3/2})$, since their number is $O(2^j/j)$ by the count in \Cref{lem:sparse} and each contributes $O(2^{-j}j^{-1/2})$. As $b^\sharp(p)=0$ for $p<Y$,
+On the $j$th dyadic interval the contribution to $\sum_p h^\sharp(p)/p$ from $S_0$ is $O(M_{34,j})=O(j^{-6})$. The remaining primes contribute $O(j^{-3/2})$, since their number is $O(2^j/j)$ by the count in \Cref{lem:sparse} and each contributes $O(2^{-j}j^{-1/2})$. As $h^\sharp(p)=0$ for $p\le Y$,
 \[
- \sum_{n>1}\frac{b^\sharp(n)}n
-   =\prod_p\left(1+\frac{b^\sharp(p)}p\right)-1=o(1).
+ \sum_{n>1}\frac{h^\sharp(n)}n
+   =\prod_p\left(1+\frac{h^\sharp(p)}p\right)-1=o(1).
 \]
-This proves \eqref{eq:moments} and in particular $\seq{u}{1}=1+o(1)$.
+This proves \eqref{eq:moments} and in particular $\sum_n u(n)/n=1+o(1)$.
 
-Fix $x\ge Y/2$ and write $H=H(x)$. We bound the sum of $u(n)$ over the interval $[x,x+160H]$, which lies in $[x,2x]$ for $L$ large. First consider integers with a prime factor $p\ge x^{1/8}$. Write $n=ap$, so $a\le2x^{7/8}$. For fixed $a$, the prime lies in $[y,y+h]$ with
+Fix $x\ge Y/2$ and write $H=H(x)$. We bound the sum of $u(n)$ over the interval $[x,x+4H]$, which lies in $[x,2x]$ for $L$ large. First consider integers with a prime factor $p\ge x^{1/8}$. Write $n=ap$, so $a\le2x^{7/8}$. For fixed $a$, the prime lies in $[y,y+h_0]$ with
 \[
- y=x/a,\qquad h=160H/a=160y x^{-1/32}.
+ y=x/a,\qquad h_0=4H/a=4y x^{-1/32}.
 \]
-Since $y\le x\le (2y)^8$, we have $y^{7/10}\le h\le y^{99/100}$ for $L$ large, and $\log y\asymp\log x$. By \eqref{eq:sparse}, the sum of $b(p)$ over this interval is $O(h/(\log x)^4)$ for $p\notin S$ and $O(h/(\log x)^{20})$ for $p\in S$. Including the left endpoint does not affect these bounds. For $a=1$ only the latter primes contribute to $u$. For $a>1$ we can bound $u(ap)$ by $b(a)b(p)$. The total contribution is thus
+Since $y\le x\le (2y)^8$, we have $y^{7/10}\le h_0\le y^{99/100}$ for $L$ large, and $\log y\asymp\log x$. By \eqref{eq:sparse}, the sum of $h(p)$ over this interval is $O(h_0/(\log x)^4)$ for $p\notin S_0$ and $O(h_0/(\log x)^{20})$ for $p\in S_0$. Including the left endpoint does not affect these bounds. For $a=1$ only the latter primes contribute to $u$. For $a>1$ we can bound $u(ap)$ by $h(a)h(p)$. The total contribution is thus
 \[
  \ll\frac{H}{(\log x)^{20}}
-     +\frac{H}{(\log x)^4}\sum_{a>1}\frac{b(a)}a
+     +\frac{H}{(\log x)^4}\sum_{a>1}\frac{h(a)}a
    =o\left(\frac{H}{(\log x)^4}\right).
 \]
 
-It remains to consider squarefree $n$ all of whose prime factors are less than $x^{1/8}$. Write $n=n_1n_2n_3$ with each $n_i\ge x^{1/4}$. Indeed, multiply primes until the product first reaches $x^{1/4}$ and repeat with the remaining primes. Each of the first two products is less than $x^{3/8}$, leaving a third product greater than $x^{1/4}$. Relabel so that $b(n_1)\ge b(n_2)\ge b(n_3)$, and put $k=n_1n_2$. Then
+It remains to consider squarefree $n$ all of whose prime factors are less than $x^{1/8}$. Write $n=n_1n_2n_3$ with each $n_i\ge x^{1/4}$. Indeed, multiply primes until the product first reaches $x^{1/4}$ and repeat with the remaining primes. Each of the first two products is less than $x^{3/8}$, leaving a third product greater than $x^{1/4}$. Relabel so that $h(n_1)\ge h(n_2)\ge h(n_3)$, and put $k=n_1n_2$. Then
 \[
   x^{1/2}\le k\le 2x^{3/4}<H,
-  \qquad b(n)=b(k)b(n_3)\le b(k)^{3/2}.
+  \qquad h(n)=h(k)h(n_3)\le h(k)^{3/2}.
 \]
 There are $O(H/k)$ multiples of $k$ in our interval. Consequently the remaining contribution is
 \[
- \ll H\sum_{x^{1/2}\le k\le 2x^{3/4}}\frac{b(k)^{3/2}}{k}
+ \ll H\sum_{x^{1/2}\le k\le 2x^{3/4}}\frac{h(k)^{3/2}}{k}
  \ll\frac{H}{(\log x)^4}
-        \sum_{k>1}\frac{b(k)^{3/2}(\log k)^4}{k}
+        \sum_{k>1}\frac{h(k)^{3/2}(\log k)^4}{k}
  =o\left(\frac{H}{(\log x)^4}\right).
 \]
 Both estimates are uniform for $x\ge Y/2$, as claimed.
 \end{proof}
 
-\subsection{The Euler product with prescribed coefficients}
-
 \begin{proof}[Proof of \Cref{prop:prescribe}]
-Use the notation of \Cref{sec:fixed}, with $\alpha_p=0$ for $p<Y$ and the prescribed $\alpha_p$ for $p\in S$, $p\ge Y$. Take $X$ to be the space of real sequences supported on $\B$ with finite norm $\norm{\cdot}_{\B}$. If $v\ge0$ and $\norm{v}_{\B}\le2$, then $v_p\le2(\log p)^{-3}$ on $\B$. Thus $Z_v(n)\le u(n)$ for all $n$, including at $p\in\B$ where both sides vanish.
+In \eqref{eq:fixed} take $V=0$. By \Cref{lem:sparseShort} both \eqref{eq:column} and \eqref{eq:columnE} hold, so the proof of \Cref{prop:fixed} gives a real solution with $\norm c_*\le1$. The identity \eqref{eq:master} yields \eqref{eq:test}.
 
-The largest correction allowed by this bound is
-\begin{equation}\label{eq:eta}
- \eta_L:=\sup_{|z_n|\le u(n)}\norm{Tz}_{\B}
-       =\sup_{p\in\B}(\log p)^3\sum_n u(n)|P_p(r_n)|.
-\end{equation}
-Indeed, for each fixed $p$ take $z_n=u(n)\operatorname{sgn}P_p(r_n)$ in \eqref{eq:operator}. By \Cref{lem:pointwise,lem:short},
-\[
- \eta_L\ll\Delta_L(u)+L^{-50}(1+\log L)^4\seq{u}{1}=o(1).
-\]
-In particular every $z$ with $|z_n|\le u(n)$ belongs to the domain of $T$. For $\eta_L\le1/2$, \Cref{lem:midpoint} with $b_0=1$ gives a unique solution of $c=Tz_c$ in the closed unit ball. The choice of $L$ is uniform in the prescribed coefficients.
-
-Since $a_c=z_c+Tz_c$, \Cref{lem:correction} gives \eqref{eq:test}. For $p\ge Y$ we have $|a_c(p)|\le(\log p)^{20}\le p^{1/4}$ when $L$ is large. Hence \Cref{lem:mellin} applies with $\theta=1/4$. Finally $|a_c(n)|\le b(n)$, so \eqref{eq:moments} gives $\sum_n |a_c(n)|/n<\infty$. Thus the Dirichlet series and the Euler product both converge absolutely up to the line $\Real s=1$ and agree there by continuity.
+We have $|a_F(p)|\le(\log p)^{20}\le p^{1/4}$ for $p>Y$ if $L$ is sufficiently large. Multiplying over distinct prime factors gives the Ramanujan bound, since $(\log p)^{20}\le p^\eta$ for all sufficiently large $p$ for each $\eta>0$. The logarithmic coefficients are $(-1)^{l+1}a_F(p)^l/l$, so we may take $\theta=1/4$. Now apply \Cref{lem:mellin}. Finally $|a_F(n)|\le h(n)$, and \eqref{eq:moments} proves absolute convergence up to $\Real s=1$.
 \end{proof}
 
 \largeSums*
 \begin{proof}
-Apply \Cref{prop:prescribe} at the same $L$ with $\alpha_p=\pm(\log p)^{20}$. For $p\in S$, $p\ge Y$, the summand in $\pair{F_\varepsilon}{F_\delta}$ is $\varepsilon\delta(\log p)^{40}/p$. The absolute contribution from $\B$ is at most
+Apply \Cref{prop:prescribe} at the same $L$ with $\alpha_p=\pm(\log p)^{20}$. For $p\in S_0$, $p>Y$, the summand in $\pair{F_\varepsilon}{F_\delta}$ is $\varepsilon\delta(\log p)^{40}/p$. The absolute contribution from $\B$ is at most
 \[
   \sum_{p\in\B}\frac{1}{p(\log p)^6}<\infty.
 \]
-Omitting the finitely many primes below $Y$ changes the sum in \eqref{eq:momentS} by a bounded amount. Now \Cref{lem:sparse} gives the assertion.
+Omitting the finitely many primes at most $Y$ changes the sum in \eqref{eq:momentS} by a bounded amount. Now \Cref{lem:sparse} gives the assertion.
 \end{proof}
 
-We can also prescribe the coefficient of $\log\log x$ in a diagonal sum. Taking $v=t$ in the following corollary gives every coefficient $\alpha=t^2\ge0$.
+The same set of primes gives unbounded leading coefficients of $\log\log x$ in a single degree.
 
 \begin{corollary}\label{cor:arbitrary}
-There is a family $(G_t)_{t\in\R}$ of entire functions of degree~$101$ in $\Sel$, all with the same functional equation, such that
+There is a family $(F^*_t)_{t\in\R}$ of entire functions of degree~$101$ in $\Sel$, all with the same functional equation, such that
 \[
-    \pair{G_t}{G_v}=tv\log\log x+O_{t,v}(1)\qquad(t,v\in\R).
+    \pair{F^*_t}{F^*_v}=tv\log\log x+O_{t,v}(1)\qquad(t,v\in\R).
 \]
 \end{corollary}
 
 \begin{proof}
-Fix one $L$ as in \Cref{prop:prescribe}. For a selected prime $p\in[2^j,2^{j+1})$ with $p\ge Y$, prescribe $\alpha_p=tj^{39/2}$ if $|t|j^{39/2}\le(\log p)^{20}$ and zero otherwise. For each $t$ the inequality holds for all sufficiently large $j$. By \eqref{eq:block} with $a=0$,
+Fix one $L$ as in \Cref{prop:prescribe}. For a selected prime $p\in[2^j,2^{j+1})$ with $p>Y$, prescribe $\alpha_p=tj^{39/2}$ if $|t|j^{39/2}\le(\log p)^{20}$ and zero otherwise. For each $t$ the inequality holds for all sufficiently large $j$. By \eqref{eq:block} with $a=0$,
 \[
  j^{39} M_{0,j}=\int_j^{j+1}\frac{\dd u}{u}+O(j^{-3})
              =\log\frac{j+1}{j}+O(j^{-3}).
 \]
-For fixed $t,v$, the contribution of $S$ to $\pair{G_t}{G_v}$ on each sufficiently large complete interval is $tv$ times this expression. The logarithms telescope to $\log\log x+O_{t,v}(1)$, the errors are summable, and the last incomplete interval contributes $O_{t,v}(1)$. The primes in $\B$ contribute $O(1)$ as in the proof of \Cref{thm:large}.
+For fixed $t,v$, the contribution of $S_0$ to $\pair{F^*_t}{F^*_v}$ on each sufficiently large complete interval is $tv$ times this expression. The logarithms telescope to $\log\log x+O_{t,v}(1)$, the errors are summable, and the last incomplete interval contributes $O_{t,v}(1)$. The primes in $\B$ contribute $O(1)$ as in the proof of \Cref{thm:large}.
 \end{proof}
 
-\section{Primitive factors}\label{sec:primitive}
+\subsection{Primitive factors}
 
 The degree is additive under multiplication, and every nonconstant member of $\Sel$ has degree at least one~\cite[Theorem~3.1]{CG}. In particular each $F_\varepsilon$ has a factorization into primitive functions of length at most $101$, counting multiplicities. To find the same pair of factors for all three inequalities, we will discard factors with small diagonal sums and show that the two remaining sums of coefficient vectors still nearly cancel.
 
-\primitivePair*
+\begin{theorem}\label{thm:primitive}
+Factor $F_+$ and $F_-$ from \Cref{thm:large} into primitive functions in any way. There are distinct factors $P$ of $F_+$ and $Q$ of $F_-$ and a constant $c>0$ such that
+\[
+  \min\big\{\pair{P}{P},\,\pair{Q}{Q},\,-\Real\pair{P}{Q}\big\}
+     \ge c\log x
+\]
+for infinitely many $x=2^j$ with $j\in\N$.
+\end{theorem}
+
 \begin{proof}
 Fix factorizations $F_+=U_1\dotsm U_h$ and $F_-=V_1\dotsm V_k$ into primitive functions, allowing repetitions. For $G\in\Sel$ let
 \[
@@ -654,9 +1243,10 @@ Take the inner product linear in its first variable. With $u_i=\mathbf a_x(U_i)$
   A:=\mathbf a_x(F_+)=\sum_{i=1}^h u_i,\qquad
   B:=\mathbf a_x(F_-)=\sum_{j=1}^k v_j.
 \]
-Write $W=W(x)$. On $S$ the coefficients of $F_+$ and $F_-$ cancel. Off $S$ each coordinate of $A+B$ is $O(p^{-1/2}(\log p)^{-3})$. Together with \Cref{thm:large} this gives
+Writing $W=W(x)$, we have $\norm A^2=\norm B^2+O(1)=W+O(1)$ by \Cref{thm:large}. Thus
 \[
- \norm{A+B}^2=O(1),\qquad \norm{A}^2=W+O(1),\qquad \norm{B}^2=W+O(1).
+ \norm{A+B}^2=\norm A^2+\norm B^2+2\Real\pair{F_+}{F_-}
+             =2W-2W+O(1)=O(1).
 \]
 
 Retain the indices
@@ -686,153 +1276,25 @@ For all sufficiently large $x$, the sum of $\Real\langle u_i,v_j\rangle$ over $I
 The first inequality forces $U_i\ne V_j$. At $x=2^\ell$ there are only $hk$ possible index pairs, so a fixed pair works for infinitely many $\ell$. Since $h,k\le101$ and $W(x)\ge(\log 2)^{39}\log x$ for $x\ge e$, one can take $c=(\log 2)^{39}/(128\cdot101^2)$.
 \end{proof}
 
-\paragraph{Choosing the primitive factors.}
+\subsection{Direct construction of primitive functions}
 
-The proof of \Cref{thm:primitive} applies to every pair of factorizations into primitive functions. To specify a particular pair $P,Q$, we first choose one ordered factorization of each of $F_+$ and $F_-$. We do this by minimizing successive Dirichlet coefficients on a compact set of factorizations.
+The argument with primitive factors works for any pair as in \Cref{thm:large}. If we use the oscillatory integral of \Cref{lem:V} in constructing the coefficients, we can also arrange for the two functions themselves to be primitive.
 
-With the parameters of \Cref{sec:prescribe}, choose the least integer $L\ge2$ for which the following conditions hold. We require
-\[
- Y/2\ge e^4,\qquad (\log p)^{20}\le p^{1/4}\ (p\ge Y),\qquad
- 79H(x)\le x/2\ (x\ge Y/2).
-\]
-All forty sets $\mathcal P_j(r)$ must be nonempty for $r\ge R$. For the average over their Cartesian product in \Cref{lem:interpolation} we require $C_D<\infty$ and $\kappa\le1/2$ in \eqref{eq:weights}, and $\eta_L\le1/2$ in \eqref{eq:eta}. All sufficiently large integers $L$ satisfy these conditions by \Cref{sec:prescribe}. With this $L$ the two fixed points for $\alpha_p=\pm(\log p)^{20}$ on $S$ above the cutoff determine $F_+,F_-$.
-
-For either of these functions let $h$ be the maximum length of a factorization into nonconstant members of $\Sel$. Every factor in such a factorization is primitive. Consider ordered factorizations $(G_1,\ldots,G_h)$ of this length. Take the least integer $B\ge3$ for which there is such a factorization whose factors $G$ all admit data in \eqref{eq:fe} with at most $B$ gamma factors, $Q,\lambda_j\in[1/B,B]$, $|\mu_j|\le B$, and satisfy
-\begin{equation}\label{eq:compactbounds}
- \begin{gathered}
-   (s-1)^B G(s)\ \text{entire},\qquad
-   |(s-1)^B G(s)|\le \exp\big((B(1+|s|))^B\big),\\
-   |b_G(p^\nu)|\le Bp^{\nu(1/2-1/B)},\qquad
-   \max_{2\le n\le B}|a_G(n)|\ge 1/B.
- \end{gathered}
-\end{equation}
-For any one ordered factorization, a common $B$ exists by the axioms and nonconstancy of its finitely many factors. For $\ell=2,3,\ldots$ choose successively the least positive integer $M_\ell$ for which some factorization satisfying all preceding bounds also satisfies
-\begin{equation}\label{eq:ramcompact}
-   |a_G(n)|\le M_\ell n^{1/\ell}\qquad(n\ge1)
-\end{equation}
-for every factor. Each step is possible by the Ramanujan bound.
-
-\Needspace{5\baselineskip}
-\begin{lemma}\label{lem:compact}
-The set of tuples $\big((a_{G_i}(n))_{n\ge1}\big)_{i=1}^h$ arising from the ordered factorizations satisfying all the preceding bounds is nonempty and compact in the topology of coordinatewise convergence.
-\end{lemma}
+\begin{corollary}\label{cor:squarefreePrimitive}
+In \Cref{prop:prescribe} one may require $F$ to be primitive in $\Sel$. In particular, this holds simultaneously for the two functions in \Cref{thm:large} and for the family in \Cref{cor:arbitrary}.
+\end{corollary}
 
 \begin{proof}
-For each factor record its parameters in \eqref{eq:fe}, the coefficients $a_G(n)$ and the entire function $H_G(s)=(s-1)^B G(s)$. These data lie in a compact product. The parameter sets are compact, with finitely many choices for the number of gamma factors. The $n$th coefficient lies in a closed disk of radius $M_2\sqrt n$. The growth bound in \eqref{eq:compactbounds} defines a closed, locally bounded family of entire functions, compact for locally uniform convergence by Montel's theorem.
-
-Let $C_\ell$ be the closure in this product of the data of factorizations satisfying all bounds through $M_\ell$. These sets are nonempty and nested. Consider a point of their intersection.
-
-For each factor put $G(s)=H_G(s)/(s-1)^B$. On compact subsets of $\Real s>3/2$ the bound with $M_2$ gives a summable majorant for the Dirichlet series. Thus the series represents $G$ there, and the product of the factors is the given function. On $0<\Real s<1$ all gamma arguments have positive real parts, so \eqref{eq:fe} passes to the limit. Both identities extend by meromorphic continuation.
-
-All the bounds \eqref{eq:ramcompact} hold at this point, giving the Ramanujan bound. Normalization, multiplicativity and the lower bound excluding the constant function persist. The formal logarithm expresses $b_G(p^\nu)$ as a polynomial in $a_G(p),\ldots,a_G(p^\nu)$, so its bound in \eqref{eq:compactbounds} persists as well. For $\Real s=\sigma>1$, the prime terms of the logarithm converge absolutely by the Ramanujan bound and the higher powers do so since $2(\sigma-1/2+1/B)>1$. Exponentiating recovers the Dirichlet series. Thus each $G$ belongs to $\Sel$.
-
-Conversely, every admissible factorization gives a point in each $C_\ell$. Projecting the nonempty compact intersection onto the coefficient coordinates proves the lemma.
+Use $V$ from \Cref{lem:V} in \eqref{eq:fixed} in the proof of \Cref{prop:prescribe}. By \eqref{eq:K} the extra term is $O(p^{-\sigma_0})$, so the contraction and the conclusion of that proposition still hold. Now $S\phi_X=\phi_X$. For $x=1$ or $x\ge Y$, $\Delta\phi_X(x)$ vanishes unless $X/2\le x\le2X$, for large $X$. In this interval \Cref{lem:weights} gives
+\[
+ x^{1+\delta}|\Delta\phi_X(x)|
+ \ll X^{1+\delta-40/32+80/101}\ll X^\beta
+\]
+since $\sup_y|y^{40}\phi_X^{(40)}(y)|\ll X^{80/101}$. This proves \eqref{eq:DeltaX}. The rest of the proof of \Cref{prop:asymptotic} uses only \eqref{eq:master}, the operator bounds and $\sum_n u(n)/n\ll1$, all of which hold here. Thus the prescribed function is primitive. Using the same choices of $\alpha_p$ as before gives the other two assertions.
 \end{proof}
-
-For $n=2,3,\ldots$ in turn, and for $i=1,\ldots,h$ at each $n$, minimize first $\Real a_{G_i}(n)$ and then $\Imag a_{G_i}(n)$, each time retaining the set of minimizers. By \Cref{lem:compact} these nested compact sets have nonempty intersection. It consists of one ordered factorization, since the coefficients determine the functions.
-
-Apply this rule to $F_+$ and $F_-$. For each sufficiently large $x=2^\ell$, choose the lexicographically first pair $(i,j)\in I\times J$ minimizing $\Real\pair{U_i}{V_j}$, where $I,J$ are as in the proof of \Cref{thm:primitive}. Among the pairs that occur infinitely often take the lexicographically first and put $P=U_i$, $Q=V_j$. Along the corresponding subsequence, $\pair{P}{P},\pair{Q}{Q}\ge c\log x$ and $\Real\pair{P}{Q}\le-c\log x$.
-
-\appendix
-\section{Absolute convergence in the Selberg class}\label{sec:bounded}
-
-Let $\sigma_a(F)$ denote the abscissa of absolute convergence of $F$. Kaczorowski and Perelli~\cite[Section~1]{KPab} expected $\sigma_a(F)=1$ for every nonconstant $F\in\Sel$. This holds for $F_+$ and $F_-$. Indeed, if $\sigma_a(F)<\sigma<1$, the Ramanujan bound $a_F(p)\ll_\sigma p^{1-\sigma}$ gives
-\[
-  \sum_p\frac{|a_F(p)|^2}{p}\ll_\sigma
-  \sum_p\frac{|a_F(p)|}{p^\sigma}<\infty,
-\]
-contrary to \Cref{thm:large} for either function. The next example has a smaller abscissa.
-
-\Needspace{7\baselineskip}
-\begin{theorem}\label{thm:small}
-There is an entire function $F\in\Sel$ of degree~$25$ with an Euler product on $\Real s\ge3/5$ of the form
-\[
-  F(s)=\prod_p(1+c_p p^{-s}),\qquad
-  c_p\in\R,\qquad |c_p|\le 1,\qquad
-  \sum_p\frac{|c_p|}{p^{3/5}}\le\frac18 .
-\]
-In particular, $\sigma_a(F)\le3/5$, $|a_F(n)|\le1$ for every $n$ and $\pair{F}{F}\le1/8$ for all $x$.
-\end{theorem}
-
-Here we leave every large prime free and average over a single interval $(x,x+H(x)]$. The weights are nonnegative and sum to one. This allows us to use \Cref{lem:midpoint} with a weighted $\ell^1$ norm. The correction to the unit term is small, and every nonzero composite term contains at least two unknown coefficients.
-
-Take
-\[
-  d=25,\quad q=1,\quad H(x)=x^{4/5},\quad
-  \B=\{p:p>Y\},\quad w(r)=r^{-15}.
-\]
-Then $m=12$ and $Y=L^{25/2}$. By \eqref{eq:primes}, \Cref{lem:interpolation} applies for all sufficiently large $L$. In this case $w_n=L^{15}n^{-3/5}$, so $\sum_n w_n|z_n|=L^{15}\seq{z}{3/5}$.
-
-\begin{lemma}\label{lem:smalloperator}
-For all sufficiently large $L$, the operator $T$ of \Cref{lem:correction} is defined on all sequences $z$ with $\seq{z}{3/5}<\infty$ and satisfies
-\[
-  \seq{Tz}{3/5}\le\frac{64}{63}\seq{z}{3/5},
-  \qquad
-  \seq{Te_1}{3/5}\le\frac1{63},
-  \qquad
-  \sup_p |(Tz)_p|\le\frac12\seq{z}{3/5},
-\]
-where $e_1=(1,0,0,\ldots)$.
-\end{lemma}
-
-\begin{proof}
-Multiply \eqref{eq:error} by $t^{-15}$ and substitute $v=rt$. Both $v^9(1+v)^{-12}$ and $v^{10}(1+v)^{-12}$ are integrable on $(0,\infty)$, so
-\[
-  \int_0^\infty t^{-15}|k(r,t)|\dd t
-     \ll r^{-10}
-       \begin{cases}
-          1,&r<R,\\
-          (Lr)^{-5},&r\ge R .
-       \end{cases}
-\]
-Dividing by $w(r)$ gives $O(L^{-5/2})$ in the first case and $O(L^{-5})$ in the second. Thus $\kappa\le1/64$ for large $L$. Since $C_D\le1$, \eqref{eq:corrected} gives the first estimate. At $r_1=1/L<R$ we have $d_p(r_1)=0$ for every $p$. The sum of \eqref{eq:iterate} at $r_1$ therefore starts at $j=1$, giving
-\[
- \seq{Te_1}{3/5}\le\frac{\kappa}{1-\kappa}\le\frac1{63}.
-\]
-
-Finally, $d_p$ vanishes for $r>r_p$. By \eqref{eq:local}, monotonicity of $w$ and \eqref{eq:tail},
-\[
- \norm{P_p}_{w,\infty}\ll\norm{d_p}_{w,\infty}
- \ll\frac{\log p}{p^{4/5}w_p}.
-\]
-Substituting in \eqref{eq:operator} gives $|(Tz)_p|\ll p^{-1/5}\log p\,\seq{z}{3/5}$. The supremum of $p^{-1/5}\log p$ over $p>Y$ tends to zero, proving the last estimate.
-\end{proof}
-
-\begin{proof}[Proof of \Cref{thm:small}]
-Fix one $L$ as in \Cref{lem:smalloperator}. Set $\beta=3/5$ and let $X$ be the space of real sequences supported on $\B$ with finite norm $\seq{\cdot}{\beta}$. Take $\alpha_p=0$ at every prime outside $\B$. Thus in the notation of \Cref{sec:fixed} we have
-\[
- z_c=e_1+U(c),\qquad
- U(c)_n=
- \begin{cases}
-  \displaystyle\prod_{p\mid n} c_p,&n\text{ squarefree and composite},\\
-  0,&\text{otherwise}.
- \end{cases}
-\]
-We apply \Cref{lem:midpoint} with $b_0=1/8$. For $v\ge0$ with $\seq{v}{\beta}\le1/4$, each product of $k$ distinct prime terms occurs $k!$ times in the expansion of $\seq{v}{\beta}^k$. Therefore
-\[
- \seq{U(v)}{\beta}\le\sum_{k\ge2}\frac{(1/4)^k}{k!}
-              \le\frac12\sum_{k\ge2}4^{-k}=\frac1{24}.
-\]
-If $|z|\le Z_v=e_1+U(v)$, separating the unit term and applying \Cref{lem:smalloperator} gives
-\[
- \seq{Tz}{\beta}\le\seq{Te_1}{\beta}
-               +\frac{64}{63}\seq{U(v)}{\beta}
-       \le\frac1{63}+\frac{64}{63\cdot24}=\frac{11}{189}<\frac1{16}.
-\]
-By \Cref{lem:midpoint} there is a unique fixed point $c=Tz_c$ with $\seq{c}{\beta}\le1/8$. The pointwise bound of \Cref{lem:smalloperator} gives $|c_p|\le(1+1/24)/2<1$.
-
-Since $a_c=z_c+Tz_c$, \Cref{lem:correction} gives \eqref{eq:test}. Let $F$ be the entire function given by \Cref{lem:mellin} with $\theta=0$. We have
-\[
- \sum_n\frac{|a_c(n)|}{n^\beta}
- =\prod_p\left(1+\frac{|c_p|}{p^\beta}\right)
- \le \exp\big(\seq{c}{\beta}\big).
-\]
-Thus the Dirichlet series and the Euler product converge absolutely on $\Real s\ge\beta$. They represent $F$ there by analytic continuation and continuity at the boundary. Finally $|a_c(n)|\le1$ for every $n$ and $|c_p|^2/p\le |c_p|p^{-3/5}$, proving the remaining assertions.
-\end{proof}
-
-The bounded diagonal sum in \Cref{thm:small} is consistent with the first assertion of \Cref{conj:diag} for $n_F=0$. On the other hand, for any factorization $F=\prod_i P_i^{e_i}$ with the $P_i$ distinct and primitive, the two conjectures together would give $\pair{F}{F}=(\sum_i e_i^2)\log\log x+O(1)$ with $\sum_i e_i^2\ge1$.
 
 \pdfbookmark[1]{AI Declaration}{ai-declaration}
+
 \subsection*{AI Declaration}
 The construction and proof were discovered by OpenAI's GPT-6.3 Astra under the substantial direction of the author. The manuscript and the Lean formalization were written by OpenAI's GPT-6.3 Astra. The author takes full responsibility for the content.
 
@@ -840,11 +1302,6 @@ The construction and proof were discovered by OpenAI's GPT-6.3 Astra under the s
 \small
 \pdfbookmark[1]{References}{references}
 \begin{thebibliography}{LWY05}
-
-\bibitem[AKM25]{AKM}
-C.~Alfes, P.~Kiefer and J.~Maz\'a\v{c}.
-\newblock \href{https://doi.org/10.1007/s00220-025-05313-6}{Measures, modular forms, and summation formulas of Poisson type}.
-\newblock \emph{Comm. Math. Phys.} \textbf{406} (2025), article~137.
 
 \bibitem[Boo15]{Boo}
 A.~R. Booker.
@@ -855,11 +1312,6 @@ A.~R. Booker.
 J.~B. Conrey and A.~Ghosh.
 \newblock \href{https://arxiv.org/pdf/math/9204217}{On the Selberg class of Dirichlet series: small degrees}.
 \newblock \emph{Duke Math. J.} \textbf{72} (1993), no.~3, 673--693.
-
-\bibitem[GT13]{GT}
-L.~Grafakos and G.~Teschl.
-\newblock \href{https://arxiv.org/pdf/1112.5469}{On Fourier transforms of radial functions and distributions}.
-\newblock \emph{J. Fourier Anal. Appl.} \textbf{19} (2013), no.~1, 167--179.
 
 \bibitem[GM26]{GM}
 L.~Guth and J.~Maynard.
@@ -885,6 +1337,11 @@ J.~Kaczorowski and A.~Perelli.
 J.~Kaczorowski and A.~Perelli.
 \newblock \href{https://arxiv.org/pdf/1506.07630}{Some remarks on the convergence of the Dirichlet series of $L$-functions and related questions}.
 \newblock \emph{Math. Z.} \textbf{285} (2017), 1345--1355.
+
+\bibitem[KP23]{KPpoly}
+J.~Kaczorowski and A.~Perelli.
+\newblock \href{https://arxiv.org/pdf/2303.02420}{Twists by Dirichlet characters and polynomial Euler products of $L$-functions, II}.
+\newblock In \href{https://doi.org/10.1007/978-3-031-31617-3_13}{\emph{Number Theory in Memory of Eduard Wirsing}}, Springer, Cham, 2023, 199--222.
 
 \bibitem[LWY05]{LWY}
 J.~Liu, Y.~Wang and Y.~Ye.
