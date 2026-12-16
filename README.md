@@ -33,7 +33,18 @@ $$
 
 form the closed convex hull of the matrices $ww^*$ with $w\in\mathbb C^m$ and $|w_j|\le d$ for all $j$. In particular, every diagonal coefficient in $[0,d^2]$ occurs.
 
+**Theorem 1.5.** For every integer $d\ge 23$ there are two self-dual, everywhere tempered representations of $\mathrm{GL}_d(\mathbb A_{\mathbb Q})$ with trivial central character, unramified at all finite primes. Neither agrees almost everywhere with an automorphic representation. For every primitive Dirichlet character $\chi$, the finite standard twists $F_{+,\chi}$ and $F_{-,\chi}$ are distinct primitive functions in the Selberg class and satisfy the standard functional equations. Their prime sums satisfy
+
+$$
+C_x(F_{\pm,\chi},F_{\pm,\chi})=\frac14\log\log x+O_\chi(1),\qquad
+C_x(F_{+,\chi},F_{-,\chi})=-\frac14\log\log x+O_\chi(1).
+$$
+
 **Corollary 2.2.** There are two distinct primitive entire functions $F,G$ of degree $d$ with the same functional equation for which both diagonal sums are $\log\log x+O(1)$, yet the line $\operatorname{Re}s=1$ is a natural boundary for meromorphic continuation of their formal Rankin–Selberg convolution $L(s,F\times\overline G)$.
+
+**Corollaries 8.3 and 8.4.** Within the twists of one self-dual representation, all diagonal coefficients can be one while a mixed coefficient is $1/2$. In a separate example, all unitary twists satisfy the usual prime orthogonality relations, yet every pairwise formal Rankin–Selberg convolution with the dual has a natural boundary on $\operatorname{Re}s=1$.
+
+**Theorem 14.1.** In every integer degree $d\ge 25$ a further construction gives nonautomorphic examples whose Dirichlet twists satisfy the standard functional equations and converge absolutely on $\operatorname{Re}s\ge 3/5$.
 
 ## Lean formalization
 

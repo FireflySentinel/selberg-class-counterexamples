@@ -31,6 +31,10 @@
 \Crefname{conjecture}{Conjecture}{Conjectures}
 \Crefname{section}{Section}{Sections}
 
+\newcommand{\Ch}{\mathfrak C}
+\newcommand{\Dcal}{\mathcal D}
+\newcommand{\Vcal}{\mathcal V}
+\newcommand{\GL}{\mathrm{GL}}
 \newcommand{\Sel}{\mathcal S}
 \newcommand{\B}{\mathcal B}
 \newcommand{\K}{\mathcal K}
@@ -60,7 +64,7 @@
 \maketitle
 
 \begin{abstract}
-Selberg conjectured that the sum of $a_F(p)\overline{a_G(p)}/p$ over primes $p\le x$ is $\log\log x+O(1)$ for $F=G$ and bounded for $F\ne G$ when $F,G$ are primitive functions in his class. We disprove both assertions in every integer degree $d\ge7$. The local factors are reciprocals of polynomials of degree $d$ with distinct roots on the unit circle. Even when all Dirichlet coefficients have absolute value zero or one and every prime coefficient has absolute value one, two distinct primitive functions can have mixed sum $-\log\log x+O(1)$. We characterize the matrices of leading coefficients for any finite number of primitive functions with these local degrees and roots. In particular, the diagonal coefficient ranges over $[0,d^2]$. The formal Rankin--Selberg convolution of two primitive functions can have $\Real s=1$ as a natural boundary even if both diagonal sums are $\log\log x+O(1)$. We impose the functional equation by interpolation at primes and prove primitivity in the full Selberg class by estimating an oscillatory sum.
+We disprove Selberg's diagonal and mixed orthogonality conjectures in every integer degree $d\ge7$. Our Euler factors are reciprocals of degree $d$ polynomials with distinct roots on the unit circle. Two distinct primitive functions can have mixed sum $-\log\log x+O(1)$ even when all coefficients have modulus zero or one and all prime coefficients have modulus one. We characterize the matrices of leading coefficients of the prime sums in each degree. For $d\ge23$ we construct everywhere tempered nonautomorphic representations of $\mathrm{GL}_d(\mathbb A_{\mathbb Q})$ for which every primitive Dirichlet twist satisfies its standard functional equation and is primitive in the Selberg class. Both orthogonality conjectures can fail after every such twist. In another example all unitary twists satisfy the usual prime orthogonality relations, but every pairwise formal Rankin--Selberg convolution has $\Real s=1$ as a natural boundary. We impose the functional equations by interpolation at primes and prove primitivity by an oscillatory sum estimate.
 \end{abstract}
 
 \section{Introduction}
@@ -139,11 +143,30 @@ One may take all $F_j$ entire with the same functional equation. For functions w
 
 In particular, all diagonal coefficients in $[0,d^2]$ occur. Two distinct primitive functions with real coefficients can have both diagonal coefficients equal to $d^2$ and mixed coefficient $-d^2$. The endpoints are attained even though $|a_F(p)|<d$ at each prime. Allowing the common degree to vary, we obtain every positive semidefinite Hermitian matrix.
 
+The next question is whether the orthogonality relations follow if we also impose the functional equations of all Dirichlet twists. For $F(s)=\sum_n a(n)n^{-s}$ put
+\[
+ F_\chi(s)=\sum_{n\ge1}a(n)\chi(n)n^{-s}.
+\]
+We include the trivial character of conductor one among the primitive characters. We require the conductor, the gamma factors and the root number of each twist to be those of a single system of local representations. These are the twists by $\mathrm{GL}_1$ in the converse theorem of Cogdell and Piatetski-Shapiro~\cite[Theorem~1]{CPS}, which uses twists up to $\mathrm{GL}_{d-2}$.
+
+\begin{restatable}{theorem}{allTwists}\label{thm:twists}
+For every integer $d\ge23$ there are two self-dual irreducible admissible representations $\Pi_+,\Pi_-$ of $\mathrm{GL}_d(\mathbb A_{\mathbb Q})$ with trivial central character. Both are everywhere tempered and locally generic, regular algebraic at infinity and unramified at every finite prime, with distinct Satake parameters. Neither agrees at almost all primes with an automorphic representation.
+
+Write $F_\pm$ for their finite standard $L$-functions. For every primitive Dirichlet character $\chi$, the twists $F_{\pm,\chi}$ are distinct primitive entire functions in $\Sel$. Their completions and those of their duals are entire of finite order, bounded in vertical strips of finite width, and satisfy the standard functional equations. Moreover,
+\[
+ \big(\pair{F_{i,\chi}}{F_{j,\chi}}\big)_{i,j\in\{+,-\}}
+   =\frac{\log\log x}{4}
+       \begin{pmatrix}1&-1\\-1&1\end{pmatrix}+O_\chi(1).
+\]
+\end{restatable}
+
+Even within the twists of one self-dual representation we can arrange that all diagonal coefficients are one and a mixed coefficient is $1/2$. We can also impose the usual orthogonality relations on the entire family of unitary twists while making every pairwise formal Rankin--Selberg convolution, including each diagonal one, have the natural boundary $\Real s=1$. These assertions follow from the simultaneous prescription theorem in \Cref{sec:twisted}. A variation for $d\ge25$ gives absolute convergence of all the twisted Dirichlet series on $\Real s\ge3/5$.
+
 The functional equation imposes a family of linear identities on all the Dirichlet coefficients, whereas the Euler product determines the coefficients at composite numbers multiplicatively. We begin with an Euler product giving the desired prime sums up to a bounded error. By moving this product onto the test functions in a Fourier summation formula, we can interpolate at primes where we still have freedom to change a coefficient. A contraction argument then gives the functional equation.
 
 Primitivity poses a different problem. The factors of a function in $\Sel$ need not satisfy the restrictions in \eqref{eq:unit}. Instead we bound a smooth oscillatory sum for every nontrivial product in $\Sel$. The interpolation leaves room to prescribe a term in the summation formula which vanishes on the tests for the functional equation but forces this oscillatory sum to exceed the bound for products.
 
-In \Cref{sec:products} we deduce \Cref{thm:range} from a prescription theorem for prime coefficients. The same theorem gives a formal Rankin--Selberg convolution with a natural boundary (\Cref{cor:boundary}). In \Cref{sec:primitivity} we prove the bound for products and construct a Fourier invariant function with the required oscillation. In \Cref{sec:local,sec:recovery,sec:fixed} we choose the Euler factors, prove the interpolation formula and solve for the remaining coefficients. We finish the proofs in \Cref{sec:finish}. The public repository \url{https://github.com/FireflySentinel/selberg-orthogonality} contains a Lean formalization of the proof and the latest version of this manuscript.
+In \Cref{sec:products} we deduce \Cref{thm:range} from a prescription theorem for prime coefficients. The same theorem gives a formal Rankin--Selberg convolution with a natural boundary (\Cref{cor:boundary}). In \Cref{sec:primitivity} we prove the bound for products and construct a Fourier invariant function with the required oscillation. In \Cref{sec:local,sec:recovery,sec:fixed} we choose the Euler factors, prove the interpolation formula and solve for the remaining coefficients. We complete the proofs of \Cref{thm:pair,thm:range} in \Cref{sec:finish}. In \Cref{sec:twisted} we give the local data for the twists and deduce \Cref{thm:twists} and the other examples from a simultaneous prescription of prime coefficients. In \Cref{sec:reflection,sec:characters,sec:manyrecovery,sec:manyfixed,sec:manyfinish} we prove this prescription by interpolating against a growing set of characters on each interval of primes. \Cref{sec:absolute} treats absolute convergence. The public repository \url{https://github.com/FireflySentinel/selberg-orthogonality} contains a Lean formalization of the proof and the latest version of this manuscript.
 
 \section{Polynomial Euler products and prime sums}\label{sec:products}
 
@@ -298,6 +321,7 @@ If $F\in\Sel$ has degree $d$ and is a product of two nonconstant members of $\Se
 \[
  \sum_{n\ge1}a_F(n)\phi_X(n)\ll_{F,L,\psi}X^{1-1/(2d(d-1))}.
 \]
+The same estimate holds with $\theta(x)$ replaced by $\lambda x^{2/d}-\beta$ for any fixed $\lambda>0$ and $\beta\in\R$, with the constant allowed to depend on $\lambda,\beta$.
 \end{proposition}
 
 \begin{proof}
@@ -343,7 +367,7 @@ For $|\Imag w|\le T$ take the $L^2$ norm in $t$ inside the integral, using $|t+\
 \]
 The exponent $(2\sigma-1)(b-h/2)$ is positive. Starting with a polynomial bound for $M(T)$ and iterating this inequality a fixed number of times proves \eqref{eq:meansquare}. Applied to the two factors, Cauchy--Schwarz now gives $\int_{-T}^T|F(\sigma+it)|\dd t\ll_F T$.
 
-Set $T=X^{2/d}/L^2$. For $X$ sufficiently large the Mellin transform of $\phi_X$ satisfies
+Set $T=\lambda X^{2/d}/\pi$, so $T=X^{2/d}/L^2$ in \eqref{eq:phase}. For $X$ sufficiently large the Mellin transform of $\phi_X$ satisfies
 \begin{equation}\label{eq:oscdecay}
  |\widehat\phi_X(\sigma+it)|\ll_{A,d,\psi} X^\sigma T^{-1/2}(1+|t|/T)^{-A}.
 \end{equation}
@@ -479,7 +503,7 @@ Thus $B_c(p)=c_p$. There are no roots in $|Z|<1$ since $|Z-\bar c/2|<|1-cZ/2|$ t
 \[
  Z^{d-2}\left(\frac{Z-\bar c/2}{1-cZ/2}\right)^2
 \]
-has derivative $d-2+2(1-|c|^2/4)/|Z-\bar c/2|^2>0$. Thus all roots are simple.
+has derivative $d-2+2(1-|c|^2/4)/|Z-\bar c/2|^2>0$. The total change of argument is $2\pi d$. Hence either sign between the two terms of $P_c$ gives $d$ distinct roots on the unit circle.
 
 \subsection{Prescribed absolute values}
 
@@ -856,6 +880,7 @@ Uniformly for $x\ge Y/2$ as $L\to\infty$,
  \sum_{x\le n\le x+4H(x)}u(n)
        =o\left(\frac{H(x)}{(\log x)^{3+\mu}}\right).
 \end{equation}
+The same bound holds for any nonnegative multiplicative $h$ satisfying \eqref{eq:hsum} and $h(p)\ll(\log p)^{-3}$, provided $u=h$ on composites and $0\le u(p)\ll(\log p)^{-6}$. For $\mu=1$ we allow all primes $p\ge Y$ in the support of $h$ and $u$, and for $\mu=2$ we use the primes in $\B$.
 \end{lemma}
 
 \begin{proof}
@@ -868,7 +893,7 @@ For the remaining $n$, write $n=lm$ where $l$ is the product of all the exact pr
 \]
 This suffices because $11/20<23/40$.
 
-Otherwise $m\ge x^{499/500}$, and every prime divisor of $m$ is less than $x^{99/100}$. Multiply these primes until the product first reaches $x^{1/500}$. The product is less than $x^{496/500}$, so we have $m=m_1m_2$ with both factors at least $x^{1/500}$. For a squarefree $v>1$ one has $h(v)\ll(\log v)^{-3}$. Indeed, when $h(v)>0$ the numbers $(\log p)/2^{1/3}$ for $p\mid v$ are at least two and hence their product is at least their sum. It follows that $h(m)\ll(\log x)^{-6}$. For each $l\le x^{1/500}$ there are $O(H/l)$ multiples in the interval. Summing by \eqref{eq:hsum} gives $O(H/(\log x)^6)$, as desired.
+Otherwise $m\ge x^{499/500}$, and every prime divisor of $m$ is less than $x^{99/100}$. Multiply these primes until the product first reaches $x^{1/500}$. The product is less than $x^{496/500}$, so we have $m=m_1m_2$ with both factors at least $x^{1/500}$. For a squarefree $v>1$ one has $h(v)\ll(\log v)^{-3}$. Indeed, when $h(v)>0$ the numbers $(\log p)/C^{1/3}$ for $p\mid v$, with $C$ the constant in the bound on $h(p)$, are at least two and hence their product is at least their sum. It follows that $h(m)\ll(\log x)^{-6}$. For each $l\le x^{1/500}$ there are $O(H/l)$ multiples in the interval. Summing by \eqref{eq:hsum} gives $O(H/(\log x)^6)$, as desired.
 \end{proof}
 
 \subsection{The fixed point}
@@ -978,28 +1003,866 @@ This proves the formula for the diagonal sums and, since $\sum_p1/(p(\log p)^3)<
 
 \pdfbookmark[1]{AI Declaration}{ai-declaration}
 
+\section{Simultaneous prescription for Dirichlet twists}\label{sec:twisted}
+
+We turn to the functional equations of all the twists. We first specify their local factors. Fix $d=2g+\delta\ge23$, where $\delta\in\{0,1\}$, and put $h=d/2$. For a positive integer $L$ let
+\[
+ k_j=2L+2j+\delta,\qquad \mu_j=(k_j-1)/2\qquad(1\le j\le g).
+\]
+Let $\Ch$ be the set of primitive Dirichlet characters. For $\chi\in\Ch$ write $q_\chi$ for its conductor and $\mathfrak g(\chi)=\sum_{a\bmod q_\chi}\chi(a)e^{2\pi i a/q_\chi}$ for its Gauss sum. Both equal one for the trivial character. Write $\chi(-1)=(-1)^{\kappa_\chi}$ and $e_\chi\equiv g+\kappa_\chi\bmod 2$, with $\kappa_\chi,e_\chi\in\{0,1\}$. With $\Gamma_{\R}(s)=\pi^{-s/2}\Gamma(s/2)$ and $\Gamma_{\C}(s)=2(2\pi)^{-s}\Gamma(s)$ put
+\begin{equation}\label{eq:twdata}
+ \begin{aligned}
+ G_\chi(s)&=\Gamma_{\R}(s+e_\chi)^\delta
+                \prod_{j=1}^g\Gamma_{\C}(s+\mu_j),\\
+ D_\chi&=q_\chi^h,\qquad
+ w_\chi=i^{-\sum_j k_j-\delta e_\chi}
+           \left(\frac{\mathfrak g(\chi)}{\sqrt{q_\chi}}\right)^d .
+ \end{aligned}
+\end{equation}
+At the finite primes we use the polynomials
+\begin{equation}\label{eq:twpoly}
+ P_z^*(T)=(1-zT/2)^2+(-1)^d T^{d-2}(T-\bar z/2)^2,\qquad |z|<2.
+\end{equation}
+The sign ensures that the product of the parameters is one.
+
+\begin{theorem}\label{thm:twisted-prescription}
+Let $t_1,\ldots,t_m$ be complex functions on the primes, with $|t_j(p)|\le3/2$. Put
+\[
+ \tau=\frac{1}{100d(d-1)},\qquad \theta=\tau/8.
+\]
+For all sufficiently large integers $L$ there are common signs $\epsilon_p\in\{-1,1\}$ and functions
+\[
+ F_j(s)=\sum_{n\ge1}a_j(n)n^{-s}=\prod_p P_{a_j(p)}^*(p^{-s})^{-1}
+\]
+such that $|a_j(p)|<2$ and
+\begin{equation}\label{eq:twtraces}
+ a_j(p)=\epsilon_p t_j(p)+O\big(p^{-\theta}(\log p)^{-3}\big)
+\end{equation}
+with equality $a_j(p)=\epsilon_p t_j(p)$ for $p<L$. Real data give real coefficients. For every $\chi\in\Ch$ the function $F_{j,\chi}$ is primitive in $\Sel$ and
+\begin{equation}\label{eq:twfe}
+ \Lambda_{j,\chi}(s)=D_\chi^sG_\chi(s)F_{j,\chi}(s)
+            =w_\chi\overline{\Lambda_{j,\chi}(1-\bar s)} .
+\end{equation}
+Both $\Lambda_{j,\chi}$ and its dual are entire of finite order and bounded in vertical strips of finite width.
+\end{theorem}
+
+\subsection{The local representations}\label{sec:localrep}
+
+Suppress the subscript $j$ on $F_j$. By the argument in \Cref{sec:local},
+\[
+ P_{a(p)}^*(T)=\prod_{l=1}^d(1-\alpha_{p,l}T)
+\]
+has simple roots of modulus one. Take the normalized induction of the unramified characters taking the values $\alpha_{p,l}$ at $p$. At infinity induce from the unitary discrete series of $\GL_2(\R)$ of weights $k_1,\ldots,k_g$, with one further block $\operatorname{sgn}^g$ if $\delta=1$. These normalized inductions are tempered, irreducible and generic. For irreducibility see Lapid and M\'inguez~\cite[Corollary~6.4]{LM} at the finite places and Badulescu and Renard~\cite[Theorem~8.2]{BR} at infinity. The latter result also gives genericity there, and at a finite place the open Bruhat cell gives the Whittaker functional.
+
+Their restricted tensor product $\Pi$ has trivial central character. Indeed, $\prod_l\alpha_{p,l}=1$ and the real discrete series have central characters $\operatorname{sgn}^{k_j}$. The infinitesimal character consists of the distinct numbers $\pm\mu_j$ together with $0$ in odd degree. They belong to $(d-1)/2+\mathbb Z$, giving regular algebraicity. The real blocks are self-dual. For real $a(p)$ the finite parameter sets are invariant under inversion as well.
+
+We check that \eqref{eq:twdata} gives the standard local factors of $\Pi\otimes\chi$. We use the normalizations of Humphries~\cite[\S\S2.1, 2.2 and 2.4, in particular (2.5), (2.13), (2.15), (2.16) and (2.18)]{Hum}, with Fourier kernel $e^{-2\pi ixy}$ over $\R$. Twisting by the sign character preserves each two-dimensional block at infinity. The one-dimensional block, when present, becomes $\operatorname{sgn}^{e_\chi}$. This gives $G_\chi$ and the power of $i$ in $w_\chi$. At $p\nmid q_\chi$ the factor is $1/P_{a(p)}^*(\chi(p)p^{-s})$.
+
+Write $\chi=\prod_{p\mid q_\chi}\xi_p$ with $\xi_p$ primitive modulo $p^{m_p}$, $p^{m_p}\parallel q_\chi$. The local id\`ele class character $\chi_p$ restricts to $\bar\xi_p$ on the units, and $\chi_p(p)=\prod_{r\mid q_\chi,\,r\ne p}\xi_r(p)$ by triviality on $\mathbb Q^\times$. For any unramified character $\alpha$, the twist $\alpha\chi_p$ has local factor one, conductor exponent $m_p$ and root number
+\[
+  (\alpha(p)\chi_p(p))^{m_p}p^{-m_p/2}\mathfrak g(\xi_p).
+\]
+Indeed, the Fourier transform of $\1_{\mathbb Z_p^\times}\xi_p$ is supported on $p^{-m_p}\mathbb Z_p^\times$ and there takes the value $p^{-m_p}\bar\xi_p(u)\mathfrak g(\xi_p)$ at $p^{-m_p}u$. Substitution in the one-dimensional local functional equation gives the formula. On multiplying, the $\alpha_{p,l}$ cancel and the Chinese remainder theorem gives
+\[
+ \prod_{p\mid q_\chi}\chi_p(p)^{m_p}\mathfrak g(\xi_p)
+   =\prod_{p\mid q_\chi}\xi_p(q_\chi/p^{m_p})\mathfrak g(\xi_p)
+   =\mathfrak g(\chi).
+\]
+Thus the total epsilon factor is $w_\chi q_\chi^{d(1/2-s)}$. Also $w_{\bar\chi}=\bar w_\chi$ by $\mathfrak g(\bar\chi)=\chi(-1)\overline{\mathfrak g(\chi)}$ and $\sum_j k_j+\delta e_\chi\equiv d\kappa_\chi\bmod 2$.
+
+A further twist by $|\cdot|^{iu}$ replaces $s$ by $s+iu$ and shifts the dual in the opposite direction. For a character modulo $Q$ induced by $\chi$, the coefficientwise twist is
+\[
+ F_\chi(s)\prod_{\substack{p\mid Q\\p\nmid q_\chi}} P_{a(p)}^*(\chi(p)p^{-s}).
+\]
+For twists of representations one uses the actual conductor, so a local factor is restored when ramification cancels.
+
+\subsection{Prime sums and automorphy}
+
+We use one consequence of the pole theorem for automorphic Rankin--Selberg $L$-functions. For two systems of unitary Satake parameters as in \eqref{eq:unit} write $\mathcal R_{12}$ for the formal convolution of the first with the dual of the second, omitting any fixed finite set of primes.
+
+\begin{lemma}\label{lem:aut}
+If both systems agree almost everywhere with automorphic representations, $\mathcal R_{12}$ is meromorphic on $\C$. Its pole order at $1$ is a nonnegative integer, positive for a system paired with itself. In particular, if
+\[
+ \sum_{p\le x}\frac{a_1(p)\overline{a_2(p)}}p
+       =c\log\log x+O(1),
+\]
+then $c$ equals that pole order.
+\end{lemma}
+
+\begin{proof}
+Outside a finite set, the parameters of an automorphic representation are the union of the parameters of unitary cuspidal representations $\sigma_i$ multiplied by $p^{-s_i}$, $s_i\in\C$. We recall why this description also applies to subquotients. In the cuspidal support decomposition of the $K_\infty$-finite automorphic forms~\cite[Theorems~4.20 and 4.33, pp.~27--28 of the preprint]{GZ}, a vector with nonzero image in the irreducible quotient involves only finitely many summands. Filtering its cyclic module by those summands puts the subquotient in a single support. This summand is generated by derivatives of Eisenstein series after removal of poles. At a spherical place, differentiating the Hecke eigenvalue identity shows that subtraction of the eigenvalue lowers the derivative order. Taking compact invariants is exact, so the spherical subquotient has the same eigencharacter as the normalized induction. This gives the asserted union, with any overall norm power included in the $s_i$.
+
+Each block has parameters of modulus one. Taking the absolute value of its determinant gives $p^{-\deg(\sigma_i)\Real s_i}=1$, so we may absorb the shifts into the unitary cuspidal representations. The incomplete convolution is now a product of incomplete cuspidal Rankin--Selberg functions. By M{\oe}glin and Waldspurger~\cite[II.2, (1)--(3), and Appendix, p.~667]{MW}, each completed factor is meromorphic, has no zero at one and has a simple pole there precisely for equivalent constituents paired with one another's duals. Deleting the archimedean and exceptional local factors does not change the order. Indeed the local components are unitary generic, so their inducing exponents from tempered blocks lie strictly between $-1/2$ and $1/2$~\cite[pp.~39--40 of the preprint]{BR}. Each local pair factor is therefore regular and nonzero at one. With multiplicities $m_j(\sigma)$ the pole order is $\sum_\sigma m_1(\sigma)m_2(\sigma)$.
+
+For real $s\downarrow1$, partial summation gives
+\[
+ \log\mathcal R_{12}(s)=c\log\frac1{s-1}+O(1).
+\]
+The higher prime powers contribute $O(1)$, and the substitution $y=(s-1)\log x$ gives
+\[
+ (s-1)\int_1^\infty(\log\log x)x^{-s}\dd x=\log\frac1{s-1}+O(1).
+\]
+Comparing the continuous logarithm along this interval with the Laurent expansion proves the assertion.
+\end{proof}
+
+By \Cref{thm:twisted-prescription} the errors at the primes are absolutely summable with weight $1/p$. The common signs cancel, giving
+\begin{equation}\label{eq:twpair}
+ \pair{F_{j,\chi}}{F_{k,\nu}}
+    =\sum_{p\le x}\frac{t_j(p)\overline{t_k(p)}\chi(p)\bar\nu(p)}p+O(1).
+\end{equation}
+
+\begin{proof}[Proof of \Cref{thm:twists} from \Cref{thm:twisted-prescription}]
+Take $t_\pm(p)=\pm1/2$. The two traces remain distinct after twisting at every sufficiently large prime. Equation~\eqref{eq:twpair} gives the asserted matrix by Mertens' formula. The diagonal coefficient $1/4$ rules out agreement almost everywhere with an automorphic representation by \Cref{lem:aut}. Twisting back gives the same conclusion for each twist.
+\end{proof}
+
+\begin{corollary}\label{cor:onefamily}
+For every $d\ge23$ there is a self-dual $\Pi$ with the local and analytic properties in \Cref{thm:twists} for which every primitive twist has diagonal coefficient one and has mixed coefficient $1/2$ with another twist. No automorphic representation agrees with $\Pi$ at almost all primes.
+\end{corollary}
+
+\begin{proof}
+Let $\xi$ be the nonprincipal character modulo three and set $t(p)=\sqrt{1+\xi(p)/2}$. For $\chi\in\Ch$ take $\nu$ to be the primitive character inducing $\chi\xi$. Since $\xi(p)^2=1$ away from three, \eqref{eq:twpair} gives
+\[
+ \pair{F_\chi}{F_\chi}=\log\log x+O_\chi(1),\qquad
+ \pair{F_\chi}{F_\nu}=\tfrac12\log\log x+O_\chi(1).
+\]
+The traces are opposite and nonzero at all sufficiently large $p\equiv2\bmod 3$. Agreement almost everywhere with an automorphic representation would persist under both twists, contradicting \Cref{lem:aut}.
+\end{proof}
+
+\subsection{Orthogonality within a family of twists}
+
+\begin{corollary}\label{cor:allboundary}
+For each $d\ge23$ one can choose a self-dual $\Pi$ with the local and analytic properties in \Cref{thm:twists} such that for all $\chi,\nu\in\Ch$ and $u,v\in\R$,
+\begin{equation}\label{eq:allortho}
+ \pair{F_\chi(\cdot+iu)}{F_\nu(\cdot+iv)}
+   =\1_{\{\chi=\nu,\ u=v\}}\log\log x+O_{\chi,\nu,u,v}(1).
+\end{equation}
+For every such pair the formal convolution with the dual has $\Real s=1$ as a natural boundary for meromorphic continuation. In particular $\Pi$ does not agree almost everywhere with an automorphic representation.
+\end{corollary}
+
+\begin{proof}
+We will make a perturbation whose contribution to the prime sum converges but whose logarithmic derivative diverges at a dense set of points. For $j\ge4$ put
+\[
+ y_j=2\pi j!,\qquad Q_j=\max\{k!:k!\le\sqrt j\},\qquad
+ \B_j=\{p:y_j\le\log p\le y_j+j^{-1/2},\ p\equiv1\bmod Q_j\}.
+\]
+By character orthogonality and the prime estimate of \Cref{lem:characters} below,
+\begin{equation}\label{eq:factorials}
+ \sum_{p\in\B_j}\frac{\log p}{p}\sim\frac1{\sqrt j\,\varphi(Q_j)},\qquad
+ \sum_{p\in\B_j}\frac1p\sim\frac1{y_j\sqrt j\,\varphi(Q_j)} .
+\end{equation}
+In the first sum partial summation gives the integral of $\dd x/(\varphi(Q_j)x)$ with error $O(e^{-0.49y_j}(1+y_j)^4)$. The second estimate follows since $\log p\sim y_j$ uniformly. As $Q_j\le\sqrt j$, the first series over $j$ diverges and the second converges.
+
+Take $\B=\bigcup_j\B_j$ and $t(p)=(1+\1_{\B}(p)/2)^{1/2}$. In \eqref{eq:allortho} we may replace $|a(p)|^2$ by one at bounded cost by \eqref{eq:twtraces} and \eqref{eq:factorials}. Partial summation with \Cref{lem:characters} gives the assertion for nonprincipal $\chi\bar\nu$. For the principal character and $u\ne v$ use the boundedness of $\int_2^x t^{-1-i(u-v)}\dd t/\log t$.
+
+Put $\xi=\chi\bar\nu$ modulo the least common multiple of the conductors. The convolution at $u=v=0$, omitting primes dividing $q_\chi q_\nu$, satisfies
+\begin{equation}\label{eq:ratiolog}
+ \log\frac{\mathcal R_{\chi,\nu}(s)}{L(s,\xi)}
+    =\tfrac12\sum_{p\in\B}\xi(p)p^{-s}+H(s)\qquad(\Real s>1).
+\end{equation}
+Here $H$ is holomorphic on $\Real s>1-\theta$ by \eqref{eq:twtraces} and absolute convergence of the terms of exponent at least two. The right side is continuous up to $\Real s=1$.
+
+Fix $r\in\mathbb Q$. For all sufficiently large $j$ the integer $Q_j$ is a multiple of $q_\chi q_\nu$ and $rj!$ is integral. Hence on $\B_j$ we have $\xi(p)=1$ and $p^{-ir}=1+O_r(j^{-1/2})$. By \eqref{eq:factorials} the real part of the derivative in \eqref{eq:ratiolog} tends to $-\infty$ along $s=\sigma+ir$, $\sigma\downarrow1$. A meromorphic continuation of the convolution would give one for the quotient, whose limit is finite and nonzero. Its logarithmic derivative would then be bounded there. The rational heights are dense, and translating by $i(u-v)$ or changing finitely many local factors preserves the natural boundary. The last assertion follows from \Cref{lem:aut}.
+\end{proof}
+
+\section{The functional equations as identities on test functions}\label{sec:reflection}
+
+We now prove \Cref{thm:twisted-prescription}. The choice of signs will be common to all the prescribed sequences. The remaining construction treats one sequence $t(p)$ at a time. A test function has one component for each $\chi\in\Ch$. Our aim is to impose
+\begin{equation}\label{eq:tests0}
+ \Real\sum_{\chi,n}a(n)\chi(n)f_\chi(n)=0
+\end{equation}
+on tests giving the functional equations, while controlling the same sum on oscillatory tests. The estimates below are uniform as $L\to\infty$ unless a dependence on $L$ is indicated.
+
+\subsection{Mellin inversion}
+
+Put $a=0.005$, $b_*=2.05$ and $\ell=d(1/2-a)\ge11.385$. We work in the real Banach space of complex functions with norm
+\[
+ \norm f=\sum_{\chi\in\Ch}q_\chi^{-b_*}\norm{f_\chi}_a,\qquad
+ \norm v_b=\int_0^\infty |v(x)|x^{-b}\dd x.
+\]
+The conductor weights are summable since there are at most $q$ characters of conductor $q$. For a fixed component write $q=q_\chi$, $G=G_\chi$, $D=D_\chi$ and $w=w_\chi$. Denote an upward integral on $\Real s=b$, divided by $2\pi i$, by $\int_{(b)}^*$. Define
+\[
+ K_0(v)=\int_{(a)}^*\frac{G(s)}{G(1-s)}v^{-s}\dd s,\qquad
+ H_\chi u(x)=\frac1D\int_0^\infty K_0(xy/D^2)u(y)\dd y,\qquad
+ (Rf)_\chi=\bar w H_\chi\bar f_\chi.
+\]
+The kernel is real. By Stirling's formula in the right half-plane,
+\begin{equation}\label{eq:gammaratio}
+ \left|\frac{G(a+it)}{G(1-a-it)}\right|
+   \ll (1+|t|)^{-\delta(1/2-a)}(L+|t|)^{-2g(1/2-a)} .
+\end{equation}
+The integral of this bound against $(1+|t|)^r$ is $O(L^{1+r-\ell})$ for $0\le r<\ell-1$, by splitting at $|t|=L$. Since $D^{2a-1}=q^{-\ell}$, differentiation gives
+\begin{equation}\label{eq:Randq}
+ |x^r(Rf)_\chi^{(r)}(x)|\ll L^{1+r-\ell}q^{-\ell}x^{-a}\norm{f_\chi}_a
+ \qquad (0\le r\le10).
+\end{equation}
+
+Let $g_0$ be the inverse Mellin transform of $G$. It is the multiplicative convolution of $2x^{\mu_j}e^{-2\pi x}$ for $1\le j\le g$ and, in odd degree, $2x^{e_\chi}e^{-\pi x^2}$. Moving the line of integration to $\Real s=\eps$ gives $g_0(x)\ll_{L,\eps}x^{-\eps}$ near zero. For $x\ge1$ we have
+\begin{equation}\label{eq:g0}
+  g_0(x)\ll_L \exp(-c_d x^{1/h}).
+\end{equation}
+Indeed, the variables in the convolution have product $x$. The weighted arithmetic-geometric mean inequality, with weight $1$ on each linear exponent and $1/2$ on the quadratic exponent, gives the required exponential from half of each factor's decay. The remaining factors are bounded and all but at most one are integrable for $\dd x/x$.
+
+Put $h_y(x)=g_0(xy/D)$ for $y>0$ in the chosen component, with all other components zero. In the kernel integral,
+\[
+ \int_0^\infty u^{-s}g_0(uy/D)\dd u=(D/y)^{1-s}G(1-s).
+\]
+Cancellation of $G(1-s)$ gives $H_\chi h_y=y^{-1}h_{1/y}$. Thus the two tests
+\begin{equation}\label{eq:twotests}
+ h_y-\bar w y^{-1}h_{1/y},\qquad i(h_y+\bar w y^{-1}h_{1/y})
+\end{equation}
+satisfy $Rf=-f$. We shall obtain \eqref{eq:tests0} for both.
+
+\subsection{An oscillatory functional}
+
+The role of the Fourier invariant function in \Cref{lem:V} will be played by a real linear functional $\Vcal$. It must vanish on \eqref{eq:twotests} and retain a prescribed oscillation in every component.
+
+\begin{lemma}\label{lem:Vtwist}
+There are numbers $|\eta_\chi|=1$, $\beta_\chi\in\R$, $c_{\chi,L}>0$ and functions $V_\chi$ such that $V_{\bar\chi}=\overline{V_\chi}$, $|V_\chi(x)|\le2^{-q_\chi}x^{-\tau}$ and
+\begin{equation}\label{eq:vphase}
+ V_\chi(x)=\eta_\chi c_{\chi,L}x^{-\tau}
+        \cos\big(2\pi h(x/D_\chi)^{1/h}-\beta_\chi\big)
+          +O_{\chi,L}(x^{-\tau-1/(4h)}).
+\end{equation}
+The functional $\Vcal(f)=\Real\sum_\chi\int_0^\infty V_\chi(x)f_\chi(x)\dd x$, defined whenever this converges absolutely, vanishes on \eqref{eq:twotests}.
+\end{lemma}
+
+\begin{proof}
+For a nonreal character choose $\eta_\chi^2=w$ with $\eta_{\bar\chi}=\bar\eta_\chi$. For real characters take $\eta_\chi=1$. Let $C(z)=\cos z$ and $\epsilon=1$ except when $\chi$ is real with $w=-1$, in which case take $C(z)=\sin z$ and $\epsilon=-1$. Thus $\epsilon\eta_\chi\bar w=\bar\eta_\chi$. Set
+\[
+ A_0=\sum_j(\mu_j-1/2)+\delta(e_\chi-1)/2,\qquad B=A_0+h\tau+1/2,
+\]
+\[
+ \Phi(s)=\frac{s(1-s)C(\pi h(s-1/2)/2)}
+         {(4-(s-1/2)^2)^{(B+2)/2}},\qquad
+ W_0(x)=\int_{(-1/4)}^* G(s)\Phi(s)x^{-s}\dd s .
+\]
+The power is positive on the real interval $[-1/4,5/4]$ and holomorphic throughout the corresponding strip. We have $\Phi(1-s)=\epsilon\Phi(s)$, and $s(1-s)$ cancels the possible poles of $G(s)G(1-s)$ there. With $b_0=\tau+1/(4h)$, Stirling's formula gives
+\[
+ |G(\sigma+it)\Phi(\sigma+it)|\ll_L (1+|t|)^{h(\sigma-\tau)-1/2}
+ \qquad(-1/4\le\sigma\le b_0).
+\]
+In particular $W_0$ is real, continuous and $O_L(x^{1/4})$ at zero. The line may be moved to $b_0$ by symmetric truncation.
+
+Take $\beta_\chi=\pi(A_0+h/2)/2+\pi/4$ for the cosine, adding $\pi/2$ for the sine. On the new line compare $G(s)\Phi(s)$ with
+\[
+ M(s)=h(2\pi h)^{-h(s-\tau)}\Gamma(h(s-\tau))
+           \cos\big(\pi h(s-\tau)/2-\beta_\chi\big).
+\]
+This is the Mellin transform of $x^{-\tau}\cos(2\pi h x^{1/h}-\beta_\chi)$. As $t\to+\infty$, each expression at $b_0+it$ is a positive constant times
+\[
+ t^{-1/4}\exp\!\left(iht(\log(t/(2\pi))-1)+i\beta_\chi-i\pi/4\right)
+       \big(1+O_L(t^{-1})\big).
+\]
+Indeed the cosine in $\Phi$ contributes phase $-\pi h(b_0-1/2)/2$ and the sine contributes an additional $\pi/2$. The negative half-line follows by conjugation. Hence $G\Phi-C_LM$ is integrable there for some $C_L>0$. For the inversion of $M$, one may first insert $e^{-\eps x^{1/h}}$ in the oscillation. The transforms then involve $(\eps\mp2\pi ih)^{-h(s-\tau)}\Gamma(h(s-\tau))$, of uniformly polynomial growth on the line. Passing to the limit against smooth compactly supported tests and using continuity of the inverse transform of the integrable difference gives
+\[
+ W_0(x)= C_L x^{-\tau}\cos(2\pi h x^{1/h}-\beta_\chi)+O_L(x^{-b_0}).
+\]
+
+Finally, absolute convergence followed by shifting to $5/4$ and replacing $s$ by $1-s$ gives
+\[
+ I(y):=\int_0^\infty W_0(z)g_0(yz)\dd z
+   =\int_{(-1/4)}^*G(s)G(1-s)\Phi(s)y^{s-1}\dd s
+   =\epsilon y^{-1} I(1/y).
+\]
+The integrand decays exponentially in the imaginary direction. Set
+\[
+ V_\chi(x)=2^{-q}\eta_\chi D^{-\tau}
+           \frac{W_0(x/D)}{1+\sup_{u>0}u^\tau|W_0(u)|}.
+\]
+The identity for $I$ and $\epsilon\eta_\chi\bar w=\bar\eta_\chi$ give the two real cancellations in \eqref{eq:twotests}. The remaining assertions follow from the normalization and the asymptotic formula.
+\end{proof}
+
+\section{Interpolation with characters}\label{sec:characters}
+
+A prime supplies just one coefficient for all the twists. On a long interval we use the near orthogonality of the characters to recover a polynomial for each character of sufficiently small conductor. Larger conductors will be controlled by the factor $q^{-\ell}$ in \eqref{eq:Randq}.
+
+\subsection{Character sums over primes}
+
+\begin{lemma}\label{lem:characters}
+For every nonprincipal character $\xi$ modulo $Q$, uniformly for $Z\ge2$ and $t\in\R$,
+\begin{equation}\label{eq:charbound}
+ \left|\sum_{p\le Z}\xi(p)p^{-it}\right|
+    \ll Z^{0.501}\log(3Z)\log(3ZQ(2+|t|)).
+\end{equation}
+Also $\pi(Z)=\operatorname{Li}(Z)+O(Z^{0.501}\log^2(3Z))$.
+\end{lemma}
+
+\begin{proof}
+We use the nonvanishing of Dirichlet $L$-functions in $\Real s>1/2$, with the pole of the principal character allowed at one, proved by Alp\"oge~\cite{Alp} (see also Liu~\cite[Theorem~1.1]{Liu}). We give the details of the uniformity since the single logarithm in $Q(2+|t|)$ will be used inside an exponential.
+
+Take a logarithm of $L(s,\xi)$ in the disk of radius $1.4999$ about $2+iv$, using the absolutely convergent series at its center. The bound $Q$ for character partial sums gives an upper bound $O(\log(3Q(2+|v|)))$ for the real part by partial summation. For $\zeta$ use $(s-1)\zeta(s)/(s+1)$ and subtract the integral main term. The Borel--Carath\'eodory inequality followed by Cauchy's estimate gives the same bound for the logarithmic derivative at $\sigma+iv$, $0.5005\le\sigma\le2$, with the pole term separated for $\zeta$.
+
+Apply the truncated Perron formula to $-L'/L(s+it,\xi)$, at $c=1+1/\log Z$ and height $Z^2$, taking $Z$ a half-integer. The truncation error is bounded by a constant times
+\[
+ \sum_n\Lambda(n)(Z/n)^c\min\{1,(Z^2|\log(Z/n)|)^{-1}\}
+     \ll\log^2(3Z),
+\]
+where $\Lambda(n)$ is the von Mangoldt function. Sum by distance from $Z$ for $Z/2<n<2Z$ and use absolute convergence elsewhere. On moving to $\Real s=0.5005$, the vertical integral costs $O(Z^{0.5005}\log(3Z)\log(3ZQ(2+|t|)))$, and the horizontal integrals cost $O(Z^{-1}\log(3ZQ(2+|t|)))$. For $\zeta$ take $t=0$ and include the residue $Z$. Removing higher prime powers and summing by parts proves both bounds.
+\end{proof}
+
+\subsection{Interpolation on one interval}
+
+Starting at $Y=L$, partition $[Y,\infty)$ into consecutive intervals
+\[
+ I=[X,X+H),\qquad H=X^{1-\rho},\quad v_x=(x-X)/H,\quad
+ \Ch_X=\{\chi\in\Ch:q_\chi\le X^\gamma\}.
+\]
+Here $\rho=\gamma=0.12$. We use $J=9$ moments per character. Call the characters in $\Ch_X$ active on $I$ and take no active characters below $Y$. For $\nu,\chi\in\Ch_X$ and $0\le r,k<J$ form the matrix
+\[
+ \mathsf M_{(\nu,r),(\chi,k)}=\frac{\log X}{H}
+               \sum_{p\in I}\bar\nu(p)\chi(p)v_p^{r+k}.
+\]
+The diagonal character blocks tend uniformly to the positive definite matrix $((r+k+1)^{-1})_{r,k}$. Indeed all primes in $I$ exceed the active conductors, and $\log X/\log x\to1$ uniformly on $I$. For distinct primitive characters $\bar\nu\chi$ is nonprincipal modulo the least common multiple. Using \Cref{lem:characters} with the weaker exponent $0.51$ and partial summation, the entries in the other blocks are $O(X^{0.51+\rho-1}\log^3 X)$. Since $\#\Ch_X\ll X^{2\gamma}$ and $2\gamma+0.51+\rho<1$, the error tends to zero in both the maximum row sum and maximum column sum norms. Thus $\mathsf M^{-1}$ is uniformly bounded in both norms for large $L$.
+
+For scalar prime data $g$ let
+\begin{equation}\label{eq:recovermom}
+ z_{I\nu r}(g)=\sum_{p\in I}\bar\nu(p)v_p^r g(p),\qquad
+ (\Dcal z)_\chi(x)=\frac{\log X}{H}\sum_{k<J}v_x^k(\mathsf M^{-1}z_I)_{\chi k}
+ \quad(x\in I).
+\end{equation}
+The output vanishes for inactive characters. Write $\Dcal g=\Dcal z(g)$ when the input is given on primes. If $g(p)=\sum_{\chi\in\Ch_X}\chi(p)P_\chi(v_p)$ with $\deg P_\chi<J$, then $(\Dcal g)_\chi(x)=P_\chi(v_x)$ for each active $\chi$. In general the row sum bound gives
+\begin{equation}\label{eq:Dinfty}
+ \sup_{\chi,\,x\in I}|(\Dcal g)_\chi(x)|\ll\sup_{p\in I}|g(p)|.
+\end{equation}
+
+\subsection{Common signs with fixed determinant}
+
+Write $A(n)$ for the coefficients of $\prod_p P_{\epsilon_p t(p)}^*(p^{-s})^{-1}$ and $b(n)$ for their Dirichlet inverse. Both are $O_{d,\eps}(n^\eps)$ by \eqref{eq:localbound} and the binomial bound for the polynomial itself.
+
+\begin{lemma}\label{lem:twsigns}
+We can choose the same signs for all $m$ prescribed sequences so that for $D_0=A,b$, every $\chi\in\Ch$, every dyadic $M\ge1$ and every integer interval $I'\subset[M,2M)$,
+\begin{equation}\label{eq:twsigns}
+ \left|\sum_{n\in I'}D_0(n)\chi(n)\right|
+ \ll q_\chi^{0.001}M^{0.01}\big(\sqrt{\#I'}+M^{0.049}\big).
+\end{equation}
+In particular the partial sums up to $U\ge1$ are $O(q_\chi^{0.001}U^{0.51})$.
+\end{lemma}
+
+\begin{proof}
+First replace the local denominators by $P_{t(p)}^*(\epsilon_p T)$. Both resulting sequences are deterministic coefficients multiplied by the completely multiplicative signs of \eqref{eq:sign}. For independent signs apply \eqref{eq:moment} with $W_n=\chi(n)$, $k'=3000$ and $\eta=0.005$. Markov's inequality at $Cq^{0.001}M^{0.01}\sqrt{\#I'}$, summed over $O(M^2q)$ interval and character choices for each $M,q$ and over the finitely many sequences, gives total exceptional probability
+\[
+ \ll C^{-6000}\sum_M M^{-28}\sum_{q\ge1}q^{-5}<1
+\]
+for large $C$.
+
+For odd $d$ the substitution can change the determinant. To return to $P_{\epsilon_p t(p)}^*(T)$ observe that the two polynomials agree through degree $d-3$. Their ratio in either direction has coefficients $O_d((1+l)^d)$ in degree $l$. Thus each actual sequence is the corresponding signed sequence convolved with a multiplicative $w_0$ satisfying $\sum_n|w_0(n)|n^{-0.049}\ll_d1$, since $(d-2)0.049>1$. For the divisor $r\le2M$ the interval $I'/r$ meets at most two dyadic blocks and contains at most $\#I'/r+1$ integers. Summing with $\sum_r|w_0(r)|r^{-1/2}\ll1$ and $\sum_{r\le2M}|w_0(r)|\ll M^{0.049}$ gives \eqref{eq:twsigns}. Summing dyadically proves the final assertion.
+\end{proof}
+
+\section{Recovering the test functions}\label{sec:manyrecovery}
+
+For a test $f$ with finitely many smooth components, rapidly decreasing at infinity and with $\norm f<\infty$, write
+\begin{equation}\label{eq:twsample}
+ (Sf)_\chi(x)=\sum_{m\ge1}A(m)\chi(m)f_\chi(mx),\qquad
+ g_f(p)=\sum_\chi\chi(p)(Sf)_\chi(p).
+\end{equation}
+The prime data are $z(g_f)$ from \eqref{eq:recovermom}. As in \Cref{sec:recovery}, the main point is to extend the interpolation error from the tests satisfying $Rf=-f$ to the whole normed space, without evaluating an arbitrary integrable function at individual points.
+
+\begin{proposition}\label{prop:manyerror}
+There is a real linear operator $E$ such that for the above tests with $Rf=-f$ we have $Sf=\Dcal g_f+Ef$ at $1$ and on $[Y,\infty)$. For every $f$ of finite norm,
+\begin{equation}\label{eq:manyerror}
+ \sum_\chi |(Ef)_\chi(1)|\ll\norm f,\qquad
+ \sup_{\chi\in\Ch_X,\,x\in I}|(Ef)_\chi(x)|\ll X^{-1.005}\norm f .
+\end{equation}
+On $I$ write $Ef=N+P+T$, where $P$ is supported on the active coordinates, $T$ on the inactive ones and each $P_\chi$ is a polynomial in $v_x$ of degree less than $J$. The three terms satisfy
+\begin{align}
+ \sum_\chi\sup_I|N_\chi|&\ll X^{-1.007}\norm f,\label{eq:N}\\
+ \sup_{\chi\in\Ch_X}\sup_I|P_\chi|&\ll X^{-1.005}\norm f,\label{eq:P}\\
+ \sup_I|T_\chi|+\Var_I(T_\chi)&\ll X^{0.071}q_\chi^{-9.061}\norm{f_\chi}_a .\label{eq:T}
+\end{align}
+\end{proposition}
+
+\begin{proof}
+For a vector function $W$ on $I$ put
+\[
+ \Delta W=W-\Dcal\left[p\longmapsto\sum_\chi\chi(p)W_\chi(p)\right].
+\]
+We construct $W$ one dyadic block $M\le m<2M$ at a time and put $Ef=\Delta W$. At the point $1$ take $X=1$ and $\Delta W=W$. Elsewhere below $Y$ put $Ef=0$.
+
+\smallskip
+\noindent\emph{Small dilations.}
+In the $\chi$ coordinate put $M_0=X^{0.15}q^{4.6}$. For $M\le M_0$ take
+\[
+ W_{\chi,M}(u)=-\sum_{M\le m<2M}A(m)\chi(m)(Rf)_\chi(mu).
+\]
+For $0\le j\le9$ the weight $u^j\partial_u^j(Rf)_\chi(mu)$ is $O(q^{-\ell}(XM)^{-a}\norm{f_\chi}_a)$, and a derivative in $m$ gains $1/M$ by \eqref{eq:Randq}. Partial summation with \Cref{lem:twsigns} gives
+\[
+ \sup_I |u^j\partial_u^j W_{\chi,M}(u)|
+        \ll q^{0.001-\ell}X^{-a}M^{0.505}\norm{f_\chi}_a.
+\]
+Summing up to $M_0$, the small dilations $W_\chi^{\rm s}$ satisfy
+\begin{equation}\label{eq:smallq}
+ \sup_I|u^j\partial_u^j W_\chi^{\rm s}(u)|
+    \ll X^{0.071}q^{-9.061}\norm{f_\chi}_a ,
+\end{equation}
+since $-a+0.15(0.505)=0.07075$ and $0.001-\ell+4.6(0.505)\le-9.061$.
+
+For active inputs subtract the Taylor polynomial of degree eight at $X$, which $\Delta$ annihilates. The remainders gain $(H/X)^9=X^{-1.08}$. Their suprema sum to $O(X^{-1.009}\norm f)$, and by \eqref{eq:Dinfty} so does the bound for each projected coordinate. The inactive inputs themselves give $T$ in \eqref{eq:T} by \eqref{eq:smallq}. To project one of them onto an active character $\nu$, the product $\chi\bar\nu$ is nonprincipal. Use \Cref{lem:characters} and partial summation in \eqref{eq:recovermom} with the bounds for $j=0,1$ in \eqref{eq:smallq}. By the row bound for $\mathsf M^{-1}$ the total cost per output is
+\[
+ \ll X^{0.071-0.37}\log^3(3X)
+       \sum_{q_\chi>X^{0.12}}q_\chi^{-9.061+0.001}\norm{f_\chi}_a
+ \ll X^{-1.1}\norm f .
+\]
+Here we absorbed a conductor logarithm in $q_\chi^{0.001}$ and used $0.12(9.061-0.001-b_*)=0.8412$.
+
+\smallskip
+\noindent\emph{Large dilations.}
+For $M>M_0$ we can average $f+Rf$, since it vanishes on the tests in question. Choose a real $\kappa\in C_c^\infty(0,1)$ of integral one with moments of orders one through eight zero. This is obtained by multiplying a nonzero nonnegative bump by a polynomial of degree at most eight and solving the positive definite moment system. Put
+\[
+ B_M=X^{0.015}q^{4.12}M^{0.1},\qquad B_M/M\le X^{-0.12}q^{-0.02}
+\]
+and set
+\begin{equation}\label{eq:twsmoothed}
+ W_{\chi,M}(u)=\sum_{M\le m<2M}A(m)\chi(m)
+ \left(\int_0^1\kappa(z)(f+Rf)_\chi((m+B_M z)u)\dd z-(Rf)_\chi(mu)\right).
+\end{equation}
+For the $f$ part, changing variables gives the kernel
+\[
+ \frac1{uB_M}\sum_{M\le m<2M}A(m)\chi(m)
+       \kappa\big((t/u-m)/B_M\big)
+\]
+supported on $Mu\le t\le3Mu$. The sum involves $O(B_M)$ adjacent integers with a weight of bounded variation. Since $M^{0.049}\le\sqrt{B_M}$, \Cref{lem:twsigns} bounds this part of the integral by
+\[
+ \ll X^{-1+a}q^{0.001}M^{0.01+a} B_M^{-1/2}\norm{f_\chi}_a
+   = X^{-1.0025}q^{-2.059}M^{-0.035}\norm{f_\chi}_a.
+\]
+After summation over $M>M_0$ the exponent of $X$ is $-1.00775$.
+
+In \eqref{eq:twsmoothed} the moments of $\kappa$ cancel the Taylor terms for $Rf$ through degree eight. The remaining difference is $O(q^{-\ell}(XM)^{-a}(B_M/M)^9\norm{f_\chi}_a)$. A derivative in $m$ gains $1/M$ by the tenth derivative bound, since $B_M$ is fixed within the block. Summing by parts bounds the block by
+\[
+ \ll X^{-a}q^{0.001-\ell}M^{0.505}(B_M/M)^9\norm{f_\chi}_a .
+\]
+The net exponent of $M$ is $0.505-8.1<0$. Substituting $M_0$ gives a total $O(X^{-1.009}q^{-9.061}\norm{f_\chi}_a)$.
+
+Thus the sum over characters of the suprema for the large dilations is $O(X^{-1.007}\norm f)$. Combine these terms with the active Taylor remainders to give $N$. The interpolation term in $\Delta(N+T)$ gives $P$ with the asserted bound. At $1$ the same zeroth order bounds suffice without projection. The integrals defining $W$ are independent of representatives. When $Rf=-f$, each block equals the corresponding part of $Sf$ by construction, proving the identity.
+\end{proof}
+
+\subsection{Inverting the dilation sums}
+
+On inactive coordinates at $x>0$ set $(Uf)_\chi(x)=-(Rf)_\chi(x)$ and $(\mathcal Jz)_\chi(x)=0$. On active coordinates set
+\begin{equation}\label{eq:UandJ}
+ \begin{aligned}
+ (Uf)_\chi(x)&=\sum_{m\ge1}b(m)\chi(m)(Ef)_\chi(mx),\\
+ (\mathcal Jz)_\chi(x)&=\sum_{m\ge1}b(m)\chi(m)(\Dcal z)_\chi(mx).
+ \end{aligned}
+\end{equation}
+We start with finitely supported moment data $z$. A character active at $x$ stays active at $mx$.
+
+\begin{proposition}\label{prop:twrecover}
+We have
+\begin{equation}\label{eq:Utiny}
+ \norm U=o(1),\qquad
+ \sum_\chi 2^{-q_\chi}\norm{(Uf)_\chi}_\tau\ll\norm f .
+\end{equation}
+For large $L$ put $K=(1-U)^{-1}\mathcal J$. Then $f=Kz(g_f)$ for every test in \eqref{eq:twsample} satisfying $Rf=-f$. Let $e$ range over the real basis vectors on $I$, each with a single entry $1$ or $i$ in one of the positions $I\nu r$. Writing $K_e=Ke$, we have
+\begin{equation}\label{eq:Ke}
+ \sum_{e\text{ on }I}\norm{K_e}\ll X^{-0.0008},\qquad
+ \sum_{e\text{ on }I}|\Vcal(K_e)|=o\big(X^{-\theta}(\log X)^{-3}\big)
+\end{equation}
+uniformly on $X\ge Y$ as $L\to\infty$.
+\end{proposition}
+
+\begin{proof}
+For an inactive character $x\le2\max(Y,q^{1/\gamma})$. By \eqref{eq:Randq} its contribution to $\norm{(Uf)_\chi}_a$ is bounded by
+\[
+ \ll L^{1-\ell}q^{-\ell}
+       \big(Y^{1-2a}+q^{(1-2a)/\gamma}\big)\norm{f_\chi}_a,
+\]
+with multiplier tending uniformly to zero. On active coordinates \eqref{eq:manyerror} gives $|(Uf)_\chi(x)|\ll x^{-1.005}\norm f$ since $\sum_m |b(m)|m^{-1.005}<\infty$. Integrate from $Y$ and use the summability of $q_\chi^{-b_*}$ to get the operator bound. The same estimates with $x^{-\tau}$ give the second assertion of \eqref{eq:Utiny}, since $2^{-q}$ absorbs the extra conductor powers.
+
+Write $\mathcal J_e=\mathcal Je$ and $B_{\chi e}=\sum_{k<J}|(\mathsf M^{-1})_{\chi k,\nu r}|$, with zero for $\chi\notin\Ch_X$. Summing $B_{\chi e}$ over either $e$ or $\chi$ gives a bounded result. For $x\le X^{1/4}$, the weight $v_{mx}^k\1_I(mx)$ has bounded variation in $m$. Partial summation with \Cref{lem:twsigns} in \eqref{eq:UandJ} gives
+\[
+ |(\mathcal J_e)_\chi(x)|\ll B_{\chi e}\frac{\log X}{H}X^{0.001}(2X/x)^{0.51}.
+\]
+Its integral up to $X^{1/4}$ against $x^{-s}\dd x$, $s=a$ or $\tau$, is $O(B_{\chi e}X^{-0.24})$. For $x>X^{1/4}$ each term has support of length at most $H/m$ and $m\le2X$. The weighted integral there is
+\[
+ \ll B_{\chi e}X^{-s/4}\log X\sum_{m\le2X}\frac{|b(m)|}m
+ \ll_\eps B_{\chi e}X^{-s/4+\eps}\log X.
+\]
+For $s=a$ take $\eps=0.0002$, sum first over $e$ and then over $\chi$ with the conductor weights, and apply the bounded inverse of $1-U$. For $s=\tau$ take $\eps=\tau/16$ and use weights $2^{-q_\chi}$ to get
+\[
+ \sum_{e\text{ on }I}|\Vcal(\mathcal J_e)|
+          \ll X^{-0.24}+X^{-3\tau/16}\log X .
+\]
+Now $K_e=\mathcal J_e+UK_e$ and \eqref{eq:Utiny} imply \eqref{eq:Ke}. Taking the row sums before summing over characters avoids a factor $\#\Ch_X$.
+
+The data $z(g_f)$ decrease rapidly with $X$ by \eqref{eq:twsample}. Thus these estimates justify summing the columns in norm. On active coordinates apply Dirichlet inversion to $Sf=\Dcal g_f+Ef$ at $mx$. The inversion is absolutely convergent by rapid decay and $A*b=\1_{\{1\}}$. It gives $f=\mathcal Jz(g_f)+Uf$, which holds on inactive coordinates by $f=-Rf$. Applying $(1-U)^{-1}$ finishes the proof.
+\end{proof}
+
+\section{The composite coefficients and the simultaneous equations}\label{sec:manyfixed}
+
+The correction at a prime will be a linear combination of the conjugate characters used for interpolation. In bounding the resulting composite coefficients we must sum over a growing number of characters. The key is to separate, at each prime, the one term whose character cancels the twist.
+
+\subsection{A sum over characters}
+
+On the closed unit ball for the norm
+\[
+ \norm u_*=\sup_I X^\theta(\log X)^3\sum_{\nu\in\Ch_X,\,r<J}|u_{I\nu r}|,
+\]
+put $c_p=0$ for $p<Y$ and otherwise set
+\begin{equation}\label{eq:cp}
+ c_p=\sum_{\nu\in\Ch_X,\,r<J}u_{I\nu r}\bar\nu(p)v_p^r
+       \qquad (p\in I).
+\end{equation}
+Write $z_p^0=\epsilon_p t(p)$. For large $L$, $|z_p^0+c_p|<2$. Define the multiplicative function $B_u$ and the sequence $r_u$ by
+\begin{equation}\label{eq:rub}
+ \sum_{l\ge0}B_u(p^l)T^l=\frac{P_{z_p^0}^*(T)}{P_{z_p^0+c_p}^*(T)},\qquad
+ r_u(n)=
+ \begin{cases}0& n\ \text{prime},\\ B_u(n)&\text{otherwise}.\end{cases}
+\end{equation}
+Then $B_u(p)=c_p$ and $r_u(1)=1$. We will give estimates valid also for differences divided by $\norm{u-u'}_*$, with the same pair $u,u'$ in every coordinate.
+
+Take a nonnegative multiplicative majorant $m$ vanishing on positive powers of primes below $Y$. For $p\ge Y$ put
+\begin{equation}\label{eq:maj}
+ m(p)=Cp^{-\theta}(\log p)^{-3},\qquad m(p^l)=C^l\quad(l\ge2).
+\end{equation}
+For a sufficiently large $C=C(d)$ this bounds $B_u,r_u$ and their difference quotients. For $l\ge2$, subtract the fractions in \eqref{eq:rub} over a common denominator and use \eqref{eq:localbound} to bound the coefficients and difference quotients by $C_0^l$. Telescoping the product over the primes dividing $n$ costs at most $\omega(n)$, absorbed by increasing $C$.
+
+The function $m_*(n)=n^\theta m(n)$ satisfies \eqref{eq:hsum} in place of $h$, since $2(11/20-\theta)>1$. Applying \Cref{lem:short} with $\mu=1$ and with the prime terms set to zero gives
+\begin{equation}\label{eq:twshort}
+ \sum_{\substack{n\in I\\ n\ {\rm composite}}} m(n)
+           =o\big(X^{-\theta}H(\log X)^{-4}\big).
+\end{equation}
+Indeed $I$ is covered by $O(H/X^{23/40})$ intervals of the length used there. For any subinterval $I'\subset[X,2X]$ of length $W$ we also have
+\begin{equation}\label{eq:twanyshort}
+ \sum_{n\in I'}m(n)\ll X^{-\theta}(W+X^{11/20}).
+\end{equation}
+To see this, collect the exact prime powers of exponent at least two into a divisor $l$. The remaining squarefree part has $m_*$-weight at most one. Sum $m_*(l)(W/l+1)$ over $l\le2X$ using \eqref{eq:hsum}.
+
+\begin{lemma}\label{lem:aggregate}
+Put $\sigma_0=0.635$. Uniformly on the unit ball,
+\begin{align}
+ \sum_{\chi\in\Ch_X}\sup_{I'\subset I}
+   \left|\sum_{n\in I'}r_u(n)\chi(n)\right|
+     &=o\big(X^{-\theta}H(\log X)^{-4}\big),\label{eq:manyactive}\\
+ \sup_{I'\subset I}\left|\sum_{n\in I'}r_u(n)\chi(n)\right|
+     &\ll q_\chi^{0.001}X^{\sigma_0+0.002-\theta}
+          \quad(\chi\notin\Ch_X).\label{eq:manyinactive}
+\end{align}
+The suprema are over subintervals. Both bounds hold for the difference quotients of $r_u$.
+\end{lemma}
+
+\begin{proof}
+Fix a target character $\chi$. At every prime $p$ in any interval $I_0$ replace $B_u(p)$ by
+\[
+ c^\perp_{\chi,p}=c_p-\bar\chi(p)\sum_{r<J}u_{I_0\chi r}v_p^r,
+\]
+where the subtracted term is zero if the coordinate is absent. Keep all the coefficients $B_u(p^l)$ for $l\ge2$. Extend multiplicatively, then set the coefficients at primes to zero, obtaining $r_{\chi,u}^\perp$. For each composite $n$,
+\begin{equation}\label{eq:twremoved}
+ \sum_{\chi\in\Ch}|r_u(n)-r_{\chi,u}^\perp(n)|\le m(n)
+\end{equation}
+after increasing $C$ if necessary. Indeed, on telescoping the two products each summand specifies a prime $p\parallel n$ at which the removed term occurs. Its absolute values summed over $\chi$ are $O(p^{-\theta}(\log p)^{-3})$ by \eqref{eq:cp}. The same holds for its difference quotient. If a different factor is differenced, the removed term remains available for the character sum. At most $(1+\omega(n))^2$ products arise, proving \eqref{eq:twremoved} also for difference quotients. By \eqref{eq:twshort} the removed terms contribute within \eqref{eq:manyactive}.
+
+Consider the remaining prime series, scaled by $p^\theta$,
+\[
+ R_{\chi,u}(s)=\sum_p\chi(p)c^\perp_{\chi,p}p^{\theta-s}.
+\]
+Every character $\chi\bar\nu$ occurring here is nonprincipal. A dyadic range $[Z,2Z)$ meets $O(Z^\rho)$ intervals of interpolation. In each, the weight $(p/Z)^\theta v_p^r$ has bounded variation, and \eqref{eq:cp} controls the sum of coefficient moduli. Thus on every subinterval of $[Z,2Z)$, \Cref{lem:characters} gives
+\[
+ \left|\sum_p \chi(p)c^\perp_{\chi,p}p^{\theta-it}\right|
+       \ll Z^{0.501+\rho}\log(3Z)\log(3Zq_\chi(2+|t|)).
+\]
+As $\sigma_0>0.501+\rho$, partial summation on dyadic intervals gives, for $\sigma\ge\sigma_0$,
+\begin{equation}\label{eq:twprime}
+ |R_{\chi,u}(\sigma+it)|\ll
+ \log(3q_\chi(2+|t|))
+ \sum_{\substack{Z\ {\rm dyadic}\\Z\ge Y/2}}
+   Z^{0.501+\rho-\sigma_0}\log^2(3Z)
+ =o(1)\log(3q_\chi(2+|t|)).
+\end{equation}
+All these estimates hold also for differences divided by $\norm{u-u'}_*$.
+
+For $\Real s>1$ the corresponding composite series is
+\begin{equation}\label{eq:Ztw}
+ \mathcal Z_{\chi,u}(s)
+   :=\sum_{n\ge2}\chi(n)r_{\chi,u}^\perp(n)n^{\theta-s}
+   =\exp\{R_{\chi,u}(s)+Q_{\chi,u}(s)\}-1-R_{\chi,u}(s).
+\end{equation}
+Here $Q_{\chi,u}$ is the sum of the logarithms of the modified Euler factors with their linear terms removed. On $\sigma\ge\sigma_0$ the factors are within $1/2$ of one for large $Y$. The logarithms after removal of the linear terms, and their difference quotients, are $O_C(p^{-2(\sigma_0-\theta)})$ by \eqref{eq:maj}. Thus $Q_{\chi,u}$ is holomorphic in a neighborhood of this half-plane and uniformly bounded there. By \eqref{eq:twprime}, for large $L$ we have throughout $\sigma\ge\sigma_0$
+\begin{equation}\label{eq:Zgrowth}
+ |\mathcal Z_{\chi,u}(\sigma+it)|\ll(q_\chi(2+|t|))^{0.001}.
+\end{equation}
+This also bounds the difference quotients by the integral formula for the difference of two exponentials.
+
+Smooth the indicator of $I'$ inside its endpoints over width $X^{\sigma_0}$. The cost for the scaled coefficients is $O(X^{\sigma_0})$ by \eqref{eq:twanyshort}, which also handles shorter intervals directly. The smooth weight $w$ satisfies
+\[
+ |\widehat w(\sigma+it)|\ll_A X^\sigma(1+|t|)^{-1}
+      (1+|t|X^{\sigma_0-1})^{-A}\qquad(\sigma_0\le\sigma\le2).
+\]
+This follows by integration by parts, since the total variation is bounded and each further logarithmic derivative costs $O(X^{1-\sigma_0})$. Shift the Mellin integral to $\sigma_0$ and use \eqref{eq:Zgrowth}. Partial summation to remove $n^\theta$ now gives
+\[
+ \sup_{I'\subset I}\left|\sum_{n\in I'}\chi(n)r_{\chi,u}^\perp(n)\right|
+          \ll q_\chi^{0.001}X^{\sigma_0+0.002-\theta}.
+\]
+For the active characters sum this bound using $\sigma_0+0.002+2\gamma+0.001\gamma<1-\rho$ and add \eqref{eq:twremoved}. For an inactive character no term has been removed at any prime dividing an integer of $I$, since those primes all lie in $I$ or earlier. This gives \eqref{eq:manyinactive} and completes the proof.
+\end{proof}
+
+\subsection{Solving the equations}
+
+\begin{lemma}\label{lem:Ev}
+The functional
+\[
+ \mathcal E_u(f)=\Real\sum_{n\ge1}r_u(n)\sum_\chi\chi(n)(Ef)_\chi(n)
+\]
+and its difference quotients in $u$ are bounded by $O(\norm f)$, uniformly in $L$ and $u$.
+\end{lemma}
+
+\begin{proof}
+At $1$ use \eqref{eq:manyerror}. On $I$ use the decomposition of \Cref{prop:manyerror}. For $N$ sum the suprema and use \eqref{eq:twshort}. For $P$, each polynomial has variation bounded by a constant times its supremum, since the degree is bounded. Sum by parts and use \eqref{eq:manyactive}. Together these contributions are $O(HX^{-1.005}\norm f)$ per interval. For $T$, partial summation with \eqref{eq:manyinactive} and \eqref{eq:T} gives a contribution
+\[
+ \ll X^{0.071+0.637}\sum_{q_\chi>X^{0.12}}
+       q_\chi^{-9.061+0.001}\norm{f_\chi}_a
+ \ll X^{0.071+0.637-0.8412}\norm f .
+\]
+There are $O(X^{0.12})$ intervals in a dyadic range, so the latter exponent after summation is $-0.0132$. These bounds apply on any last partial interval and to the difference quotients, proving convergence and boundedness.
+\end{proof}
+
+We can now determine all the corrections at once. On finitely supported moment data define the real linear functional
+\begin{equation}\label{eq:tfunctional}
+ \mathcal T_u(z)=\Vcal(Kz)-\mathcal E_u(Kz)
+       -\Real\sum_{n\ge1}r_u(n)\sum_\chi\chi(n)(\Dcal z)_\chi(n).
+\end{equation}
+For the vector $e$ with entry one in position $I\nu r$ define
+\[
+ (\mathcal T u)_{I\nu r}=\mathcal T_u(e)-i\mathcal T_u(ie).
+\]
+Then $\mathcal T_u(z)=\Real\sum_{I,\nu,r}(\mathcal T u)_{I\nu r}z_{I\nu r}$.
+
+\begin{proposition}\label{prop:twfixed}
+For all sufficiently large $L$ the map $\mathcal T$ has a unique fixed point in the closed unit ball. With this $u$ put $a=A*B_u$. Then for the tests of \eqref{eq:twsample} and $z=z(g_f)$,
+\begin{equation}\label{eq:twmaster}
+ \Real\sum_{\chi,n}a(n)\chi(n)f_\chi(n)
+  =\Vcal(Kz)+\Real\sum_n r_u(n)
+      \sum_\chi\chi(n)\big(Sf-\Dcal z-EKz\big)_\chi(n).
+\end{equation}
+For real $t$ all $a(n)$ are real.
+\end{proposition}
+
+\begin{proof}
+On the real basis of one interval, the first term of \eqref{eq:tfunctional} has sum of absolute values $o(X^{-\theta}(\log X)^{-3})$ by \eqref{eq:Ke} and is independent of $u$. The second has sum $O(X^{-0.0008})$ by \Cref{lem:Ev} and \eqref{eq:Ke}, also for its difference quotients. For the last, the row sum bound in \eqref{eq:recovermom} gives
+\[
+ \ll\frac{\log X}{H}\sum_{k<J}\sum_{\chi\in\Ch_X}
+       \left|\sum_{n\in I}r_u(n)\chi(n)v_n^k\right|
+   =o\big(X^{-\theta}(\log X)^{-3}\big)
+\]
+by partial summation with \Cref{lem:aggregate}, including for difference quotients. Thus $\mathcal T$ maps the closed ball into itself with Lipschitz constant tending to zero. The contraction theorem gives the fixed point. Since there are finitely many prescribed sequences, we can take the same $L$ throughout.
+
+The data $z(g_f)$ decrease rapidly with $X$. The estimates in \Cref{prop:twrecover} and \Cref{lem:Ev} justify summing \eqref{eq:tfunctional} on these data, and the term with $\Dcal$ converges absolutely. Expanding $A*B_u$ gives
+\[
+ \Real\sum_{\chi,n}a(n)\chi(n)f_\chi(n)
+   =\Real\sum_p c_p g_f(p)
+       +\Real\sum_n r_u(n)\sum_\chi\chi(n)(Sf)_\chi(n).
+\]
+By \eqref{eq:cp} the first term is $\Real\sum_{I,\nu,r}u_{I\nu r}z_{I\nu r}=\mathcal T_u(z)$, proving \eqref{eq:twmaster}.
+
+For real $t$, conjugate the entries and replace each character index by its conjugate. Since $A,b$ are real and $w_{\bar\chi}=\bar w_\chi$, the operators $\Dcal,R,E,U,\mathcal J,K$ commute with these involutions. The functional $\Vcal$ is invariant by \Cref{lem:Vtwist}, and $c_p,B_u(n)$ go to their conjugates. Thus simultaneous involution of $u,z$ leaves \eqref{eq:tfunctional} invariant. Uniqueness of the fixed point implies $\bar c_p=c_p$ for every $p$.
+\end{proof}
+
+\section{Functional equations and primitivity of the twists}\label{sec:manyfinish}
+
+\subsection{Analytic continuation}
+
+At the fixed point the local denominators are $P_{z_p^0+c_p}^*$, so \eqref{eq:twtraces} holds. For a test with $Rf=-f$, \Cref{prop:twrecover} gives $Kz=f$ and \Cref{prop:manyerror} gives $Sf-\Dcal z=Ef$ on the support of $r_u$. Thus \eqref{eq:twmaster} reduces to
+\[
+ \Real\sum_{\chi,n}a(n)\chi(n)f_\chi(n)=\Vcal(f).
+\]
+By \Cref{lem:Vtwist} the two tests in \eqref{eq:twotests} give \eqref{eq:tests0}. In terms of
+\[
+ \Theta_\chi(y)=\sum_{n\ge1}a(n)\chi(n)g_0(ny/D_\chi)
+\]
+the two identities are the real and imaginary parts of
+\[
+ \Theta_\chi(y)=w_\chi y^{-1}\overline{\Theta_\chi(1/y)}.
+\]
+By \eqref{eq:g0} and \eqref{eq:localbound}, $\Theta_\chi(y)\ll_{\chi,L}\exp(-c_{\chi,L}'y^{1/h})$ for $y\ge1$. The symmetry gives the decay at zero. Hence the Mellin integral of $\Theta_\chi$ is entire and bounded in each vertical strip of finite width. The gamma integrals at the two ends give a bound $\exp(O_{\chi,L}((1+R)\log(2+R)))$ on $|s|\le R$. For $\Real s>1$ termwise integration gives $D_\chi^sG_\chi(s)F_\chi(s)$. Replacing $y$ by $1/y$ proves \eqref{eq:twfe}, and conjugation gives the assertions for the dual. Dividing by the completion factors leaves an entire function of finite order. The local bounds \eqref{eq:localbound}, with the factors at $p\mid q_\chi$ omitted, give the Ramanujan and logarithmic coefficient bounds. We have proved $F_\chi\in\Sel$ of degree $d$.
+
+\subsection{Primitivity}
+
+Fix $\chi\in\Ch$. Constants in this argument may depend on $\chi$ and $L$. For $Z$ large take a test supported in this coordinate with
+\[
+ f_\chi(x)=\bar\eta_\chi\psi(x/Z)\cos\vartheta(x),\qquad
+ \vartheta(x)=2\pi h(x/D_\chi)^{1/h}-\beta_\chi ,
+\]
+where $\psi$ is as in \Cref{sec:primitivity}. Put $z=z(g_f)$. To use \eqref{eq:twmaster} for this test we estimate $E^f=Sf-\Dcal z$ directly. We claim that
+\begin{equation}\label{eq:oscerror}
+ \sup_\nu|E^f_\nu(x)|\ll Z^{0.995}x^{-1.005}
+           \qquad (x=1\ \text{or}\ x\ge Y).
+\end{equation}
+
+If $x\le Z^{0.75}$, use \Cref{lem:twsigns} on the range $m\asymp Z/x$ throughout the interval containing $x$. The weight has variation $O(1+Z^{2/d})$. Partial summation and \eqref{eq:Dinfty} give
+\[
+ x^{1.005}\sup_\nu|E^f_\nu(x)|\ll Z^{0.51+2/d}x^{0.495}
+        \ll Z^{0.995},
+\]
+including $x=1$ without interpolation. For $Z^{0.75}<x\le3Z$ the fixed $\chi$ is active when $Z$ is large. Subtract the Taylor polynomial of degree eight in $u$ from $f_\chi(mu)$ on the interval. The polynomial is recovered exactly. Since $x^r|f_\chi^{(r)}(x)|\ll Z^{2r/d}$, summing the remainders for $m\ll Z/x$ gives
+\[
+ x^{1.005}\sup_\nu|E^f_\nu(x)|
+     \ll x^{1.005-1.08}(Z/x)^{1.01}Z^{18/d}
+     \ll Z^{0.995}.
+\]
+Indeed $0.51+2/23+0.75(0.495)$ and $1.01+18/23-0.75(1.085)$ are both less than $0.995$. For $x>3Z$ the error is zero.
+
+On active coordinates Dirichlet inversion gives
+\[
+ f_\nu(x)-(\mathcal Jz)_\nu(x)=\sum_m b(m)\nu(m)E^f_\nu(mx).
+\]
+On inactive coordinates both sides on the left vanish, since $\chi$ is active on the support of $f$. Thus \eqref{eq:oscerror} bounds the difference by $O(\1_{\{x\ge Y\}}Z^{0.995}x^{-1.005})$ uniformly in $\nu$. As $\norm f\ll Z^{1-a}=Z^{0.995}$, it follows that $\norm{\mathcal Jz}+\norm{Kz}\ll Z^{0.995}$. Integrate the difference against $V_\nu$ and use $Kz=\mathcal Jz+UKz$ and \eqref{eq:Utiny} to obtain
+\[
+ \Vcal(Kz)=\Vcal(f)+O(Z^{0.995}).
+\]
+
+The term involving $EKz$ in \eqref{eq:twmaster} is $O(Z^{0.995})$ by \Cref{lem:Ev}. In the term with $E^f$ we can sum directly in coordinate $\chi$ by \eqref{eq:oscerror} and $\sum_n m(n)/n\ll1$. All other nonzero coordinates on $I$ are active and polynomial in $v_x$ of degree at most eight. Their variations are controlled by their suprema, so \eqref{eq:manyactive} gives a total $O(Z^{0.995}H X^{-1.005})$ per interval, summable with total $O(Z^{0.995})$.
+
+Finally, in $\Vcal(f)$ the leading oscillation of \eqref{eq:vphase} gives $\cos^2\vartheta$. Its constant term is $1/2$, and after $x=Zy$ the other term has phase derivative of size $\asymp Z^{1/h}$ on the support. Integration by parts yields
+\[
+ \Real\sum_n a(n)\chi(n)f_\chi(n)
+   =\frac{c_{\chi,L}}2 Z^{1-\tau}\int_1^2\psi(y)y^{-\tau}\dd y
+       +o(Z^{1-\tau}).
+\]
+The leading coefficient is positive. Since $1/h=2/d$ and $\tau<1/(2d(d-1))$, this contradicts \Cref{prop:product} for any nontrivial factorization of $F_\chi$ in $\Sel$. This completes the proof of \Cref{thm:twisted-prescription}.
+
+\subsection{Additive twists}
+
+\begin{corollary}\label{cor:voronoi}
+The coefficients of \Cref{thm:twisted-prescription} extend to a system satisfying the level-one Voronoi formula of K{\i}ral and Zhou~\cite[(7)--(8)]{KZ} for all coprime additive parameters and all auxiliary positive integers.
+\end{corollary}
+
+\begin{proof}
+At a prime define
+\[
+ \mathcal A(p^{l_{d-1}},\ldots,p^{l_1})
+    =s_\lambda(\alpha_{p,1},\ldots,\alpha_{p,d}),\qquad
+ \lambda_i=\sum_{k=i}^{d-1}l_k,\qquad \lambda_d=0,
+\]
+where $s_\lambda$ is the Schur polynomial. Extend multiplicatively across distinct primes. Then $\mathcal A(1,\ldots,1,n)=a(n)$ and polynomial growth follows from $s_\lambda(1,\ldots,1)\le d^{\sum_i\lambda_i}$. Inverting all parameters reverses the tuple by complementing the partition in a rectangle and using $\prod_i\alpha_{p,i}=1$.
+
+The Hecke relation in \cite[(3)]{KZ} is the Pieri rule for a horizontal strip. Adding $b_{i-1}$ boxes to row $i$ gives $0\le b_i\le l_i$ for $1\le i<d$ and new row differences $l_i+b_{i-1}-b_i$. Removing full columns of height $d$ leaves the value unchanged by the determinant condition. Duality gives (4) of that paper and multiplicativity gives (2). Finally, for the finite part the multiplier in \eqref{eq:twfe} is
+\[
+ \mathfrak g(\chi)^d q_\chi^{-ds} i^{-\sum_j k_j-\delta e_\chi}
+                 G_\chi(1-s)/G_\chi(s).
+\]
+After the Gauss sum and conductor power, this depends only on parity, and the dual is twisted by $\bar\chi$. This is precisely the functional equation in \cite[(15)]{KZ}, so \cite[Theorem~1.3]{KZ} applies.
+\end{proof}
+
+\section{Absolute convergence of all the twists}\label{sec:absolute}
+
+When the prescribed traces are zero, the initial product is supported on perfect $d$th powers. This permits a much smaller correction at the primes.
+
+\begin{theorem}\label{thm:abs}
+For every integer $d\ge25$ there is a self-dual representation with the local data of \Cref{sec:localrep} for which every $F_\chi$, $\chi\in\Ch$, belongs to $\Sel$ and converges absolutely on $\Real s\ge3/5$. The completed twists and their duals are entire of finite order, bounded in vertical strips of finite width, and satisfy \eqref{eq:twfe}. Neither the representation nor any of its twists agrees almost everywhere with an automorphic representation.
+\end{theorem}
+
+\begin{proof}
+Take $t(p)=0$ and $\Vcal=0$. Then $P_0^*(T)=1+(-1)^dT^d$, so $A$ and $b$ are supported on perfect $d$th powers with modulus at most one. Keep $Y=L$ and $b_*=2.05$ but put
+\[
+ a=0.402,\quad \theta=0.4,\quad \ell=d(1/2-a)\ge2.45,\quad
+ \rho=0.145,\quad \gamma=0.09,\quad J=2,\quad \sigma_0=0.65.
+\]
+Thus $H=X^{0.855}$ and the interpolation uses linear polynomials. The matrix estimates in \Cref{sec:characters} apply since $2\gamma+0.51+\rho<1$.
+
+\smallskip
+\noindent\emph{Composite coefficients.}
+For $2\le l\le22$ the coefficient in \eqref{eq:rub} is $(l+1)(c_p/2)^l$, since $d-2\ge23$. On this range replace $m(p^l)$ in \eqref{eq:maj} by $C^lp^{-l\theta}$. The scaled majorant $m_*$ still satisfies \eqref{eq:hsum}, as $23(11/20-\theta)>1$. Thus \eqref{eq:twshort} and \eqref{eq:twanyshort} apply. For the prime series in \eqref{eq:twprime} we have $0.501+\rho=0.646<\sigma_0$. In \eqref{eq:Ztw} the logarithms after subtraction of their linear terms, including difference quotients, are now
+\[
+ O_C\big(p^{-2\sigma_0}+p^{-23(\sigma_0-\theta)}\big),
+\]
+again summable. Since $\sigma_0+0.002+2\gamma+0.001\gamma<1-\rho$, the proof of \Cref{lem:aggregate} gives \eqref{eq:manyactive} and \eqref{eq:manyinactive} with the new parameters.
+
+\smallskip
+\noindent\emph{Recovery.}
+In \Cref{prop:manyerror} we can take $W=S(-Rf)$ directly, since $\sum_m|A(m)|m^{-a}\le\sum_{r\ge1}r^{-da}<\infty$. Define $Ef=\Delta W$ as before. The integral of \eqref{eq:gammaratio} against $(1+|t|)^v$ is $O(L^{1+v-\ell})$ for $0\le v\le1.4$. In particular $\sup_I|W_\chi|+\Var_I W_\chi\ll X^{-a}q^{-\ell}\norm{f_\chi}_a$. On active coordinates subtract the linear Taylor polynomial at $X$. For $\Real s=a$ and $x\in I$,
+\[
+ \big|(x/X)^{-s}-1+s(x/X-1)\big|
+          \ll \big((1+|s|)|x/X-1|\big)^{1.4}.
+\]
+For an argument of the power at most one use the second derivative, and otherwise bound the three terms directly. Thus the remainders are $O(X^{-a-1.4\rho}q^{-\ell}\norm{f_\chi}_a)$, with $a+1.4\rho=0.605$. Their suprema sum to $O(X^{-0.605}\norm f)$.
+
+For inactive inputs use \Cref{lem:characters} in \eqref{eq:recovermom}, with the variation bound for $W_\chi$ and the row bound for the inverse. Their projected contribution to each active output is
+\[
+ \ll X^{-a-0.34-0.09(\ell-b_*-0.001)}\norm f ,
+\]
+where $0.51+\rho-1=-0.345$ leaves room for logarithms. Hence $(Ef)_\chi=O(X^{-0.604}\norm f)$ on active coordinates. The inactive output is $W_\chi$, and the absolute sum at $1$ is $O(\norm f)$.
+
+In \eqref{eq:UandJ}, $\sum_m|b(m)|m^{-0.604}<\infty$ preserves the active bound for $Uf$. Integrating on both parts gives
+\[
+ \norm U\ll Y^{1-a-0.604}
+  +L^{1-\ell}\sup_{q\ge1}q^{-\ell}
+         \big(Y^{1-2a}+q^{(1-2a)/\gamma}\big)=o(1)
+\]
+since $\gamma\ell>1-2a$. For the basis vectors of \Cref{prop:twrecover}, change variables in each term of $\mathcal J_e$ to obtain
+\[
+ \norm{(\mathcal J_e)_\chi}_a
+   \ll B_{\chi e}X^{-a}\log X\sum_m|b(m)|m^{-1+a}
+   \ll B_{\chi e}X^{-a}\log X.
+\]
+Summing by rows gives $\sum_{e\text{ on }I}\norm{K_e}\ll X^{-a}\log X$. The recovery identity follows by the same Dirichlet inversion.
+
+\smallskip
+\noindent\emph{The equations.}
+In \Cref{lem:Ev} the Taylor remainders are estimated by \eqref{eq:twshort} and the projected linear polynomials by \eqref{eq:manyactive}. The active contribution per interval is
+\[
+ \ll X^{0.855-\theta-0.604}(\log X)^{-4}\norm f .
+\]
+For inactive coordinates partial summation with \eqref{eq:manyinactive} and the variation bound gives
+\[
+ \ll X^{0.652-\theta-a-0.09(\ell-b_*-0.001)}\norm f .
+\]
+Adding $0.145$ to both exponents for the number of intervals per dyadic range gives $-0.004$ and at most $-0.04091$. This proves the boundedness of $\mathcal E_u$ and its difference quotients. As $a>\theta$, the sum over $e$ of the resulting bounds on $K_e$ is $o(X^{-\theta}(\log X)^{-3})$. The $\Dcal$ term of \eqref{eq:tfunctional} is controlled by \eqref{eq:manyactive}. Thus the argument of \Cref{prop:twfixed} applies with $\Vcal=0$, giving real coefficients and \eqref{eq:tests0} for \eqref{eq:twotests}. The Mellin argument in \Cref{sec:manyfinish} gives the claimed analytic properties.
+
+Finally $|a(p)|\ll p^{-0.4}(\log p)^{-3}$. By \eqref{eq:localbound},
+\[
+ \sum_p |a(p)|p^{-3/5}\ll\sum_p\frac1{p(\log p)^3}<\infty,\qquad
+ \sum_p\sum_{l\ge2}|a(p^l)|p^{-3l/5}\ll_d\sum_p p^{-6/5}<\infty .
+\]
+This proves absolute convergence even on the boundary, also after twisting. The bounded diagonal prime sum contradicts \Cref{lem:aut} for any representation agreeing almost everywhere with an automorphic one.
+\end{proof}
+
 \subsection*{AI Declaration}
 The construction and proof were discovered by OpenAI's GPT-6.3 Astra under the substantial direction of the author. The manuscript and the Lean formalization were written by OpenAI's GPT-6.3 Astra. The author takes full responsibility for the content.
 
 \begingroup
 \small
 \pdfbookmark[1]{References}{references}
-\begin{thebibliography}{LWY05}
+\begin{thebibliography}{Hum25}
+
+\bibitem[Alp26]{Alp}
+L.~Alp\"oge.
+\newblock \href{https://github.com/leanprover-community/riemann-hypothesis/blob/original/src/Main.lean}{The Riemann hypothesis and the generalized Riemann hypothesis for Dirichlet $L$-functions}, 2026.
+\newblock Original release, \href{https://github.com/leanprover-community/riemann-hypothesis/blob/original/src/Statements.lean}{\texttt{DirichletLNonvanishingRightOfHalf}}.
+
+\bibitem[BR10]{BR}
+I.~A. Badulescu and D.~Renard.
+\newblock \href{https://arxiv.org/pdf/0905.4143}{Unitary dual of $\GL(n)$ at archimedean places and global Jacquet--Langlands correspondence}.
+\newblock \emph{Compos. Math.} \textbf{146} (2010), no.~5, 1115--1164.
 
 \bibitem[Boo15]{Boo}
 A.~R. Booker.
 \newblock \href{https://arxiv.org/pdf/1308.3067}{$L$-functions as distributions}.
 \newblock \emph{Math. Ann.} \textbf{363} (2015), no.~1--2, 423--454.
 
+\bibitem[CPS02]{CPS}
+J.~W. Cogdell and I.~I. Piatetski-Shapiro.
+\newblock \href{https://arxiv.org/pdf/math/0304230}{Converse theorems, functoriality, and applications to number theory}.
+\newblock In \emph{Proceedings of the International Congress of Mathematicians}, Vol.~II, Beijing, 2002, 119--128.
+
 \bibitem[CG93]{CG}
 J.~B. Conrey and A.~Ghosh.
 \newblock \href{https://arxiv.org/pdf/math/9204217}{On the Selberg class of Dirichlet series: small degrees}.
 \newblock \emph{Duke Math. J.} \textbf{72} (1993), no.~3, 673--693.
 
+\bibitem[GZ24]{GZ}
+H.~Grobner and S.~{\v Z}unar.
+\newblock \href{https://arxiv.org/pdf/2108.06369}{On the notion of the parabolic and the cuspidal support of smooth-automorphic forms and smooth-automorphic representations}.
+\newblock \emph{Monatsh. Math.} \textbf{204} (2024), no.~3, 455--500.
+
 \bibitem[GM26]{GM}
 L.~Guth and J.~Maynard.
 \newblock \href{https://arxiv.org/pdf/2405.20552}{New large value estimates for Dirichlet polynomials}.
 \newblock \emph{Ann. of Math.} (2) \textbf{203} (2026), no.~2, 623--675.
+
+\bibitem[Hum25]{Hum}
+P.~Humphries.
+\newblock \href{https://arxiv.org/pdf/2008.12406}{Archimedean newform theory for $\GL_n$}.
+\newblock \emph{J. Inst. Math. Jussieu} \textbf{24} (2025), no.~1, 41--116.
 
 \bibitem[KP99]{KP99}
 J.~Kaczorowski and A.~Perelli.
@@ -1011,6 +1874,21 @@ J.~Kaczorowski and A.~Perelli.
 \newblock \href{https://arxiv.org/pdf/2303.02420}{Twists by Dirichlet characters and polynomial Euler products of $L$-functions, II}.
 \newblock In \href{https://doi.org/10.1007/978-3-031-31617-3_13}{\emph{Number Theory in Memory of Eduard Wirsing}}, Springer, Cham, 2023, 199--222.
 
+\bibitem[KZ16]{KZ}
+E.~M. K{\i}ral and F.~Zhou.
+\newblock \href{https://arxiv.org/pdf/1508.01985}{The Voronoi formula and double Dirichlet series}.
+\newblock \emph{Algebra Number Theory} \textbf{10} (2016), 2267--2286.
+
+\bibitem[LM16]{LM}
+E.~Lapid and A.~M\'inguez.
+\newblock \href{https://arxiv.org/pdf/1411.6310}{On parabolic induction on inner forms of the general linear group over a non-archimedean local field}.
+\newblock \emph{Selecta Math.} (N.S.) \textbf{22} (2016), 2347--2400.
+
+\bibitem[Liu26]{Liu}
+B.~Liu.
+\newblock \href{https://arxiv.org/pdf/2611.38136v2}{On a complete written proof of the generalized Riemann hypothesis for Dirichlet $L$-functions}.
+\newblock arXiv:2611.38136v2, 2026.
+
 \bibitem[LWY05]{LWY}
 J.~Liu, Y.~Wang and Y.~Ye.
 \newblock \href{https://doi.org/10.1007/s00229-005-0563-4}{A proof of Selberg's orthogonality for automorphic $L$-functions}.
@@ -1020,6 +1898,11 @@ J.~Liu, Y.~Wang and Y.~Ye.
 F.~Mertens.
 \newblock \href{https://doi.org/10.1515/crll.1874.78.46}{Ein Beitrag zur analytischen Zahlentheorie}.
 \newblock \emph{J. Reine Angew. Math.} \textbf{78} (1874), 46--62.
+
+\bibitem[MW89]{MW}
+C.~M{\oe}glin and J.-L. Waldspurger.
+\newblock \href{https://www.numdam.org/item/ASENS_1989_4_22_4_605_0.pdf}{Le spectre r\'esiduel de $\GL(n)$}.
+\newblock \emph{Ann. Sci. \'Ecole Norm. Sup.} (4) \textbf{22} (1989), no.~4, 605--674.
 
 \bibitem[Mur94]{Mur}
 M.~Ram Murty.
