@@ -60,7 +60,7 @@
 \maketitle
 
 \begin{abstract}
-Selberg conjectured that the sum of $a_F(p)\overline{a_G(p)}/p$ over primes $p\le x$ is $\log\log x+O(1)$ for $F=G$ and bounded for $F\ne G$ when $F,G$ are primitive functions in his class. We disprove both assertions in every integer degree $d\ge7$. The local factors are reciprocals of polynomials of degree $d$ with distinct roots on the unit circle. Even when all Dirichlet coefficients have absolute value zero or one and every prime coefficient has absolute value one, two distinct primitive functions can have mixed sum $-\log\log x+O(1)$. We characterize the matrices of leading coefficients for any finite number of primitive functions with these local degrees and roots. In particular, the diagonal coefficient ranges over $[0,d^2]$. We impose the functional equation by interpolation at primes and prove primitivity in the full Selberg class by estimating an oscillatory sum.
+Selberg conjectured that the sum of $a_F(p)\overline{a_G(p)}/p$ over primes $p\le x$ is $\log\log x+O(1)$ for $F=G$ and bounded for $F\ne G$ when $F,G$ are primitive functions in his class. We disprove both assertions in every integer degree $d\ge7$. The local factors are reciprocals of polynomials of degree $d$ with distinct roots on the unit circle. Even when all Dirichlet coefficients have absolute value zero or one and every prime coefficient has absolute value one, two distinct primitive functions can have mixed sum $-\log\log x+O(1)$. We characterize the matrices of leading coefficients for any finite number of primitive functions with these local degrees and roots. In particular, the diagonal coefficient ranges over $[0,d^2]$. The formal Rankin--Selberg convolution of two primitive functions can have $\Real s=1$ as a natural boundary even if both diagonal sums are $\log\log x+O(1)$. We impose the functional equation by interpolation at primes and prove primitivity in the full Selberg class by estimating an oscillatory sum.
 \end{abstract}
 
 \section{Introduction}
@@ -89,7 +89,7 @@ If $F$ is primitive, then $n_F=1$.
 If $P,Q\in\Sel$ are distinct primitive functions, then $\pair{P}{Q}=O(1)$.
 \end{conjecture}
 
-In degree one both conjectures follow from the classification of Kaczorowski and Perelli~\cite[Theorem~3 and its corollary]{KP99}. There is also a close analogue for the standard $L$-functions of unitary cuspidal automorphic representations of $\mathrm{GL}_m$ over $\mathbb Q$. In this setting one compares the representations up to equivalence. Liu, Wang and Ye~\cite{LWY} treated the case of two ranks at most four with at least one representation self-dual. Jiang~\cite[Theorem~8.6]{Jia} proved the general automorphic result.
+In degree one both conjectures follow from the classification of Kaczorowski and Perelli~\cite[Theorem~3 and its corollary]{KP99}. Liu, Wang and Ye~\cite{LWY} studied the analogous relations for the standard $L$-functions of unitary cuspidal automorphic representations over $\mathbb Q$ when both ranks are at most four and at least one representation is self-dual. Here the representations are compared up to equivalence.
 
 The conjectures also concern factorization in $\Sel$. Every nonconstant member is a product of primitive functions~\cite[Corollary~3.3]{CG}. If $F=\prod_i P_i^{e_i}$ with distinct primitive $P_i$, then $a_F(p)=\sum_i e_i a_{P_i}(p)$. The two conjectures would give $n_F=\sum_i e_i^2$ and would recover each multiplicity $e_i$ from the mixed sum with $P_i$. In particular they would imply unique factorization~\cite[Proposition~4.4]{CG}. Murty~\cite[Theorem~3.1]{Mur} used this connection to deduce Artin's holomorphy conjecture from the orthogonality relations.
 
@@ -103,26 +103,24 @@ Thus the local degree equals the global degree at every prime. Such products are
 
 Write $p_j$ for the $j$th prime. Our first examples have a particularly simple sequence of absolute values.
 
-\Needspace{10\baselineskip}
-\begin{restatable}{theorem}{phaseFamily}\label{thm:phase}
-For every pair of integers $d\ge7$ and $k\ge1$ there are pairwise distinct primitive entire functions $G_\zeta\in\Sel$, indexed by $|\zeta|=1$, of degree $d$ with the same functional equation and with Euler products \eqref{eq:unit}. They satisfy
+\Needspace{13\baselineskip}
+\begin{restatable}{theorem}{boundedPair}\label{thm:pair}
+For every pair of integers $d\ge7$ and $k\ge1$ there are two distinct primitive entire functions $G_+,G_-\in\Sel$ of degree $d$ with the same functional equation and with Euler products \eqref{eq:unit}. For $G\in\{G_+,G_-\}$ one has
 \[
- |a_{G_\zeta}(n)|\in\{0,1\}\quad(n\ge1),\qquad
- |a_{G_\zeta}(p_j)|=\1_{k\mid j},
- \qquad
- \pair{G_\zeta}{G_\xi}=\frac{\zeta\bar\xi}{k}\log\log x+O_{d,k}(1).
+ |a_G(n)|\in\{0,1\}\quad(n\ge1),\qquad
+ |a_G(p_j)|=\1_{k\mid j}.
+\]
+Their prime sums satisfy
+\[
+ \begin{pmatrix}
+ \pair{G_+}{G_+}&\pair{G_+}{G_-}\\
+ \pair{G_-}{G_+}&\pair{G_-}{G_-}
+ \end{pmatrix}
+ =\frac{\log\log x}{k}\begin{pmatrix}1&-1\\-1&1\end{pmatrix}+O_{d,k}(1).
 \]
 \end{restatable}
 
-For $k=1$ the diagonal sum is exactly $\sum_{p\le x}1/p$, yet the mixed sum of $G_1$ and $G_{-1}$ is $-\log\log x+O(1)$. For $k=2$ the same two choices give
-\[
- \begin{pmatrix}
- \pair{G_1}{G_1}&\pair{G_1}{G_{-1}}\\
- \pair{G_{-1}}{G_1}&\pair{G_{-1}}{G_{-1}}
- \end{pmatrix}
- =\frac12\begin{pmatrix}1&-1\\-1&1\end{pmatrix}\log\log x+O(1).
-\]
-Thus a single pair disproves both parts of \Cref{conj:diag} as well as \Cref{conj:mixed}.
+For $k=1$ every prime coefficient has modulus one, yet the mixed sum is $-\log\log x+O(1)$. For $k=2$ both diagonal sums have leading coefficient $1/2$ and the mixed sum has leading coefficient $-1/2$. Thus a single pair disproves both parts of \Cref{conj:diag} as well as \Cref{conj:mixed}.
 
 Which matrices can occur if we impose only \eqref{eq:unit} on the local factors? Since $a_F(p)=\sum_\nu\alpha_{p,\nu}$, each prime contributes a positive multiple of $ww^*$ with $|w_j|\le d$. This elementary restriction gives the complete answer.
 
@@ -145,7 +143,7 @@ The functional equation imposes a family of linear identities on all the Dirichl
 
 Primitivity poses a different problem. The factors of a function in $\Sel$ need not satisfy the restrictions in \eqref{eq:unit}. Instead we bound a smooth oscillatory sum for every nontrivial product in $\Sel$. The interpolation leaves room to prescribe a term in the summation formula which vanishes on the tests for the functional equation but forces this oscillatory sum to exceed the bound for products.
 
-In \Cref{sec:products} we deduce \Cref{thm:range} from a prescription theorem for prime coefficients. In \Cref{sec:primitivity} we prove the bound for products and construct a Fourier invariant function with the required oscillation. In \Cref{sec:local,sec:recovery,sec:fixed} we choose the Euler factors, prove the interpolation formula and solve for the remaining coefficients. We finish the proofs in \Cref{sec:finish}. The public repository \url{https://github.com/FireflySentinel/selberg-orthogonality} contains a Lean formalization of the proof and the latest version of this manuscript.
+In \Cref{sec:products} we deduce \Cref{thm:range} from a prescription theorem for prime coefficients. The same theorem gives a formal Rankin--Selberg convolution with a natural boundary (\Cref{cor:boundary}). In \Cref{sec:primitivity} we prove the bound for products and construct a Fourier invariant function with the required oscillation. In \Cref{sec:local,sec:recovery,sec:fixed} we choose the Euler factors, prove the interpolation formula and solve for the remaining coefficients. We finish the proofs in \Cref{sec:finish}. The public repository \url{https://github.com/FireflySentinel/selberg-orthogonality} contains a Lean formalization of the proof and the latest version of this manuscript.
 
 \section{Polynomial Euler products and prime sums}\label{sec:products}
 
@@ -179,7 +177,7 @@ In particular the logarithmic bound holds with $\theta=0$. Multiplicativity give
 
 \subsection{Prescribing products of prime coefficients}
 
-The families in \Cref{thm:phase,thm:range} will have functional equations of the form
+The functions in \Cref{thm:pair,thm:range} will have functional equations of the form
 \begin{equation}\label{eq:completion}
  \Lambda_F(s)=(L^2/\pi)^{ds/2}\Gamma(ds/2)F(s)
              =\overline{\Lambda_F(1-\bar s)}
@@ -188,12 +186,11 @@ for a positive integer $L$. The following result allows arbitrary changes in the
 
 \Needspace{10\baselineskip}
 \begin{restatable}{theorem}{prescription}\label{thm:prescription}
-Let $v_1,\ldots,v_m$ be complex functions on the primes with $|v_j(p)|\le1$. There exist pairwise distinct primitive entire functions
+Fix integers $d\ge7$ and $m\ge1$. Let $v_1,\ldots,v_m$ be complex functions on the primes with $|v_j(p)|\le1$. There are pairwise distinct primitive entire functions of degree $d$
 \[
- F_{d,j,t}\in\Sel\qquad
- (d\in\N,\ d\ge7,\quad 1\le j\le m,\quad t\in\C,\ |t|\le d)
+ F_{j,t}\in\Sel\qquad(1\le j\le m,\quad t\in\C,\quad |t|\le d)
 \]
-satisfying \eqref{eq:unit} and \eqref{eq:completion}, with a common $L=L_d$ for each $d$. The coefficients are real if $v_j$ and $t$ are real. For any $F=F_{d,j,t}$ and $G=F_{d',l,u}$, including $d\ne d'$, one has
+satisfying \eqref{eq:unit} and \eqref{eq:completion} with a common $L$. If $v_j$ and $t$ are real, then $F_{j,t}$ has real coefficients. For $F=F_{j,t}$ and $G=F_{l,u}$ one has
 \begin{equation}\label{eq:prescription}
  \sum_p\frac{\big|a_F(p)\overline{a_G(p)}-t\bar u\,v_j(p)\overline{v_l(p)}\big|}{p}<\infty .
 \end{equation}
@@ -216,24 +213,75 @@ Such a vector exists since the minimum is attained and $M\in\K_{d,m}$. Squaring 
 \[
  \sum_n\sqrt n\left(\frac1{p_n}-\frac1{p_{n+1}}\right)<\infty
 \]
-by a second partial summation and $p_n\ge n$. Apply \Cref{thm:prescription} with $v_j(p_n)=(w_n)_j/d$ and take $F_j=F_{d,j,d}$. Equations \eqref{eq:prescription} and \eqref{eq:mertens} give \eqref{eq:range}. The proof with real vectors is identical.
+by a second partial summation and $p_n\ge n$. Apply \Cref{thm:prescription} with $v_j(p_n)=(w_n)_j/d$ and take $F_j=F_{j,d}$. Equations \eqref{eq:prescription} and \eqref{eq:mertens} give \eqref{eq:range}. The proof with real vectors is identical.
 \end{proof}
 
 If $M=QQ^*$ is any positive semidefinite Hermitian matrix of order $m$, it is the average of the outer products of the columns of $\sqrt m\,Q$. Hence every integer $d\ge7$ with $d\ge\sqrt m\max_{j,l}|Q_{jl}|$ suffices. For real $M$ one may take $Q$ real.
 
 \subsection{Extremal values and failure of an asymptotic formula}
 
-Take $m=1$ and $v_1(p)=1$. In the notation of \Cref{thm:prescription},
+Fix $d\ge7$. Taking $m=1$ and $v_1(p)=1$ in \Cref{thm:prescription} gives
 \begin{equation}\label{eq:constant}
- \pair{F_{d,1,t}}{F_{d',1,u}}=t\bar u\log\log x+O_{d,d'}(1).
+ \pair{F_{1,t}}{F_{1,u}}=t\bar u\log\log x+O_d(1)
+ \qquad (|t|,|u|\le d).
 \end{equation}
-The uniformity in $t,u$ will follow from the proof. Taking $t=\sqrt\alpha$ realizes the diagonal coefficient $\alpha$ for $0\le\alpha\le d^2$. The choices $t=d$ and $u=-d$ in the same degree give the simultaneous extreme values stated in the introduction. Taking $d(t)=\max(7,\lceil|t|\rceil)$ gives a single family indexed by all real $t$ with mixed coefficients $tu$.
+The uniformity in $t,u$ will follow from the proof. Taking $t=u=\sqrt\alpha$ realizes the diagonal coefficient $\alpha$ for $0\le\alpha\le d^2$. Taking $t=d$ and $u=-d$ gives the simultaneous extreme values stated in the introduction.
 
-For some pairs even the normalized sums fail to converge. Let $b_0=0$, $b_n=2^{n^2}$ for $n\ge1$ and $X_n=\exp(\exp b_n)$. Put $v_1(p)=1$ on $(X_{n-1},X_n]$ for odd $n$ and zero elsewhere. Write $W_0(x)=\sum_{p\le x}v_1(p)/p$. At $X_n$ this is $b_n+O(b_{n-1}+1)$ for odd $n$ and $O(b_{n-1}+1)$ for even $n$, by \eqref{eq:mertens}. Set $F_\pm=F_{d,1,\pm d}$. Each of
+The normalized sums need not converge. For this example and the next put $b_0=1$ and, for $n\ge1$, set $b_n=\exp(\exp(2^{n^2}))$ and $\mathcal I_n=(b_{n-1},b_n]$. Then \eqref{eq:mertens} gives
+\begin{equation}\label{eq:blocks}
+ H_n:=\sum_{p\in\mathcal I_n}\frac1p\sim\log\log b_n,
+ \qquad \sum_{p\le b_{n-1}}\frac1p=o(H_n).
+\end{equation}
+Let $v_1$ be the indicator of the union of the intervals $\mathcal I_n$ with $n$ odd and put $W(x)=\sum_{p\le x}v_1(p)/p$. By \Cref{thm:prescription} the functions $F_\pm=F_{1,\pm d}$ have real coefficients and each of
 \[
  \pair{F_+}{F_+},\qquad \pair{F_-}{F_-},\qquad -\pair{F_+}{F_-}
 \]
-equals $d^2W_0(x)+O(1)$. All three tend to infinity, and after division by $\log\log x$ each has lower limit $0$ and upper limit $d^2$. Thus even an arbitrary real leading coefficient with error $o(\log\log x)$ need not exist.
+equals $d^2W(x)+O(1)$. By \eqref{eq:blocks}, $W(b_n)/\log\log b_n$ tends to one along odd $n$ and to zero along even $n$. Since $W$ is nondecreasing and bounded above by $\sum_{p\le x}1/p$, all three sums tend to infinity and after division by $\log\log x$ have lower limit $0$ and upper limit $d^2$.
+
+\subsection{A natural boundary}
+
+For $F,G$ satisfying \eqref{eq:unit}, denote their local parameters by $\alpha_{p,\nu}$ and $\beta_{p,\nu}$, respectively. Their formal Rankin--Selberg convolution is
+\[
+ L(s,F\times\overline G)
+ =\prod_p\prod_{\nu,\mu=1}^d
+     (1-\alpha_{p,\nu}\overline{\beta_{p,\mu}}p^{-s})^{-1}
+ \qquad(\Real s>1).
+\]
+
+\Needspace{7\baselineskip}
+\begin{corollary}\label{cor:boundary}
+For every integer $d\ge7$ there are distinct primitive entire functions $F,G\in\Sel$ of degree $d$ with Euler products \eqref{eq:unit} and the same functional equation such that
+\[
+ \pair{F}{F}=\log\log x+O(1),\qquad
+ \pair{G}{G}=\log\log x+O(1),
+\]
+yet the line $\Real s=1$ is a natural boundary for meromorphic continuation of $L(s,F\times\overline G)$.
+\end{corollary}
+
+\begin{proof}
+Choose a sequence $(t_n)$ of rational numbers in which each rational occurs infinitely often. Apply \Cref{thm:prescription} with $m=2$ and
+\[
+ v_1(p)=1,\qquad v_2(p)=p^{-it_n}\quad(p\in\mathcal I_n).
+\]
+Take $F=F_{1,1}$ and $G=F_{2,1}$. Since $|v_1(p)|=|v_2(p)|=1$, the two diagonal estimates follow from \eqref{eq:prescription} and \eqref{eq:mertens}.
+
+Taking real parts in the absolutely convergent logarithmic expansion for $\Real s>1$ gives
+\[
+ \log |L(s,F\times\overline G)|
+    =\Real\sum_{n\ge1}\sum_{p\in\mathcal I_n}p^{-s+it_n}+O(1).
+\]
+Indeed the coefficient of $p^{-s}$ in the logarithm is $a_F(p)\overline{a_G(p)}$, which we can replace by $p^{it_n}$ with bounded total error by \eqref{eq:prescription}. Since all local parameters have modulus one, the higher powers contribute at most $d^2\sum_p\sum_{r\ge2}p^{-r}/r<\infty$ in absolute value.
+
+Put $s_N=1+1/\log b_N+it_N$. The primes in $\mathcal I_N$ contribute at least $e^{-1}H_N$, since $p^{-1/\log b_N}\ge e^{-1}$ there. The preceding intervals contribute $o(H_N)$ in absolute value by \eqref{eq:blocks}. For the remaining primes we have
+\[
+ \sum_{p>b_N}p^{-1-1/\log b_N}
+ \le\sum_{r\ge1}e^{-r}\sum_{b_N^r<p\le b_N^{r+1}}\frac1p
+ \ll 1.
+\]
+Indeed each inner sum is $\log(1+1/r)+O(1)$ by \eqref{eq:mertens}, uniformly in $N$ and $r$.
+
+Thus $\log|L(s_N,F\times\overline G)|\ge(e^{-1}+o(1))H_N\to\infty$. For each $q\in\mathbb Q$ the subsequence with $t_N=q$ tends to $1+iq$. A meromorphic continuation to a disc centered on the line would have poles at all such points in the disc, contradicting the isolation of poles.
+\end{proof}
 
 \section{An oscillatory sum detecting primitivity}\label{sec:primitivity}
 
@@ -374,7 +422,7 @@ To see this, substitute $y=\pi r(x)^2u$ and factor out $e^{i\pi r(x)^2}$ before 
 
 \section{The local factors and the choice of signs}\label{sec:local}
 
-We shall prove \Cref{thm:prescription,thm:phase} together. Write $Z=p^{-s}$ at the prime $p$. In each case we start with a product with coefficients $A(n)$ and multiply it by a second product with coefficients $B_c(n)$, depending on small parameters $c$ at a set $\B$ of primes. Thus the final coefficients are $a_c=A*B_c$, where $*$ denotes Dirichlet convolution. Let $b$ be the convolution inverse of $A$. For a radial Schwartz function $f$ put
+We shall prove \Cref{thm:prescription,thm:pair} together. Write $Z=p^{-s}$ at the prime $p$. In each case we start with a product with coefficients $A(n)$ and multiply it by a second product with coefficients $B_c(n)$, depending on small parameters $c$ at a set $\B$ of primes. Thus the final coefficients are $a_c=A*B_c$, where $*$ denotes Dirichlet convolution. Let $b$ be the convolution inverse of $A$. For a radial Schwartz function $f$ put
 \[
  Sf(x)=\sum_{m\ge1} A(m)f(mx).
 \]
@@ -383,7 +431,7 @@ Writing $g=Sf$, we have
  \sum_{n\ge1}a_c(n)f(n)=\sum_{n\ge1}B_c(n)g(n),
  \qquad f(x)=\sum_{m\ge1} b(m)g(mx) \quad (x>0).
 \end{equation}
-Both identities follow by absolute convergence from the coefficient bounds below. In the first identity $g(p)$ already includes the effect of $A$ at every multiple of $p$. After separating the terms with $n$ prime, we will only need to control the constant term and the composite coefficients of the second product, together with a quadratic error at primes in the phase construction.
+Both identities follow by absolute convergence from the coefficient bounds below. In the first identity $g(p)$ already includes the effect of $A$ at every multiple of $p$. After separating the terms with $n$ prime, we will only need to control the constant term and the composite coefficients of the second product, together with a quadratic error at primes in the construction of $G_+$ and $G_-$.
 
 We take $Y=L^{d/2}$ and $\B\subset\{p:p>Y\}$. To interpolate at these primes we use the following consequence of Guth and Maynard~\cite[Corollary~1.3]{GM}. Uniformly for $y^{57/100}\le h\le y^{99/100}$,
 \begin{equation}\label{eq:primes}
@@ -435,12 +483,11 @@ has derivative $d-2+2(1-|c|^2/4)/|Z-\bar c/2|^2>0$. Thus all roots are simple.
 
 \subsection{Prescribed absolute values}
 
-For \Cref{thm:phase} write $\Primes=\{p_{kj}:j\ge1\}$ and $\B=\Primes\cap(Y,\infty)$. On $\Primes$ put
+For \Cref{thm:pair} put $\Primes=\{p_{kj}:j\ge1\}$ and $\B=\Primes\cap(Y,\infty)$. For $G_+$ and $G_-$ respectively, set
 \[
- \chi_{p_{kj}}=\begin{cases}1&\text{if }4\mid j,\\ i&\text{if }4\nmid j,\end{cases}
- \qquad \alpha_p=\epsilon_p\zeta\chi_p .
+ \alpha_{p_{kj}}=\pm i^j\epsilon_{p_{kj}}\qquad(j\ge1).
 \]
-The two parts of $\Primes$ have respective proportions $1/(4k)$ and $3/(4k)$ among the primes, with bounded counting errors in any interval. Take the factor of $A$ to be $(1-(\epsilon_p Z)^d)^{-1}$ off $\Primes$, and on $\Primes$ take
+Thus the two functions have opposite prime coefficients on $\Primes$ before the correction. Take the factor of $A$ to be $(1-(\epsilon_p Z)^d)^{-1}$ off $\Primes$, and on $\Primes$ take
 \begin{equation}\label{eq:Halpha}
  H_{\alpha_p}(Z),\qquad
  H_\alpha(Z)=\frac1{(1-\alpha Z)(1+(\alpha Z)^{d-1})}
@@ -461,7 +508,7 @@ For $|\lambda|=1$ let $\ell_\lambda(z)=\Real(\lambda z)$. At each $p\in\B$ use t
  &\Gamma_p&\text{coordinates of }c_p\\ \hline
  \text{\Cref{thm:prescription}}&\{1,i\}
        &c_{p,1}=\Real c_p,\quad c_{p,i}=\Imag c_p\\
- \text{\Cref{thm:phase}}&\{i\alpha_p\}&c_{p,i\alpha_p}=c_p
+ \text{\Cref{thm:pair}}&\{i\alpha_p\}&c_{p,i\alpha_p}=c_p
 \end{array}
 \]
 Define $z_c(n)$ by
@@ -469,18 +516,18 @@ Define $z_c(n)$ by
  B_c(n)=z_c(n)+\sum_{\substack{p\in\B\\p=n}}
                       \sum_{\lambda\in\Gamma_p}\lambda c_{p,\lambda}.
 \end{equation}
-Thus $z_c(1)=1$. At $p\in\B$ we have $z_c(p)=0$ in the first case and $z_c(p)=\alpha_p(e^{ic_p}-1-ic_p)$ in the second. Taking real parts in \eqref{eq:change}, the linear terms give precisely the samples $\ell_\lambda(g(p))$ with real multipliers $c_{p,\lambda}$. In the second case one sample at each prime suffices because the two values of $\chi_p$ give perpendicular directions.
+Thus $z_c(1)=1$. At $p\in\B$ we have $z_c(p)=0$ in the first case and $z_c(p)=\alpha_p(e^{ic_p}-1-ic_p)$ in the second. Taking real parts in \eqref{eq:change}, the linear terms give precisely the samples $\ell_\lambda(g(p))$ with real multipliers $c_{p,\lambda}$. For $G_\pm$ the sample at $p_{kj}\in\B$ is, up to sign, the real part of $g(p_{kj})$ for odd $j$ and the imaginary part for even $j$.
 
 \subsection{Choosing the signs}
 
-We need cancellation in short sums of $A$ and $b$, and in sums of $A$ against the kernels in \eqref{eq:phase} and \eqref{eq:R}. The signs can be chosen independently of $t$ or $\zeta$. The essential point is that
+We need cancellation in short sums of $A$ and $b$, and in sums of $A$ against the kernels in \eqref{eq:phase} and \eqref{eq:R}. In both constructions we have
 \begin{equation}\label{eq:sign}
  A(n)=A_0(n)\epsilon(n),\qquad b(n)=b_0(n)\epsilon(n),\qquad
  \epsilon(n)=\prod_{p^l\parallel n}\epsilon_p^l,
 \end{equation}
-where $A_0,b_0$ are obtained by setting every sign equal to one.
+where $A_0,b_0$ are obtained by setting every $\epsilon_p$ equal to one.
 
-The absolute values of $A_0(n),b_0(n)$ and their Lipschitz constants in $(r_0,\vartheta)\in[0,d]\times[0,2\pi]$ or $\arg\zeta\in[0,2\pi]$ are $O_{d,\eta}(n^\eta)$ for any $\eta>0$, uniformly in $L$. In taking these bounds extend the polar formula at $r_0=0$ to all angles. Indeed the local denominators have bounded coefficients and Lipschitz constants depending only on $d$, using $|j+t/(4d)|\ge3/4$ at $2$. For reciprocals use $1/P-1/Q=(Q-P)/(PQ)$ and \eqref{eq:localbound} with $2d$ in place of $d$. The coefficient of order $l$ then has Lipschitz constant $O_d((1+l)^{2d})$. Taking differences one prime at a time and arguing as after \eqref{eq:localbound} proves the assertion. The number of terms in the difference is at most the number of distinct prime factors of $n$.
+In both cases $|A_0(n)|+|b_0(n)|\ll_{d,\eta}n^\eta$ for every $\eta>0$, uniformly in $L$. For \Cref{thm:prescription} we need the same bound for the Lipschitz constants in $(r_0,\vartheta)\in[0,d]\times[0,2\pi]$, extending the polar formula at $r_0=0$ to all angles. Indeed the local denominators have bounded coefficients and Lipschitz constants depending only on $d$, using $|j+t/(4d)|\ge3/4$ at $2$. For reciprocals use $1/P-1/Q=(Q-P)/(PQ)$ and \eqref{eq:localbound} with $2d$ in place of $d$. The coefficient of order $l$ then has Lipschitz constant $O_d((1+l)^{2d})$. Taking differences one prime at a time and arguing as after \eqref{eq:localbound} proves the assertion. The number of terms in the difference is at most the number of distinct prime factors of $n$.
 
 Write $I_M=[M,2M)\cap\N$ for $M=2^l$, $l\ge0$. Put
 \[
@@ -493,7 +540,7 @@ We shall use the bound
 For $v\ge1$ this follows by integrating by parts $B_d$ times in \eqref{eq:R} after differentiation. In odd degree the last integration can give a boundary term. In even degree the last integrand has at worst an inverse square root singularity at either endpoint.
 
 \begin{lemma}\label{lem:signs}
-Give the signs at the primes independent uniform distributions. In either construction, for each fixed $L\ge2$ the following bounds hold simultaneously with probability at least $1-2^{-d}$. The implied constants can be chosen independently of $L$ and of the parameters in the family, with $d,\psi$ and the list of columns or $k$ fixed.
+For each $L\ge2$ one can choose signs $\epsilon_p$ so that the following estimates hold with constants independent of $L$. In \Cref{thm:prescription} the same signs and bounds work for all $j$ and $|t|\le d$, and in \Cref{thm:pair} they work for both $G_+$ and $G_-$.
 
 For $D_0=A,b$ and all integer intervals $I\subset I_M$,
 \begin{equation}\label{eq:interval}
@@ -515,7 +562,7 @@ Finally, for $1/2\le r\le2$ and $0\le v\le M^4$,
 \end{lemma}
 
 \begin{proof}
-For a finite sum over squarefree $s$ and a positive integer $k'$ we first show
+Choose the signs independently with equal probabilities. For a finite sum over squarefree $s$ and a positive integer $k'$ we first show
 \[
  \left\|\sum_s c_s\epsilon(s)\right\|_{2k'}^2
      \le 2\sum_s(2k'-1)^{\omega(s)}|c_s|^2,
@@ -545,10 +592,10 @@ Give each parameter box normalized Lebesgue measure. If a sum exceeds $CM^{\eps_
 \[
  \ll_{d,k',m,\psi} C^{-2k'}M^{C'_d+2-k'\eps_0}.
 \]
-First choose $k'\eps_0>C'_d+3$, then sum over dyadic $M$ and increase $C$ to obtain the stated probability.
+Choose $k'\eps_0>C'_d+3$. Summing over dyadic $M$ and taking $C$ large enough makes the probability of any failure less than one.
 \end{proof}
 
-We use the bounds of \Cref{lem:signs} from now on. In particular the partial sums of both $A$ and $b$ up to $x$ are $O(x^\alpha)$. All estimates used to choose $L$ will be uniform over the signs satisfying the lemma. Once $L$ is fixed in each degree we can therefore choose the same signs in all degrees.
+We use the bounds of \Cref{lem:signs} from now on. In particular the partial sums of both $A$ and $b$ up to $x$ are $O(x^\alpha)$. All estimates used to choose $L$ will be uniform over the signs satisfying the lemma.
 
 \section{Interpolation at primes}\label{sec:recovery}
 
@@ -560,12 +607,12 @@ Put
 \[
  \rho=17/40,\qquad H(x)=x^{1-\rho}=x^{23/40}.
 \]
-For \Cref{thm:prescription} use one set of primes $\B$ and put $\mu=2$. For \Cref{thm:phase} divide $\B$ into the two sets with fixed $\chi_p$ and put $\mu=1$. In either case, for each such set $\mathcal D$ there is a constant $c_{\mathcal D}>0$ such that
+For \Cref{thm:prescription} take $\mathcal D=\B$, $\mu=2$ and $c_{\mathcal D}=1$. For \Cref{thm:pair} split $\B$ according to the parity of $j$ in $p_{kj}$, and take $\mu=1$ and $c_{\mathcal D}=1/(2k)$ for each of the two sets $\mathcal D$. In both cases
 \begin{equation}\label{eq:density}
  \#\{p\in\mathcal D:x+sH(x)<p\le x+tH(x)\}
  \sim c_{\mathcal D}(t-s)H(x)/(\log x)^\mu
 \end{equation}
-for fixed $0\le s<t\le1$ as $x\to\infty$, $x\ge Y$. This follows from \eqref{eq:primes} and \eqref{eq:Bprimes} since $23/40>57/100$.
+for fixed $0\le s<t\le1$ as $x\to\infty$, $x\ge Y$. This follows from \eqref{eq:primes} and \eqref{eq:Bprimes} since $23/40>57/100$ and each parity class contains one prime out of every $2k$ consecutive primes above $Y$.
 
 Choose a smooth function $\eta$ supported on $[0,1]$ and positive in $(0,1)$. For $x\ge Y$ put
 \[
@@ -607,7 +654,7 @@ For $x\ge Y$, $D$ reproduces complex polynomials of degree at most two. In parti
 \begin{proof}
 The support follows from the definition of $\eta$. By \eqref{eq:density} there are $O(H(x)/(\log x)^\mu)$ nonzero terms, each of size $O((\log x)^\mu/H(x))$. This gives the row sum bound. On the support $u'_p=O(1/H(x))$, so the derivatives of $M_x$ and $M_x^{-1}$ are $O(1/H(x))$. Hence for $x>Y$ we have $|d_p'(x)|\ll(\log p)^\mu/H(p)^2$ on an interval of length at most $H(p)$. Allowing for the jump at $Y$ proves \eqref{eq:variation}.
 
-For each set $\mathcal D$ the identity $\sum_{p\in\mathcal D}d_p(x)v(u_p)^{\mathsf T}=e^{\mathsf T}$ gives polynomial reproduction for its scalar weights. Now $z\mapsto\bar\lambda\ell_\lambda(z)$ is orthogonal projection onto the real line spanned by $\bar\lambda$. In the first construction the two projections at each prime sum to the identity. In the second, changing a sign does not change a projection, so the projection is constant on each set and the two sets give complementary projections. This proves the reproduction assertion. Subtracting the Taylor polynomial at $x$ and applying \eqref{eq:variation} gives \eqref{eq:taylor}.
+For each set $\mathcal D$ the identity $\sum_{p\in\mathcal D}d_p(x)v(u_p)^{\mathsf T}=e^{\mathsf T}$ gives polynomial reproduction for its scalar weights. Now $z\mapsto\bar\lambda\ell_\lambda(z)$ is orthogonal projection onto the real line spanned by $\bar\lambda$. In the first construction the two projections at each prime sum to the identity. For $G_\pm$ the odd indices $j$ give the projection onto the real axis and the even indices the projection onto the imaginary axis, since the sign of $\lambda$ does not affect the projection. This proves the reproduction assertion. Subtracting the Taylor polynomial at $x$ and applying \eqref{eq:variation} gives \eqref{eq:taylor}.
 \end{proof}
 
 \subsection{The interpolation error}
@@ -778,7 +825,7 @@ Equip the sequences $c$ indexed by $\B$ with the norm
 \[
  \norm c_*=\sup_{p\in\B} |c_p|/r_p,\qquad r_p=(\log p)^{-3}.
 \]
-Work on its closed unit ball, with complex entries for \Cref{thm:prescription} and real entries for \Cref{thm:phase}. Take a nonnegative multiplicative function $h$ supported on integers all of whose prime factors belong to $\B$, with
+Work on its closed unit ball, with complex entries for \Cref{thm:prescription} and real entries for \Cref{thm:pair}. Take a nonnegative multiplicative function $h$ supported on integers all of whose prime factors belong to $\B$, with
 \[
  h(p)=2r_p,\qquad h(p^l)=C_d(1+l)^{2d}\quad(l\ge2,\ p\in\B)
 \]
@@ -827,7 +874,7 @@ Otherwise $m\ge x^{499/500}$, and every prime divisor of $m$ is less than $x^{99
 \subsection{The fixed point}
 
 \begin{proposition}\label{prop:fixed}
-For all sufficiently large $L$, \eqref{eq:fixed} has a unique solution in the closed unit ball of $\norm\cdot_*$. It satisfies \eqref{eq:master} for every radial Schwartz function. The choice of $L$ can be made uniformly in the parameters of each family.
+For all sufficiently large $L$, \eqref{eq:fixed} has a unique solution in the closed unit ball of $\norm\cdot_*$. It satisfies \eqref{eq:master} for every radial Schwartz function. The lower bound on $L$ is uniform in $j,t$ for \Cref{thm:prescription} and common to $G_+$ and $G_-$ for \Cref{thm:pair}.
 \end{proposition}
 
 \begin{proof}
@@ -850,7 +897,7 @@ These estimates and \eqref{eq:lip} show that the right side of \eqref{eq:fixed} 
 
 For real $t$ and real $v_j$ the solution in \Cref{thm:prescription} is real. Indeed $A,b$ are then real, $D$ acts separately on the real and imaginary parts, and $E,U$ preserve both the real and the purely imaginary subspaces. Thus $K_{p,i}$ is purely imaginary. For real $c$, $z_c$ is real and the right side of \eqref{eq:fixed} vanishes for $\lambda=i$. Iterating from zero proves the assertion.
 
-We can now make the choices simultaneously. For each $d$ fix a sufficiently large integer $L_d$ so that \Cref{lem:weights} and \Cref{prop:recover,prop:fixed} apply whenever the bounds of \Cref{lem:signs} hold with the constants in its proof. Those constants were independent of $L$. The probability that the signs fail to satisfy any one of the required degree conditions is at most $\sum_{d\ge7}2^{-d}<1$. Choose one sequence satisfying them all. This argument is applied to each given list of columns in \Cref{thm:prescription}, and separately for each $k$ in \Cref{thm:phase}. No uniformity in $L$ of the signs themselves is needed.
+Fix $d$ and either the list $v_1,\ldots,v_m$ in \Cref{thm:prescription} or the integer $k$ in \Cref{thm:pair}. Since the constants in \Cref{lem:signs} are independent of $L$, we may first take a single integer $L$ large enough for \Cref{lem:weights} and \Cref{prop:recover,prop:fixed}, then choose the signs by \Cref{lem:signs}.
 
 With these choices let $F(s)=\sum_n a_c(n)n^{-s}$. Its local factors have the form \eqref{eq:unit}, so the coefficient and Euler product axioms hold by \eqref{eq:localbound}. For $f\in\mathcal T$, \eqref{eq:recover} and \Cref{lem:V} make both terms on the right of \eqref{eq:master} zero. By \Cref{lem:mellin}, $F$ is entire and belongs to $\Sel$ with functional equation \eqref{eq:completion}.
 
@@ -904,40 +951,29 @@ The sum involving $z_c$ in \eqref{eq:master} is $O(X^\beta)$ by \eqref{eq:DeltaX
 
 \prescription*
 \begin{proof}
-All the required analytic and local properties, including primitivity, have now been proved. The degree distinguishes different $d$, and for fixed $d$ the coefficient $\epsilon_2(j+t/(4d))/(m+1)$ distinguishes the parameters since $|t/(4d)|\le1/4$. For $p>\max(L_d^{d/2},L_{d'}^{d'/2})$ outside $\B_0$ the common sign cancels, giving
+It remains to prove distinctness and \eqref{eq:prescription}. The coefficient $\epsilon_2(j+t/(4d))/(m+1)$ at $2$ distinguishes the parameters since $|t/(4d)|\le1/4$. For $p>Y$ outside $\B_0$ the common sign cancels, giving
 \[
  a_F(p)\overline{a_G(p)}
  =t\bar u\,v_j(p)\overline{v_l(p)}(1-1/\log p)^2 .
 \]
-The error in \eqref{eq:prescription} is summable there by $\sum_p1/(p\log p)<\infty$. At the remaining primes use $|a_F(p)|\le d$, $|a_G(p)|\le d'$ and \eqref{eq:Bprimes}. These bounds are uniform in $t,u$ for fixed degrees and columns.
+The error in \eqref{eq:prescription} is summable there by $\sum_p1/(p\log p)<\infty$. At the remaining primes use $|a_F(p)|,|a_G(p)|\le d$ and \eqref{eq:Bprimes}. These bounds are uniform in $t,u$.
 \end{proof}
 
-\phaseFamily*
+\boundedPair*
 \begin{proof}
-The local formulas in \Cref{sec:local} give the two assertions on absolute values. On $\Primes$ they give
+The local factors in \Cref{sec:local} give both assertions on absolute values. Write $c_p^\pm$ for the corrections for $G_\pm$, taking them to be zero for $p\le Y$. At $p=p_{kj}$ we have
 \[
- a_{G_\zeta}(p)=\zeta\epsilon_p\chi_p+O((\log p)^{-3})
+ a_{G_\pm}(p)=\pm i^j\epsilon_p e^{ic_p^\pm},\qquad
+ a_{G_+}(p)\overline{a_{G_-}(p)}
+   =-e^{i(c_p^+-c_p^-)}=-1+O((\log p)^{-3}).
 \]
-uniformly in $\zeta$. Thus two distinct parameters give different coefficients for all sufficiently large $p\in\Primes$. If $w_j$ is periodic with mean $w$, the partial sums of $w_j-w$ are bounded. By partial summation and \eqref{eq:mertens},
-\begin{equation}\label{eq:periodic}
- \sum_{p_j\le x}w_j/p_j=w\log\log x+O(1).
-\end{equation}
-The indicator of $k\mid j$ has mean $1/k$. Applying \eqref{eq:periodic} and summing the errors proves the formula for $\pair{G_\zeta}{G_\xi}$.
-\end{proof}
-
-\begin{corollary}\label{cor:auto}
-For each $\zeta$ the functions $G_\zeta$ and $G_\zeta^\#(s)=\overline{G_\zeta(\bar s)}$ are distinct primitive functions and
+In particular the two functions are distinct. The prime coefficients vanish off $\Primes$. Since $\1_{k\mid j}-1/k$ has bounded partial sums, partial summation and \eqref{eq:mertens} give
 \[
- \pair{G_\zeta}{G_\zeta^\#}
-       =-\frac{\zeta^2}{2k}\log\log x+O_{d,k}(1).
+ \sum_{\substack{p\le x\\p\in\Primes}}\frac1p
+ =\frac1k\sum_{p\le x}\frac1p+O(1)
+ =\frac1k\log\log x+O(1).
 \]
-No $G_\zeta$ is a finite product of standard $L$-functions of unitary cuspidal automorphic representations over $\mathbb Q$, even up to finitely many Euler factors.
-\end{corollary}
-
-\begin{proof}
-Conjugating coefficients preserves $\Sel$ and multiplication, hence primitivity. On $\Primes$ we have $a_{G_\zeta}(p)^2=\zeta^2\chi_p^2+O((\log p)^{-3})$. The mean of $\chi_{p_{kj}}^2$ over $j$ is $-1/2$, giving the stated formula by \eqref{eq:periodic}. Its leading coefficient has half the modulus of that for the diagonal sum, so the functions are distinct.
-
-For two unitary cuspidal representations $\pi,\pi'$ apply Jiang~\cite[Theorem~8.6 and Remark~8.7]{Jia} to $\pi$ and the contragredient of $\pi'$. At unramified primes the latter has prime coefficient $\overline{a_{\pi'}(p)}$. The coefficient of $\log\log x$ is one for equivalent representations and zero otherwise. In the case of a nonzero imaginary twist the integral $\int_{\log x}^\infty e^{-iuv}\dd v/v$ with $u\ne0$ is $O_u(1/\log x)$ by integration by parts. Thus for two finite products the leading coefficient is the sum of the products of the multiplicities of the common representations. It is a nonnegative integer, unchanged by finitely many primes. If $G_\zeta$ were such a product, so would be $G_\zeta^\#$, contradicting $0<|\zeta^2/(2k)|<1$.
+This proves the formula for the diagonal sums and, since $\sum_p1/(p(\log p)^3)<\infty$, also for the mixed sum.
 \end{proof}
 
 \pdfbookmark[1]{AI Declaration}{ai-declaration}
@@ -964,11 +1000,6 @@ J.~B. Conrey and A.~Ghosh.
 L.~Guth and J.~Maynard.
 \newblock \href{https://arxiv.org/pdf/2405.20552}{New large value estimates for Dirichlet polynomials}.
 \newblock \emph{Ann. of Math.} (2) \textbf{203} (2026), no.~2, 623--675.
-
-\bibitem[Jia26]{Jia}
-Y.~Jiang.
-\newblock \href{https://arxiv.org/pdf/2507.20653v2}{On Hypothesis H of Rudnick and Sarnak}.
-\newblock arXiv:2507.20653v2 (2026).
 
 \bibitem[KP99]{KP99}
 J.~Kaczorowski and A.~Perelli.
