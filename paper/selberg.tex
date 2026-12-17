@@ -81,7 +81,7 @@
 \maketitle
 
 \begin{abstract}
-Selberg conjectured in 1989 that for primitive functions $F,G$ in his class the sum of $a_F(p)\overline{a_G(p)}/p$ over primes $p\le x$ is $\log\log x+O(1)$ if $F=G$ and is bounded otherwise. We disprove both assertions in every degree $d\ge7$, with Euler factors that are reciprocals of polynomials of degree $d$ with distinct roots on the unit circle, and we determine the matrices of leading coefficients that occur. In particular the Selberg class contains primitive functions of every degree $d\ge7$ that do not come from automorphic representations, and the normality conjecture of Kaczorowski and Perelli fails. For $d\ge23$ we construct everywhere tempered representations of $\mathrm{GL}_d(\mathbb A_{\mathbb Q})$ that are not nearly equivalent to any automorphic representation, although every primitive Dirichlet twist of their $L$-function is primitive in the Selberg class and satisfies the standard functional equation; both conjectures fail for each of these twists. A variant for $d\ge25$ gives a negative answer to a question of Perelli on the abscissa of absolute convergence.
+Selberg conjectured in 1989 that for primitive functions $F,G$ in his class the sum of $a_F(p)\overline{a_G(p)}/p$ over primes $p\le x$ is $\log\log x+O(1)$ if $F=G$ and is bounded otherwise. We disprove both assertions in every degree $d\ge7$, with Euler factors that are reciprocals of polynomials of degree $d$ with distinct roots on the unit circle, and we determine the matrices of leading coefficients that occur. In particular the Selberg class contains primitive functions of every degree $d\ge7$ that do not come from automorphic representations. For $d\ge23$ we construct everywhere tempered representations of $\mathrm{GL}_d(\mathbb A_{\mathbb Q})$ that are not nearly equivalent to any automorphic representation, although every primitive Dirichlet twist of their $L$-function is primitive in the Selberg class and satisfies the standard functional equation; both conjectures fail for each of these twists. For $d\ge25$ we also construct functions of degree $d$ in the Selberg class which, together with all their primitive Dirichlet twists, converge absolutely on $\Real s\ge3/5$.
 \end{abstract}
 
 \section{Introduction}
@@ -228,7 +228,7 @@ In \Cref{sec:manyfixed} we use the bounds on $r_u$ and the reconstruction formul
 \]
 for the test functions in \eqref{eq:twsample} with $Rf=-f$, and the functional $\Vcal$ vanishes on \eqref{eq:twotests}. For the oscillatory test function in \Cref{sec:manyfinish} we estimate the error in \eqref{eq:twmaster} directly and obtain a main term of order $Z^{1-\tau}$, whereas a nontrivial factorization would give the smaller bound $O(Z^{1-1/(2d(d-1))})$ by \Cref{prop:product}.
 
-In \Cref{sec:main,sec:large,sec:twisted} we choose local data and deduce \Cref{thm:pair,thm:range,thm:large,thm:twists}, and \Cref{sec:absolute} treats absolute convergence. The public repository \url{https://github.com/FireflySentinel/selberg-orthogonality} contains a Lean formalization of the proof.
+In \Cref{sec:main,sec:large,sec:twisted} we choose local data and deduce \Cref{thm:pair,thm:range,thm:large,thm:twists} from \Cref{thm:main}. The proof of \Cref{thm:main} occupies \Cref{sec:parameters,sec:reflection,sec:characters,sec:manyrecovery,sec:manyfixed,sec:manyfinish}, and \Cref{sec:absolute} treats absolute convergence. The public repository \url{https://github.com/FireflySentinel/selberg-orthogonality} contains a Lean formalization of the proof.
 
 \section{Preliminaries}\label{sec:products}
 
@@ -257,6 +257,30 @@ In particular the logarithmic bound holds with $c_0=0$, and the Ramanujan bound 
 \begin{equation}\label{eq:mertens}
  \sum_{p\le x}\frac1p=\log\log x+O(1).
 \end{equation}
+
+\subsection{Products in the Selberg class}
+
+\Needspace{8\baselineskip}
+\begin{proposition}\label{prop:product}
+Let $\psi\in C_c^\infty((1,2))$, $\lambda>0$ and $\beta\in\R$. If $F\in\Sel$ has degree $d\ge3$ and is a product of two nonconstant members of $\Sel$, then
+\[
+ \sum_{n\ge1}a_F(n)\phi_X(n)\ll X^{1-1/(2d(d-1))},\qquad
+ \phi_X(x)=\psi(x/X)\cos(\lambda x^{2/d}-\beta),
+\]
+where the implied constant depends on $F,\psi,\lambda,\beta$.
+\end{proposition}
+
+\begin{proof}
+Put $\Xi=\lambda X^{2/d}/\pi$. By the degree bound of Conrey and Ghosh~\cite[Theorem~3.1]{CG}, both factors have degree at most $d-1$. Let $\sigma=1-\frac12\big(\frac1d+\frac1{d-1}\big)$. Since $d\ge3$, we have $\sigma\ge7/12>1/2$, and $\sigma>1-1/d_G$ for each factor $G$ of degree $d_G\le d-1$. Hence Potter's mean value theorem~\cite[Theorem~3]{Pot} gives $\int_{-\Xi}^\Xi|G(\sigma+it)|^2\dd t\ll_G \Xi$ for $\Xi\ge2$. By the Cauchy--Schwarz inequality, $\int_{-\Xi}^\Xi|F(\sigma+it)|\dd t\ll_F \Xi$. Absolute convergence on the right, the functional equation and Stirling's formula on the left, and the Phragm\'en--Lindel\"of principle applied after removal of the pole give polynomial growth of $F$ in fixed vertical strips away from the pole.
+
+For $X$ sufficiently large the Mellin transform of $\phi_X$ satisfies
+\begin{equation}\label{eq:oscdecay}
+ |\widehat\phi_X(\sigma+it)|\ll_{k} X^\sigma \Xi^{-1/2}(1+|t|/\Xi)^{-k}\qquad(k\ge0).
+\end{equation}
+Indeed, the substitution $x=Xe^u$ gives the phases $tu\pm\pi \Xi e^{2u/d}$ up to additive constants. Their second derivatives have absolute value comparable to $\Xi$ on the support. The part where the first derivative has modulus at most $\sqrt \Xi$ has length $O(\Xi^{-1/2})$, and on each side one integration by parts gives the same bound by monotonicity of the first derivative. For $|t|$ larger than a sufficiently large multiple of $\Xi$, repeated integration by parts gives \eqref{eq:oscdecay}.
+
+We shift the Mellin integral for $\sum_n a_F(n)\phi_X(n)$ from $\Real s=2$ to $\Real s=\sigma$. At $s=1$ the phase has no stationary point, so the possible residue is $O_k(X(1+\log X)^{O_F(1)}\Xi^{-k})$, including derivatives of the transform. On the new line we use \eqref{eq:oscdecay} and the mean value bound on $|t|\le \Xi$ and on successive dyadic intervals. The result is $O(X^\sigma\sqrt \Xi)$, as required since $\sigma+1/d=1-1/(2d(d-1))$.
+\end{proof}
 
 \subsection{Automorphic representations}
 
@@ -332,12 +356,12 @@ For $\chi\in\Ch$ the functional equation of the twist $F_\chi$ is
 \end{equation}
 \Cref{sec:localrep} identifies $G_\chi$, $D_\chi^2$ and $w_\chi$ as the archimedean factor, conductor and root number of the twist by $\chi$ of a system of local representations of $\GL_d$ with archimedean components of weights $k_1,\ldots,k_g$.
 
-Set $Y=L$. The Euler factor at $p$ of the unperturbed product is $1/A_p(T)$, where $T=p^{-s}$. At the primes of a set $\Primes$ we replace it by $1/Q_{p,c_p}(T)$ to adjust its linear coefficient. The relation between $A_p$ and $A^0_p(\epsilon_pT)$ makes the coefficients of the unperturbed product a sequence with random signs, up to a convolution factor supported on $(d-2)$-full integers.
+Set $Y=L$. The Euler factor at $p$ of the unperturbed product is $1/A_p(T)$, where $T=p^{-s}$. At the primes of a set $\Primes$ we replace it by $1/Q_{p,c_p}(T)$ to adjust its linear coefficient. The relation between $A_p$ and $A^0_p(\epsilon_pT)$ makes the coefficients of the unperturbed product a sequence with random signs, in the twisted case of odd degree up to a convolution factor supported on $(d-2)$-full integers.
 
 \begin{definition}\label{def:local}
 A \emph{system of local data} consists of the following objects.
 \begin{enumerate}
-\item For each prime $p$ a power series $A^0_p(T)$ with constant term one, independent of $L$, and for each choice of signs $\epsilon_p\in\{-1,1\}$ a power series $A_p(T)$ with constant term one which agrees with $A^0_p(\epsilon_pT)$ in all degrees at most $d-3$.
+\item For each prime $p$ a power series $A^0_p(T)$ with constant term one, independent of $L$, and for each choice of signs $\epsilon_p\in\{-1,1\}$ the power series $A_p(T)=A^0_p(\epsilon_pT)$. In the twisted case of odd degree we only require $A_p(T)$ to be a power series with constant term one which agrees with $A^0_p(\epsilon_pT)$ in all degrees at most $d-3$.
 \item A set $\Primes$ of primes $p\ge Y$, real subspaces $\Gamma_p\subset\C$ for $p\in\Primes$, and power series $Q_{p,c}(T)$ with constant term one for $c\in\Gamma_p$, $|c|\le1/\log p$, with $Q_{p,0}=A_p$.
 \item Either $\Primes$ consists of all primes $p\ge Y$ and $\Gamma_p=\C$ (\emph{complex coordinates}), or $\Xs=\{\chi_0\}$ and there are a complex number $\xi$ of modulus one and an integer $k\ge1$ such that $\Primes$ is the disjoint union of sets $\Primes_1$ and $\Primes_i$, each containing exactly one of any $2k$ consecutive primes $p\ge Y$, with $\Gamma_p=\xi\R$ on $\Primes_1$ and $\Gamma_p=\xi i\R$ on $\Primes_i$ (\emph{real coordinates}).
 \end{enumerate}
@@ -360,14 +384,271 @@ Given signs $\epsilon_p$ and \emph{corrections} $c_p\in\Gamma_p$, the function a
 \end{equation}
 
 \begin{theorem}\label{thm:main}
-Let $\Xs=\{\chi_0\}$ and $d\ge7$, or let $\Xs=\Ch$ and $d\ge23$. There is $\theta>0$ depending only on $d$ with the following property. Let finitely many systems of local data with a common constant $C_0$ be given. In the untwisted case we also allow a family of systems indexed by the unit circle, provided that for all $p$ and $l$ the coefficients of $T^l$ in $A^0_p$, $A_p$, $1/A^0_p$ and $1/A_p$ are Lipschitz functions of the index with constant at most $C_0(1+l)^{C_0}(1+\log p)^{C_0l}$. For all sufficiently large $L$ there are signs $\epsilon_p$, common to all the systems, and for each system corrections $c_p\in\Gamma_p$ with $|c_p|\le p^{-\theta}(\log p)^{-3}$, such that each function \eqref{eq:Fdef} has the following properties for every $\chi\in\Xs$. The twist $F_\chi$ is primitive in $\Sel$ and satisfies \eqref{eq:twfe}, and the completed function $\Lambda_\chi$ and its dual are entire of finite order and bounded in vertical strips. If a system has complex coordinates and real data, then $F$ has real coefficients.
+Let $\Xs=\{\chi_0\}$ and $d\ge7$, or let $\Xs=\Ch$ and $d\ge23$. There is $\theta>0$ depending only on $d$ with the following property. Let finitely many systems of local data with a common constant $C_0$ be given. In the untwisted case we also allow a family of systems indexed by the unit circle, with a common set $\Primes$, provided that for all $p$ and $l$ the coefficients of $T^l$ in $A^0_p$, $A_p$, $1/A^0_p$ and $1/A_p$ are Lipschitz functions of the index with constant at most $C_0(1+l)^{C_0}(1+\log p)^{C_0l}$. For all sufficiently large $L$ there are signs $\epsilon_p$, common to all the systems, and for each system corrections $c_p\in\Gamma_p$ with $|c_p|\le p^{-\theta}(\log p)^{-3}$, such that each function \eqref{eq:Fdef} has the following properties for every $\chi\in\Xs$. The twist $F_\chi$ is primitive in $\Sel$ and satisfies \eqref{eq:twfe}, and the completed function $\Lambda_\chi$ and its dual are entire of finite order and bounded in vertical strips. If a system has complex coordinates and real data, then $F$ has real coefficients.
 \end{theorem}
 
 The corrections are summable against $1/p$, so the prime sums are those of the unperturbed product up to a bounded error.
 
+\section{Polynomial Euler products}\label{sec:main}
+
+We deduce \Cref{thm:pair,thm:range,cor:nonauto} from \Cref{thm:main} in the untwisted case, with polynomial Euler factors. We use three families of denominator polynomials, $P_z^\sigma$, $R_z$ and $1/\mathcal H_\alpha$, all with simple roots on the unit circle. The linear coefficient $z$ of the reciprocal, the trace of the local parameters, is small for $P_z^\sigma$ and large for $R_z$; we take $\sigma=(-1)^d$ when the product of the reciprocal roots must be one. The coefficients of $\mathcal H_\alpha$ have modulus zero or one.
+
+For $|z|<2$ and $\sigma\in\{-1,1\}$ let
+\begin{equation}\label{eq:twpoly}
+ P_z^\sigma(T)=(1-zT/2)^2+\sigma T^{d-2}(T-\bar z/2)^2,\qquad P^*_z=P_z^{(-1)^d}.
+\end{equation}
+There are no roots in $|T|<1$ since $|T-\bar z/2|<|1-zT/2|$ there. The identity $T^d\overline{P^\sigma_z(1/\bar T)}=\sigma P^\sigma_z(T)$ excludes roots outside the circle. At $T=e^{ix}$ the argument of $T^{d-2}\big((T-\bar z/2)/(1-zT/2)\big)^2$ has derivative $d-2+2(1-|z|^2/4)/|T-\bar z/2|^2>0$ in $x$, and its total change is $2\pi d$. Hence $P^\sigma_z$ has $d$ distinct roots on the unit circle. The linear coefficient of $1/P^\sigma_z$ is $z$, and for $P^*_z$ the product of the reciprocal roots is one. Moreover
+\begin{equation}\label{eq:Psign}
+ P^\sigma_z(\epsilon T)=P^{\sigma\epsilon^d}_{\epsilon z}(T)\qquad(\epsilon=\pm1).
+\end{equation}
+For $1/2\le|z|<d$ write $\hat z=z/|z|$ and
+\[
+ u=\frac{|z|-\delta}{2g},\qquad
+ u_i=u+(1-|u|)\frac{2i-g-1}{2g}\quad(1\le i\le g),
+\]
+and let $R_z(T)=(1-\hat z T)^\delta\prod_{i=1}^{g}(1-2u_i\hat z T+\hat z^2 T^2)$. The $u_i$ are distinct points of $(-1,1)$ with average $u$. Hence all roots of $R_z$ are simple and on the unit circle, and the linear coefficient of $1/R_z$ is $\hat z(\delta+2gu)=z$. The coefficients of $R_z$ are Lipschitz functions of $z$, and $R_z(\epsilon T)=R_{\epsilon z}(T)$. For $|\alpha|=1$ let
+\begin{equation}\label{eq:Halpha}
+ \mathcal H_\alpha(T)=\frac1{(1-\alpha T)(1+(\alpha T)^{d-1})}
+   =\frac{\sum_{j=0}^{d-2}(\alpha T)^j}{1-(\alpha T)^{2(d-1)}} .
+\end{equation}
+The first expression shows that the denominator has distinct roots of modulus one, and the second that all coefficients have modulus zero or one.
+
+A polynomial $Q$ of degree $d$ with constant term one and all roots of modulus one has coefficients of modulus at most $2^d$, and $1/Q$ and $\log Q$ satisfy \eqref{eq:localbound}. Hence such polynomials satisfy \eqref{eq:localcoef} with $C_0=2^d$. Let $A,Q,Q'$ be three such polynomials. Then
+\begin{equation}\label{eq:coefdiff}
+ \frac AQ-\frac A{Q'}=\frac{A(Q'-Q)}{QQ'}
+\end{equation}
+has coefficients of order $l$ bounded by $C_d(1+l)^{2d}$ times the largest coefficient of $Q-Q'$. This gives \eqref{eq:localcoef} and \eqref{eq:Qlip} in the examples below.
+
+\begin{proof}[Proof of \Cref{thm:pair}]
+Let $\Primes^{(k)}=\{p_{kj}:j\ge1\}$. For $|\xi|=1$ and $p=p_{kj}$ put $\alpha_{\xi,p}=\xi i^j\epsilon_p$. For the system attached to $\xi$ we take $A_p(T)=1-(\epsilon_pT)^d$ off $\Primes^{(k)}$ and $A_p=1/\mathcal H_{\alpha_{\xi,p}}$ on $\Primes^{(k)}$, so that $A_p(T)=A_p^0(\epsilon_pT)$ exactly. We use real coordinates with unit $\xi$, where $\Primes=\Primes^{(k)}\cap[Y,\infty)$, and $\Primes_1$ and $\Primes_i$ consist of the $p_{kj}$ with $j$ odd and even, respectively. Then $\Gamma_p=i\alpha_{\xi,p}\R$. For $c=i\alpha_{\xi,p}x$ with real $x$ we take $Q_{p,c}=1/\mathcal H_{\alpha_{\xi,p}e^{ix}}$. The linear coefficient of $A_p/Q_{p,c}=\mathcal H_{\alpha_{\xi,p}e^{ix}}/\mathcal H_{\alpha_{\xi,p}}$ is $\alpha_{\xi,p}(e^{ix}-1)=c+\alpha_{\xi,p}(e^{ix}-1-ix)$. The coefficients of $1/\mathcal H_{\alpha_{\xi,p}e^{ix}}$ are Lipschitz in $x$, so \eqref{eq:coefdiff} gives the bound for $l\ge2$ in \eqref{eq:Qlip}.
+
+\Cref{thm:main} in the untwisted case, applied to the family of these systems indexed by $|\xi|=1$, gives the functions $G_\xi$. The Lipschitz condition holds since on $\Primes^{(k)}$ the coefficients of $T^l$ in $A_p$, $1/A_p$, $A^0_p$ and $1/A^0_p$ have the form $c\,\alpha^l$ with $|c|\le1$ and $\alpha\in\{\alpha_{\xi,p},\epsilon_p\alpha_{\xi,p}\}$, and elsewhere they do not depend on $\xi$. By \eqref{eq:Halpha} and multiplicativity, $|a_{G_\xi}(n)|\in\{0,1\}$; the prime coefficients vanish off $\Primes^{(k)}$, and $|a_{G_\xi}(p_{kj})|=1$. Let $x_{\xi,p}$ be the phase shifts of $G_\xi$, with $x_{\xi,p}=0$ for $p<Y$. At $p=p_{kj}$ we have $a_{G_\xi}(p)=\xi i^j\epsilon_p e^{ix_{\xi,p}}$, hence
+\[
+ a_{G_\xi}(p)\overline{a_{G_{\xi'}}(p)}
+   =\xi\bar\xi'e^{i(x_{\xi,p}-x_{\xi',p})}=\xi\bar\xi'+O(p^{-\theta}).
+\]
+In particular the functions are pairwise distinct. Since $\1_{k\mid j}-1/k$ has bounded partial sums, partial summation and \eqref{eq:mertens} give $\sum_{p\le x,\,p\in\Primes^{(k)}}1/p=k^{-1}\log\log x+O(1)$, which proves the formula for the prime sums.
+\end{proof}
+
+\begin{proof}[Proof of \Cref{cor:nonauto}]
+Take $k=2$ in \Cref{thm:pair} and $G=G_1$. The diagonal sum of $G_1$ is $\frac12\log\log x+O(1)$. If the parameters of $G_1$ came from an automorphic representation, \Cref{lem:aut} applied to this system paired with itself would make the leading coefficient a positive integer.
+\end{proof}
+
+\Needspace{8\baselineskip}
+\begin{theorem}\label{thm:prescription}
+Fix integers $d\ge7$ and $N\ge1$, and let $t_1,\ldots,t_N$ be complex functions on the primes with $|t_j(p)|\le d$. There are pairwise distinct primitive entire functions $F_1,\ldots,F_N\in\Sel$ of degree $d$ with Euler products \eqref{eq:unit} and the same functional equation such that
+\begin{equation}\label{eq:prescription}
+ \sum_p\frac{\big|a_{F_j}(p)\overline{a_{F_l}(p)}-t_j(p)\overline{t_l(p)}\big|}{p}<\infty
+ \qquad(1\le j,l\le N).
+\end{equation}
+If the $t_j$ are real, the $F_j$ have real coefficients.
+\end{theorem}
+
+\begin{proof}
+For $p\ge3$ let $z_{j,p}=t_j(p)(1-1/\log p)$, and let $z_{j,2}=j/(N+1)$. If $|z_{j,p}|\ge1$ we take $A^0_{j,p}=R_{z_{j,p}}$, and otherwise $A^0_{j,p}=P^1_{z_{j,p}}$. Let $A_{j,p}(T)=A^0_{j,p}(\epsilon_pT)$, which is $R_{\epsilon_pz_{j,p}}$ or $P^{\sigma_p}_{\epsilon_pz_{j,p}}$ with $\sigma_p=\epsilon_p^d$ by \eqref{eq:Psign}. We use complex coordinates with $Q_{j,p,c}=R_{\epsilon_pz_{j,p}+c}$ or $P^{\sigma_p}_{\epsilon_pz_{j,p}+c}$, respectively. These are defined for $|c|\le1/\log p$, since $|z_{j,p}|\le d(1-1/\log p)$. The linear coefficient of $A_{j,p}/Q_{j,p,c}$ is $c$, so $z_p=0$, and \eqref{eq:coefdiff} gives \eqref{eq:Qlip}. If $t_j$ is real-valued, then $A^0_{j,p}$ and $A_{j,p}$ have real coefficients and $Q_{j,p,\bar c}=\overline{Q_{j,p,c}}$.
+
+\Cref{thm:main} in the untwisted case gives primitive entire functions $F_j\in\Sel$ of degree $d$ with Euler products \eqref{eq:unit} and the functional equation \eqref{eq:twfe} for $\chi=\chi_0$, which is the same for all $j$. The coefficients $\epsilon_2j/(N+1)$ at $2$ distinguish them. For $p\ge3$ the common sign cancels, and
+\[
+ a_{F_j}(p)\overline{a_{F_l}(p)}=t_j(p)\overline{t_l(p)}(1-1/\log p)^2+O(p^{-\theta}),
+\]
+so that the error in \eqref{eq:prescription} is summable by $\sum_p1/(p\log p)<\infty$.
+\end{proof}
+
+\begin{proof}[Proof of \Cref{thm:range}]
+With $y(p)=(a_{F_j}(p))_{j=1}^N$, the matrix on the left of \eqref{eq:range} divided by $\sum_{p\le x}1/p$ is a convex combination of the matrices $y(p)y(p)^*$, and each coordinate of $y(p)$ has modulus at most $d$. Taking the limit proves necessity.
+
+For sufficiency we choose one vector $y_n$ for each prime $p_n$. We give the Hermitian matrices the real inner product $\langle\mathbf A,\mathbf B\rangle=\operatorname{tr}(\mathbf A\mathbf B)$ and let $\mathbf E_0=0$. We choose $y_n$ in the closed polydisc $|y_j|\le d$ with $\langle\mathbf E_{n-1},y_ny_n^*-\mathbf M\rangle\le0$, and put $\mathbf E_n=\mathbf E_{n-1}+y_ny_n^*-\mathbf M$. Such a vector exists, since the minimum of the linear functional $\langle\mathbf E_{n-1},\cdot\rangle$ over the matrices $yy^*$ with $|y_j|\le d$ is also its minimum over $\mathcal C_{d,N}$, which contains $\mathbf M$. Squaring the norm gives $\norm{\mathbf E_n}^2\le\norm{\mathbf E_{n-1}}^2+O_{d,N}(1)$, so $\norm{\mathbf E_n}\ll\sqrt n$. Partial summation gives convergence of $\sum_n(\mathbf E_n-\mathbf E_{n-1})/p_n$, since $\sqrt n/p_n\to0$ and $\sum_n\sqrt n\,(1/p_n-1/p_{n+1})<\infty$ by a second partial summation and $p_n\ge n$. We apply \Cref{thm:prescription} with $t_j(p_n)=(y_n)_j$, and \eqref{eq:prescription} and \eqref{eq:mertens} give \eqref{eq:range}. The proof with real vectors is identical.
+\end{proof}
+
+\begin{example}\label{ex:osc}
+The normalized prime sums need not converge. Let $\mathfrak b_0=1$, let $\mathfrak b_n=\exp(\exp(2^{n^2}))$ and $\mathcal I_n=(\mathfrak b_{n-1},\mathfrak b_n]$ for $n\ge1$, and let $\mathcal O$ be the union of the $\mathcal I_n$ with $n$ odd. By \eqref{eq:mertens},
+\begin{equation}\label{eq:blocks}
+ \Sigma_n:=\sum_{p\in\mathcal I_n}\frac1p\sim\log\log \mathfrak b_n,
+ \qquad \sum_{p\le \mathfrak b_{n-1}}\frac1p=o(\Sigma_n).
+\end{equation}
+\Cref{thm:prescription} with $t_\pm=\pm d\,\1_{\mathcal O}$ gives primitive functions $F_\pm$ with real coefficients such that each of $\pair{F_+}{F_+}$, $\pair{F_-}{F_-}$ and $-\pair{F_+}{F_-}$ equals $d^2\Sigma_{\mathcal O}(x)+O(1)$, where $\Sigma_{\mathcal O}(x)=\sum_{p\le x,\,p\in\mathcal O}1/p$. By \eqref{eq:blocks}, $\Sigma_{\mathcal O}(\mathfrak b_n)/\log\log \mathfrak b_n$ tends to one along odd $n$ and to zero along even $n$. Since $\Sigma_{\mathcal O}$ is nondecreasing and bounded by $\sum_{p\le x}1/p$, all three sums tend to infinity and, after division by $\log\log x$, have lower limit $0$ and upper limit $d^2$. The construction in the proof of \Cref{thm:prescription} gives $|a_{F_+}(p)|^2=d^2\1_{\mathcal O}(p)+o(1)$. Since $\pi(\mathfrak b_{n-1})=o(\pi(\mathfrak b_n))$, the mean $\pi(x)^{-1}\sum_{p\le x}|a_{F_+}(p)|^2$ tends to $d^2$ along $x=\mathfrak b_n$ with $n$ odd and to $0$ along even $n$.
+\end{example}
+
+For $F,G$ satisfying \eqref{eq:unit}, with local parameters $\alpha_{p,j}$ and $\alpha'_{p,j}$, the \emph{formal Rankin--Selberg convolution} is
+\[
+ L(s,F\times\overline G)
+ =\prod_p\prod_{j,j'=1}^d
+     (1-\alpha_{p,j}\overline{\alpha'_{p,j'}}p^{-s})^{-1}
+ \qquad(\Real s>1).
+\]
+
+\Needspace{7\baselineskip}
+\begin{corollary}\label{cor:boundary}
+For every integer $d\ge7$ there are distinct primitive entire functions $F,G\in\Sel$ of degree $d$ with Euler products \eqref{eq:unit} and the same functional equation such that
+\[
+ \pair{F}{F}=\log\log x+O(1),\qquad
+ \pair{G}{G}=\log\log x+O(1),
+\]
+and the line $\Real s=1$ is a natural boundary for meromorphic continuation of $L(s,F\times\overline G)$.
+\end{corollary}
+
+\begin{proof}
+Let $(y_n)$ be a sequence of rational numbers in which each rational occurs infinitely often. We apply \Cref{thm:prescription} with $N=2$, $t_1(p)=1$ and $t_2(p)=p^{-iy_n}$ for $p\in\mathcal I_n$, and let $F,G$ be the resulting functions. Since $|t_1(p)|=|t_2(p)|=1$, the two diagonal estimates follow from \eqref{eq:prescription} and \eqref{eq:mertens}.
+
+Taking real parts in the absolutely convergent logarithmic expansion for $\Real s>1$ gives
+\[
+ \log |L(s,F\times\overline G)|
+    =\Real\sum_{n\ge1}\sum_{p\in\mathcal I_n}p^{-s+iy_n}+O(1).
+\]
+Indeed, the coefficient of $p^{-s}$ in the logarithm is $a_F(p)\overline{a_G(p)}$, which we may replace by $p^{iy_n}$ with bounded total error by \eqref{eq:prescription}, and since all local parameters have modulus one, the higher powers contribute at most $d^2\sum_p\sum_{l\ge2}p^{-l}/l<\infty$ in absolute value.
+
+Let $s_n=1+1/\log \mathfrak b_n+iy_n$. The primes in $\mathcal I_n$ contribute at least $e^{-1}\Sigma_n$ to the sum at $s_n$, since $p^{-1/\log \mathfrak b_n}\ge e^{-1}$ there. The preceding intervals contribute $o(\Sigma_n)$ in absolute value by \eqref{eq:blocks}. The remaining primes contribute
+\[
+ \sum_{p>\mathfrak b_n}p^{-1-1/\log \mathfrak b_n}
+ \le\sum_{l\ge1}e^{-l}\sum_{\mathfrak b_n^l<p\le \mathfrak b_n^{l+1}}\frac1p
+ \ll 1,
+\]
+since each inner sum is $\log(1+1/l)+O(1)$ by \eqref{eq:mertens}, uniformly in $n$ and $l$. Thus $\log|L(s_n,F\times\overline G)|\ge(e^{-1}+o(1))\Sigma_n\to\infty$. For each rational $y$ the subsequence with $y_n=y$ tends to $1+iy$. A meromorphic continuation to a disc centred on the line would have poles at all such points in the disc, which contradicts the isolation of poles.
+\end{proof}
+
+\section{Non-polynomial Euler products}\label{sec:large}
+
+For each $j\ge1$ we list the primes in $[2^j,2^{j+1})$ in increasing order, starting with index one, and let $\mathcal S_0$ consist of the primes whose indices in their respective intervals are divisible by $j^{39}$. For $\alpha\ge0$ let
+\[
+ M_{\alpha,j}=\sum_{\substack{2^j\le p<2^{j+1}\\p\in \mathcal S_0}}\frac{(\log p)^\alpha}{p}.
+\]
+
+\begin{lemma}\label{lem:sparse}
+For $\alpha=0,40$ we have
+\begin{equation}\label{eq:block}
+ M_{\alpha,j}=\frac{(\log 2)^\alpha}{j^{39}}\big(1+O(j^{-2})\big)
+           \int_j^{j+1} v^{\alpha-1}\dd v .
+\end{equation}
+In particular, with $W(x)=(\log 2)^{39}\log x+\frac{39}{2}(\log 2)^{40}\log\log x$,
+\begin{equation}\label{eq:momentS}
+ \sum_{\substack{p\le x\\p\in \mathcal S_0}}\frac{(\log p)^{40}}{p}=W(x)+O(1).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Put $A=2^j$ and $w(t)=(\log t)^\alpha/t$. On every initial subinterval of $[A,2A)$ the number of selected primes differs from $j^{-39}$ times the number of primes by at most one. Partial summation gives
+\[
+ M_{\alpha,j}=j^{-39}\sum_{A\le p<2A}w(p)+O(j^\alpha/A)
+ =j^{-39}\int_A^{2A}\frac{w(t)}{\log t}\dd t+O(j^\alpha A^{-1/4}),
+\]
+where the second equality follows from the second assertion of \Cref{lem:characters} with $\eps=1/4$. Substituting $t=2^v$ gives \eqref{eq:block}. For $\alpha=40$ we obtain
+\[
+ M_{40,j}=(\log 2)^{40}
+ \frac{(j+1)^{40}-j^{40}}{40j^{39}}\big(1+O(j^{-2})\big)
+ =(\log 2)^{40}\left(1+\frac{39}{2j}+O(j^{-2})\right).
+\]
+There are $(\log x)/\log 2+O(1)$ complete intervals below $x$, and the last incomplete one contributes $O(1)$. Summation proves \eqref{eq:momentS}.
+\end{proof}
+
+\begin{proof}[Proof of \Cref{thm:large}]
+Let $\eta_0$ be the exponent in \eqref{eq:localcoef} and fix $P_0\ge3$ such that $2(\log p)^{20}\le p^{\eta_0}$ for $p\ge P_0$. For a real function $\alpha$ on the primes, supported on $\mathcal S_0\cap[P_0,\infty)$, with $|\alpha(p)|\le(\log p)^{20}$, we use complex coordinates with
+\[
+ A_p(T)=(1+\epsilon_p\alpha(p)T)^{-1},\qquad
+ A^0_p(T)=(1+\alpha(p)T)^{-1},\qquad
+ Q_{p,c}(T)=(1+(\epsilon_p\alpha(p)+c)T)^{-1}.
+\]
+For $l\ge1$ the coefficients of $T^l$ in $A^0_p$, $A_p$, $Q_{p,c}$ and their logarithms are bounded by $(2(\log p)^{20})^l\le\min\{(1+\log p)^{21l},p^{\eta_0l}\}$ where $\alpha(p)\ne0$, and by $1$ elsewhere, since $|c|\le1/\log p<1$ for $p\in\Primes$. The reciprocals $1+\epsilon_p\alpha(p)T$, $1+\alpha(p)T$ and $1+(\epsilon_p\alpha(p)+c)T$ have coefficients at most $2(\log p)^{20}$. The quotient $A_p/Q_{p,c}=1+cT/(1+\epsilon_p\alpha(p)T)$ has linear coefficient $c$ and coefficients $c(-\epsilon_p\alpha(p))^{l-1}$ in degree $l\ge2$, so \eqref{eq:localcoef} and \eqref{eq:Qlip} hold with a constant $C_0$ independent of $\alpha$. The data are real.
+
+For $F_\pm$ we take $\alpha_\pm(p)=\pm(\log p)^{20}$ on $\mathcal S_0\cap[P_0,\infty)$. \Cref{thm:main} in the untwisted case gives primitive entire functions $F_\pm\in\Sel$ of degree $d$ with real coefficients and the same functional equation, with Euler products $\prod_p(1+a_{F_\pm}(p)p^{-s})$, where $a_{F_\pm}(p)=\epsilon_p\alpha_\pm(p)+c_{\pm,p}$ and $c_{\pm,p}=0$ for $p<Y$. For $p\in\mathcal S_0$, $p\ge P_0$, the summands in $\pair{F_+}{F_+}$, $\pair{F_-}{F_-}$ and $-\pair{F_+}{F_-}$ are $(\log p)^{40}/p+O((\log p)^{20}p^{-1-\theta})$, and for the other primes $p\ge P_0$ they are $O(p^{-1-2\theta})$. Hence \Cref{lem:sparse} gives the first assertion.
+
+For a finite set $\Lambda\subset\R$ and $\lambda\in\Lambda$ we take $\alpha_\lambda(p)=\lambda j^{39/2}$ for $p\in\mathcal S_0\cap[2^j,2^{j+1})$ with $p\ge P_0$ and $|\lambda|j^{39/2}\le(\log p)^{20}$, and $\alpha_\lambda(p)=0$ otherwise. For each $\lambda$ the inequality holds for all large $j$. By \eqref{eq:block} with $\alpha=0$,
+\[
+ j^{39} M_{0,j}=\log\frac{j+1}{j}+O(j^{-3}).
+\]
+For $\lambda,\mu\in\Lambda$ the contribution of $\mathcal S_0\cap[2^j,2^{j+1})$ to $\pair{F_\lambda}{F_\mu}$ is $\lambda\mu$ times this expression up to $O(j^{20}2^{-j\theta})$, for all large $j$. The logarithms telescope to $\log\log x+O(1)$, the errors are summable, the last incomplete interval contributes $O(1)$, and the primes off $\mathcal S_0$ contribute $O(1)$. In particular $\sum_{p\le x}|a_{F_\lambda}(p)-a_{F_\mu}(p)|^2/p=(\lambda-\mu)^2\log\log x+O(1)$, so the $F_\lambda$ are pairwise distinct.
+
+Finally, each of these functions has positive degree, so $a(p)\ne0$ for some $p$, and then the Euler factor $1+a(p)p^{-s}$ is not the reciprocal of a polynomial in $p^{-s}$. Thus none of these functions has a polynomial Euler product. The prime coefficients of $F_\pm$, and of $F_\lambda$ for $\lambda\ne0$, are unbounded.
+\end{proof}
+
+\section{Dirichlet twists}\label{sec:twisted}
+
+We deduce \Cref{thm:twists} from \Cref{thm:main} in the twisted case, with the polynomials $P^*_z$ of \eqref{eq:twpoly}.
+
+\begin{theorem}\label{thm:twisted-prescription}
+Let $d\ge23$ and let $t_1,\ldots,t_m$ be complex functions on the primes, with $|t_j(p)|\le3/2$. For all sufficiently large integers $L$ there are common signs $\epsilon_p\in\{-1,1\}$ and functions
+\[
+ F_j(s)=\sum_{n\ge1}a_j(n)n^{-s}=\prod_p P_{a_j(p)}^*(p^{-s})^{-1}
+\]
+such that $|a_j(p)|<2$ and
+\begin{equation}\label{eq:twtraces}
+ a_j(p)=\epsilon_p t_j(p)+O\big(p^{-\theta}(\log p)^{-3}\big)
+\end{equation}
+and the error vanishes for $p<L$. Real data give real coefficients. For every $\chi\in\Ch$ the function $F_{j,\chi}$ is primitive in $\Sel$ and satisfies \eqref{eq:twfe}, and the completed twist and its dual are entire of finite order and bounded in vertical strips.
+\end{theorem}
+
+\begin{proof}
+We apply \Cref{thm:main} in the twisted case with one system with complex coordinates for each $j$, namely $A^0_p=P^*_{t_j(p)}$, $A_p=P^*_{\epsilon_pt_j(p)}$ and $Q_{p,c}=P^*_{\epsilon_pt_j(p)+c}$, which is defined since $|t_j(p)|\le3/2$. By \eqref{eq:Psign}, $A_p$ and $A^0_p(\epsilon_pT)$ coincide when $d$ is even and agree through degree $d-3$ when $d$ is odd. The linear coefficient of $A_p/Q_{p,c}$ is $c$, \eqref{eq:coefdiff} gives \eqref{eq:localcoef} and \eqref{eq:Qlip}, and $P^*_{\bar z}=\overline{P^*_z}$.
+\end{proof}
+
+\subsection{The local representations}\label{sec:localrep}
+
+Suppress the subscript $j$ on $F_j$. By \Cref{sec:main} we can write $P_{a(p)}^*(T)=\prod_{l=1}^d(1-\alpha_{p,l}T)$ with distinct $\alpha_{p,l}$ of modulus one. Take the normalized induction of the unramified characters taking the values $\alpha_{p,l}$ at $p$. At infinity induce from the unitary discrete series of $\GL_2(\R)$ of weights $k_1,\ldots,k_g$, with one further block $\operatorname{sgn}^g$ if $\delta=1$. These normalized inductions are tempered, irreducible and generic. For irreducibility see Lapid and M\'inguez~\cite[Corollary~6.4]{LM} at the finite places and Badulescu and Renard~\cite[Theorem~8.2]{BR} at infinity. The latter result also gives genericity there, and at a finite place the open Bruhat cell gives the Whittaker functional.
+
+Their restricted tensor product $\Pi$ has trivial central character. Indeed, $\prod_l\alpha_{p,l}=1$ and the real discrete series have central characters $\operatorname{sgn}^{k_j}$. The infinitesimal character consists of the distinct numbers $\pm\mu_j$ together with $0$ in odd degree. They belong to $(d-1)/2+\mathbb Z$, giving regular algebraicity. The archimedean constituents are self-dual. For real $a(p)$ the finite parameter sets are invariant under inversion as well.
+
+We check that \eqref{eq:twdata} gives the standard local factors of $\Pi\otimes\chi$. We use the normalizations of Humphries~\cite[Sections~2.1, 2.2 and 2.4]{Hum}, with Fourier kernel $e^{-2\pi ixy}$ over $\R$. Twisting by the sign character preserves each two-dimensional block at infinity. The one-dimensional block, when present, becomes $\operatorname{sgn}^{e_\chi}$. This gives $G_\chi$ and the power of $i$ in $w_\chi$. At $p\nmid q_\chi$ the factor is $1/P_{a(p)}^*(\chi(p)p^{-s})$.
+
+Write $\chi=\prod_{p\mid q_\chi}\chi_{(p)}$ with $\chi_{(p)}$ primitive modulo $p^{\mathfrak f_p}$, $p^{\mathfrak f_p}\parallel q_\chi$. The local id\`ele class character $\chi_p$ restricts to $\bar\chi_{(p)}$ on the units, and $\chi_p(p)=\prod_{r\mid q_\chi,\,r\ne p}\chi_{(r)}(p)$ by triviality on $\mathbb Q^\times$. For any unramified character $\alpha$, the twist $\alpha\chi_p$ has local factor one, conductor exponent $\mathfrak f_p$ and root number $(\alpha(p)\chi_p(p))^{\mathfrak f_p}p^{-\mathfrak f_p/2}\mathfrak g(\chi_{(p)})$. Indeed, the Fourier transform of $\1_{\mathbb Z_p^\times}\chi_{(p)}$ is supported on $p^{-\mathfrak f_p}\mathbb Z_p^\times$ and there takes the value $p^{-\mathfrak f_p}\bar\chi_{(p)}(u)\mathfrak g(\chi_{(p)})$ at $p^{-\mathfrak f_p}u$. Substitution in the one-dimensional local functional equation gives the formula. On multiplying, the $\alpha_{p,l}$ cancel and the Chinese remainder theorem gives
+\[
+ \prod_{p\mid q_\chi}\chi_p(p)^{\mathfrak f_p}\mathfrak g(\chi_{(p)})
+   =\prod_{p\mid q_\chi}\chi_{(p)}(q_\chi/p^{\mathfrak f_p})\mathfrak g(\chi_{(p)})
+   =\mathfrak g(\chi).
+\]
+Thus the total epsilon factor is $w_\chi q_\chi^{d(1/2-s)}$. Also $w_{\bar\chi}=\bar w_\chi$ by $\mathfrak g(\bar\chi)=\chi(-1)\overline{\mathfrak g(\chi)}$ and $\sum_j k_j+\delta e_\chi\equiv d\mathfrak p_\chi\bmod 2$.
+
+A further twist by $|\cdot|^{iu}$ replaces $s$ by $s+iu$ and shifts the dual in the opposite direction.
+
+\subsection{Prime sums}
+
+By \Cref{thm:twisted-prescription} the errors at the primes are absolutely summable with weight $1/p$. The common signs cancel, giving
+\begin{equation}\label{eq:twpair}
+ \pair{F_{j,\chi}}{F_{j',\nu}}
+    =\sum_{p\le x}\frac{t_j(p)\overline{t_{j'}(p)}\chi(p)\bar\nu(p)}p+O(1).
+\end{equation}
+
+\begin{proof}[Proof of \Cref{thm:twists}]
+Apply \Cref{thm:twisted-prescription} with $t_\pm(p)=\pm1/2$. For every $\chi$ and every sufficiently large prime $p\nmid q_\chi$ the twisted coefficients $\chi(p)a_\pm(p)$ differ, since $a_\pm(p)=\pm\epsilon_p/2+O(p^{-\theta})$, so $F_{+,\chi}\ne F_{-,\chi}$. Equation~\eqref{eq:twpair} gives the asserted matrix by Mertens' formula. By \Cref{lem:aut}, the diagonal coefficient $1/4$ shows that $\Pi_\pm$ is not nearly equivalent to an automorphic representation.
+\end{proof}
+
+\subsection{Orthogonality within a family of twists}
+
+\begin{corollary}\label{cor:allboundary}
+For each $d\ge23$ there is a self-dual $\Pi$ with the local properties in \Cref{thm:twists} such that each $F_\chi$ is entire and primitive in $\Sel$, its completion and the dual completion have the analytic properties stated there, and for all $\chi,\nu\in\Ch$ and $u,v\in\R$,
+\begin{equation}\label{eq:allortho}
+ \pair{F_\chi(\cdot+iu)}{F_\nu(\cdot+iv)}
+   =\1_{\{\chi=\nu,\ u=v\}}\log\log x+O_{\chi,\nu,u,v}(1).
+\end{equation}
+For every such pair the formal convolution with the dual has $\Real s=1$ as a natural boundary for meromorphic continuation. In particular $\Pi$ is not nearly equivalent to an automorphic representation.
+\end{corollary}
+
+\begin{proof}
+We choose a set $\mathcal S$ of primes for which $\sum_{p\in\mathcal S}1/p<\infty$ but $\sum_{p\in\mathcal S}(\log p)/p=\infty$, in a way that persists at every rational height. For $j\ge4$ put
+\[
+ y_j=2\pi j!,\qquad \mathfrak q_j=\max\{k!:k!\le\sqrt j\},\qquad
+ \mathcal S_j=\{p:y_j\le\log p\le y_j+j^{-1/2},\ p\equiv1\bmod \mathfrak q_j\}.
+\]
+By character orthogonality and the prime estimate of \Cref{lem:characters},
+\begin{equation}\label{eq:factorials}
+ \sum_{p\in\mathcal S_j}\frac{\log p}{p}\sim\frac1{\sqrt j\,\varphi(\mathfrak q_j)},\qquad
+ \sum_{p\in\mathcal S_j}\frac1p\sim\frac1{y_j\sqrt j\,\varphi(\mathfrak q_j)} .
+\end{equation}
+In the first sum partial summation gives the integral of $\dd x/(\varphi(\mathfrak q_j)x)$ with error $O(e^{-0.49y_j}(1+y_j)^4)$. The second estimate follows since $\log p\sim y_j$ uniformly. As $\mathfrak q_j\le\sqrt j$, the first series over $j$ diverges and the second converges.
+
+Take $\mathcal S=\bigcup_j\mathcal S_j$ and $t(p)=(1+\1_{\mathcal S}(p)/2)^{1/2}$. In \eqref{eq:allortho} we may replace $|a(p)|^2$ by one at bounded cost by \eqref{eq:twtraces} and \eqref{eq:factorials}. Partial summation with \Cref{lem:characters} gives the assertion for nonprincipal $\chi\bar\nu$. For the principal character and $u\ne v$ use the boundedness of $\int_2^x t^{-1-i(u-v)}\dd t/\log t$.
+
+Let $\chi_1=\chi\bar\nu$, modulo the least common multiple of the conductors. The convolution at $u=v=0$, omitting primes dividing $q_\chi q_\nu$, satisfies
+\begin{equation}\label{eq:ratiolog}
+ \log\frac{\mathcal R_{\chi,\nu}(s)}{L(s,\chi_1)}
+    =\tfrac12\sum_{p\in\mathcal S}\chi_1(p)p^{-s}+\Upsilon(s)\qquad(\Real s>1).
+\end{equation}
+Here $\Upsilon$ is holomorphic on $\Real s>1-\theta$ by \eqref{eq:twtraces} and absolute convergence of the terms of exponent at least two. The right side is continuous up to $\Real s=1$.
+
+Fix $r\in\mathbb Q$. For all sufficiently large $j$ the integer $\mathfrak q_j$ is a multiple of $q_\chi q_\nu$ and $rj!$ is integral. Hence on $\mathcal S_j$ we have $\chi_1(p)=1$ and $p^{-ir}=1+O_r(j^{-1/2})$. By \eqref{eq:factorials} the real part of the derivative in \eqref{eq:ratiolog} tends to $-\infty$ along $s=\sigma+ir$, $\sigma\downarrow1$. A meromorphic continuation of the convolution would give one for the quotient, whose limit is finite and nonzero. Its logarithmic derivative would then be bounded there. The rational heights are dense, and translating by $i(u-v)$ or changing finitely many local factors preserves the natural boundary. The last assertion follows from \Cref{lem:aut}.
+\end{proof}
+
 \section{Parameters}\label{sec:parameters}
 
-Let $I=[X,X+H)$ be an interval of primes, where $H=X^{1-\rho}$, and write $q$ for the conductor of a character $\chi$, as in \Cref{def:intervals}. On $I$ we use $J$ moments for each character with $q\le X^\gamma$. We split the sums over $m$ at $M_0=X^{\mathfrak s_1}q^{\mathfrak s_2}$ and average on the larger dyadic intervals over a length $B_M=X^{\mathfrak w_1}q^{\mathfrak w_2}M^{\mathfrak w_3}$. The remaining parameters are $\varpi\in(0,1/4)$, which defines the norm in \Cref{def:tests}, with $\ell=d(1/2-\varpi)$; $\tau$ and $\theta$, which control the oscillatory functional and the size of the corrections; a weight $b_*>2$ on the conductors; $\sigma_0$ and $\varepsilon_0$, used in the twisted case; and $\delta_1>0$. Put $q_J=J$ if $J<\ell-1/2-2\eps_1$ and $q_J=\ell-1/2-\eps_1$ otherwise, where $\eps_1>0$ is fixed below; thus $J-1\le q_J\le J$ by \ref{C1}. In the untwisted case $\gamma=\mathfrak s_2=\mathfrak w_2=0$, and $b_*$, $\sigma_0$, $\varepsilon_0$ are not used. Write $\eta_{\rm s}=\mathfrak s_1/2-\varpi$ and $\beta_{\rm s}=\ell-\mathfrak s_2/2$. We require the following conditions.
+We now begin the proof of \Cref{thm:main}, which is completed in \Cref{sec:manyfinish}. Let $I=[X,X+H)$ be an interval of primes, where $H=X^{1-\rho}$, and write $q$ for the conductor of a character $\chi$, as in \Cref{def:intervals}. On $I$ we use $J$ moments for each character with $q\le X^\gamma$. We split the sums over $m$ at $M_0=X^{\mathfrak s_1}q^{\mathfrak s_2}$ and average on the larger dyadic intervals over a length $B_M=X^{\mathfrak w_1}q^{\mathfrak w_2}M^{\mathfrak w_3}$. The remaining parameters are $\varpi\in(0,1/4)$, which defines the norm in \Cref{def:tests}, with $\ell=d(1/2-\varpi)$; $\tau$ and $\theta$, which control the oscillatory functional and the size of the corrections; a weight $b_*>2$ on the conductors; $\sigma_0$ and $\varepsilon_0$, used in the twisted case; and $\delta_1>0$. Put $q_J=J$ if $J<\ell-1/2-2\eps_1$ and $q_J=\ell-1/2-\eps_1$ otherwise, where $\eps_1>0$ is fixed below; thus $J-1\le q_J\le J$ by \ref{C1}. In the untwisted case $\gamma=\mathfrak s_2=\mathfrak w_2=0$, and $b_*$, $\sigma_0$, $\varepsilon_0$ are not used. Write $\eta_{\rm s}=\mathfrak s_1/2-\varpi$ and $\beta_{\rm s}=\ell-\mathfrak s_2/2$. We require the following conditions.
 \begin{enumerate}[label=(C\arabic*),leftmargin=3.2em]
 \item\label{C1} $\tau<\varpi$, $\tau<1/(2d(d-1))$, $J-1<\ell-1/2$ and $\ell>2-2\varpi$. The first inequality lets the main term $Z^{1-\tau}$ of the oscillatory functional dominate errors of size $Z^{1-\varpi}$, the second is the condition on the exponent in the bound for products, the third makes the Taylor expansions of order $J$ compatible with the decay of the kernel, and the last makes the operator $U$ small below $Y$.
 \item\label{C2} $1-\rho\ge23/40$; in the twisted case $2\gamma+\rho<1/2$. The first condition gives intervals of primes long enough for the estimate \eqref{eq:primes} of Guth and Maynard, and the second gives the near orthogonality of the active characters on each interval.
@@ -919,7 +1200,7 @@ Summing over the basis vectors $e$ on one interval, $\sum_e|\Vcal(\mathcal Ke)|=
        \left|\sum_{n\in I}r_u(n)\chi(n)v_n^r\right|
    =o\big(X^{-\theta}(\log X)^{-3}\big)
 \]
-by partial summation and \Cref{lem:aggregate}, also for difference quotients. Thus $\mathcal T$ maps the closed ball into itself with Lipschitz constant tending to zero, and the contraction mapping theorem gives the fixed point. Since there are finitely many systems, the same $L$ works for all of them.
+by partial summation and \Cref{lem:aggregate}, also for difference quotients. Thus $\mathcal T$ maps the closed ball into itself with Lipschitz constant tending to zero, and the contraction mapping theorem gives the fixed point. These estimates are uniform over all the given systems, so one choice of $L$ works for all of them.
 
 The data $z(g_f)$ decrease rapidly with $X$. The estimates of \Cref{prop:twrecover} and \Cref{lem:Ev} justify summing \eqref{eq:tfunctional} on these data, and the term with $\Dcal$ converges absolutely. Expanding $A*B_u$ gives
 \[
@@ -940,33 +1221,7 @@ For a test function as in \eqref{eq:twsample} with $Rf=-f$, \Cref{prop:twrecover
 \]
 Then the two identities are the real and imaginary parts of $\Theta_\chi(y)=w_\chi y^{-1}\overline{\Theta_\chi(1/y)}$. By \eqref{eq:g0} and the bound $a(n)\ll_\eps n^\eps$, we have $\Theta_\chi(y)\ll_{\chi,L}\exp(-c_{\chi,L}'y^{1/h})$ for $y\ge1$, and the symmetry gives the decay at zero. Hence the Mellin transform of $\Theta_\chi$ is entire and bounded in vertical strips, and the gamma integrals at the two ends give a bound $\exp(O_{\chi,L}((1+R_0)\log(2+R_0)))$ on $|s|\le R_0$. For $\Real s>1$ termwise integration gives $D_\chi^sG_\chi(s)F_\chi(s)$. Replacing $y$ by $1/y$ proves \eqref{eq:twfe}, and conjugation gives the assertions for the dual. Dividing by the completion factors leaves an entire function of finite order. The bounds \eqref{eq:localcoef} give the Ramanujan bound and the bound for the logarithmic coefficients. Thus $F_\chi\in\Sel$, of degree $d$.
 
-For primitivity we use the following consequence of the axioms. With $\psi$ as in \Cref{sec:characters}, for $\lambda>0$ and $\beta\in\R$ let
-\[
- \phi_X(x)=\psi(x/X)\cos(\lambda x^{2/d}-\beta).
-\]
-
-\Needspace{5\baselineskip}
-\begin{proposition}\label{prop:product}
-If $F\in\Sel$ has degree $d\ge2$ and is a product of two nonconstant members of $\Sel$, then
-\[
- \sum_{n\ge1}a_F(n)\phi_X(n)\ll X^{1-1/(2d(d-1))},
-\]
-where the implied constant depends on $F,\psi,\lambda,\beta$.
-\end{proposition}
-
-\begin{proof}
-Put $\Xi=\lambda X^{2/d}/\pi$. By the degree bound of Conrey and Ghosh~\cite[Theorem~3.1]{CG}, both factors have degree at most $d-1$. Let $\sigma=1-\frac12\big(\frac1d+\frac1{d-1}\big)$. Since $\sigma>1-1/d_G$ for each factor $G$ of degree $d_G\le d-1$, Potter's mean value theorem~\cite[Theorem~3]{Pot} gives $\int_{-\Xi}^\Xi|G(\sigma+it)|^2\dd t\ll_G \Xi$ for $\Xi\ge2$. By the Cauchy--Schwarz inequality, $\int_{-\Xi}^\Xi|F(\sigma+it)|\dd t\ll_F \Xi$. Absolute convergence on the right, the functional equation and Stirling's formula on the left, and the Phragm\'en--Lindel\"of principle applied after removal of the pole give polynomial growth of $F$ in fixed vertical strips away from the pole.
-
-For $X$ sufficiently large the Mellin transform of $\phi_X$ satisfies
-\begin{equation}\label{eq:oscdecay}
- |\widehat\phi_X(\sigma+it)|\ll_{k} X^\sigma \Xi^{-1/2}(1+|t|/\Xi)^{-k}\qquad(k\ge0).
-\end{equation}
-Indeed, the substitution $x=Xe^u$ gives the phases $tu\pm\pi \Xi e^{2u/d}$ up to additive constants. Their second derivatives have absolute value comparable to $\Xi$ on the support. The part where the first derivative has modulus at most $\sqrt \Xi$ has length $O(\Xi^{-1/2})$, and on each side one integration by parts gives the same bound by monotonicity of the first derivative. For $|t|$ larger than a sufficiently large multiple of $\Xi$, repeated integration by parts gives \eqref{eq:oscdecay}.
-
-We shift the Mellin integral for $\sum_n a_F(n)\phi_X(n)$ from $\Real s=2$ to $\Real s=\sigma$. At $s=1$ the phase has no stationary point, so the possible residue is $O_k(X(1+\log X)^{O_F(1)}\Xi^{-k})$, including derivatives of the transform. On the new line we use \eqref{eq:oscdecay} and the mean value bound on $|t|\le \Xi$ and on successive dyadic intervals. The result is $O(X^\sigma\sqrt \Xi)$, as required since $\sigma+1/d=1-1/(2d(d-1))$.
-\end{proof}
-
-Now fix $\chi\in\Xs$; constants below may depend on $\chi$ and $L$. For large $Z$ we take the test function supported in the coordinate $\chi$ with
+To prove primitivity, fix $\chi\in\Xs$; constants below may depend on $\chi$ and $L$. For large $Z$ we take the test function supported in the coordinate $\chi$ with
 \[
  f_\chi(x)=\bar\eta_\chi\psi(x/Z)\cos\vartheta(x),\qquad
  \vartheta(x)=2\pi h(x/D_\chi)^{1/h}-\beta_\chi ,
@@ -994,263 +1249,6 @@ Finally, in $\Vcal(f)$ the leading oscillation in \eqref{eq:vphase} gives $\cos^
        +o(Z^{1-\tau}),
 \]
 since $\varpi>\tau$ by \ref{C1}. The integral is positive. Since $1/h=2/d$ and $\tau<1/(2d(d-1))$ by \ref{C1}, this asymptotic contradicts \Cref{prop:product}, with $\lambda=2\pi hD_\chi^{-2/d}$ and $\beta=\beta_\chi$, if $F_\chi$ factors nontrivially in $\Sel$. This completes the proof of \Cref{thm:main}.
-
-\section{Polynomial Euler products}\label{sec:main}
-
-We deduce \Cref{thm:pair,thm:range,cor:nonauto} from \Cref{thm:main} in the untwisted case, with polynomial Euler factors. We use three families of denominator polynomials, $P_z^\sigma$, $R_z$ and $1/\mathcal H_\alpha$, all with simple roots on the unit circle. The linear coefficient $z$ of the reciprocal, the trace of the local parameters, is small for $P_z^\sigma$ and large for $R_z$; we take $\sigma=(-1)^d$ when the product of the reciprocal roots must be one. The coefficients of $\mathcal H_\alpha$ have modulus zero or one.
-
-For $|z|<2$ and $\sigma\in\{-1,1\}$ let
-\begin{equation}\label{eq:twpoly}
- P_z^\sigma(T)=(1-zT/2)^2+\sigma T^{d-2}(T-\bar z/2)^2,\qquad P^*_z=P_z^{(-1)^d}.
-\end{equation}
-There are no roots in $|T|<1$ since $|T-\bar z/2|<|1-zT/2|$ there. The identity $T^d\overline{P^\sigma_z(1/\bar T)}=\sigma P^\sigma_z(T)$ excludes roots outside the circle. At $T=e^{ix}$ the argument of $T^{d-2}\big((T-\bar z/2)/(1-zT/2)\big)^2$ has derivative $d-2+2(1-|z|^2/4)/|T-\bar z/2|^2>0$ in $x$, and its total change is $2\pi d$. Hence $P^\sigma_z$ has $d$ distinct roots on the unit circle. The linear coefficient of $1/P^\sigma_z$ is $z$, and for $P^*_z$ the product of the reciprocal roots is one. Moreover
-\begin{equation}\label{eq:Psign}
- P^\sigma_z(\epsilon T)=P^{\sigma\epsilon^d}_{\epsilon z}(T)\qquad(\epsilon=\pm1).
-\end{equation}
-For $1/2\le|z|<d$ write $\hat z=z/|z|$ and
-\[
- u=\frac{|z|-\delta}{2g},\qquad
- u_i=u+(1-|u|)\frac{2i-g-1}{2g}\quad(1\le i\le g),
-\]
-and let $R_z(T)=(1-\hat z T)^\delta\prod_{i=1}^{g}(1-2u_i\hat z T+\hat z^2 T^2)$. The $u_i$ are distinct points of $(-1,1)$ with average $u$. Hence all roots of $R_z$ are simple and on the unit circle, and the linear coefficient of $1/R_z$ is $\hat z(\delta+2gu)=z$. The coefficients of $R_z$ are Lipschitz functions of $z$, and $R_z(\epsilon T)=R_{\epsilon z}(T)$. For $|\alpha|=1$ let
-\begin{equation}\label{eq:Halpha}
- \mathcal H_\alpha(T)=\frac1{(1-\alpha T)(1+(\alpha T)^{d-1})}
-   =\frac{\sum_{j=0}^{d-2}(\alpha T)^j}{1-(\alpha T)^{2(d-1)}} .
-\end{equation}
-The first expression shows that the denominator has distinct roots of modulus one, and the second that all coefficients have modulus zero or one.
-
-A polynomial $Q$ of degree $d$ with constant term one and all roots of modulus one has coefficients of modulus at most $2^d$, and $1/Q$ and $\log Q$ satisfy \eqref{eq:localbound}. Hence such polynomials satisfy \eqref{eq:localcoef} with $C_0=2^d$. Let $A,Q,Q'$ be three such polynomials. Then
-\begin{equation}\label{eq:coefdiff}
- \frac AQ-\frac A{Q'}=\frac{A(Q'-Q)}{QQ'}
-\end{equation}
-has coefficients of order $l$ bounded by $C_d(1+l)^{2d}$ times the largest coefficient of $Q-Q'$. This gives \eqref{eq:localcoef} and \eqref{eq:Qlip} in the examples below.
-
-\begin{proof}[Proof of \Cref{thm:pair}]
-Let $\Primes^{(k)}=\{p_{kj}:j\ge1\}$. For $|\xi|=1$ and $p=p_{kj}$ put $\alpha_{\xi,p}=\xi i^j\epsilon_p$. For the system attached to $\xi$ we take $A_p(T)=1-(\epsilon_pT)^d$ off $\Primes^{(k)}$ and $A_p=1/\mathcal H_{\alpha_{\xi,p}}$ on $\Primes^{(k)}$, so that $A_p(T)=A_p^0(\epsilon_pT)$ exactly. We use real coordinates with unit $\xi$, where $\Primes=\Primes^{(k)}\cap[Y,\infty)$, and $\Primes_1$ and $\Primes_i$ consist of the $p_{kj}$ with $j$ odd and even, respectively. Then $\Gamma_p=i\alpha_{\xi,p}\R$. For $c=i\alpha_{\xi,p}x$ with real $x$ we take $Q_{p,c}=1/\mathcal H_{\alpha_{\xi,p}e^{ix}}$. The linear coefficient of $A_p/Q_{p,c}=\mathcal H_{\alpha_{\xi,p}e^{ix}}/\mathcal H_{\alpha_{\xi,p}}$ is $\alpha_{\xi,p}(e^{ix}-1)=c+\alpha_{\xi,p}(e^{ix}-1-ix)$. The coefficients of $1/\mathcal H_{\alpha_{\xi,p}e^{ix}}$ are Lipschitz in $x$, so \eqref{eq:coefdiff} gives the bound for $l\ge2$ in \eqref{eq:Qlip}.
-
-\Cref{thm:main} in the untwisted case, applied to the family of these systems indexed by $|\xi|=1$, gives the functions $G_\xi$. The Lipschitz condition holds since on $\Primes^{(k)}$ the coefficients of $T^l$ in $A_p$, $1/A_p$, $A^0_p$ and $1/A^0_p$ have the form $c\,\alpha^l$ with $|c|\le1$ and $\alpha\in\{\alpha_{\xi,p},\epsilon_p\alpha_{\xi,p}\}$, and elsewhere they do not depend on $\xi$. By \eqref{eq:Halpha} and multiplicativity, $|a_{G_\xi}(n)|\in\{0,1\}$; the prime coefficients vanish off $\Primes^{(k)}$, and $|a_{G_\xi}(p_{kj})|=1$. Let $x_{\xi,p}$ be the phase shifts of $G_\xi$, with $x_{\xi,p}=0$ for $p<Y$. At $p=p_{kj}$ we have $a_{G_\xi}(p)=\xi i^j\epsilon_p e^{ix_{\xi,p}}$, hence
-\[
- a_{G_\xi}(p)\overline{a_{G_{\xi'}}(p)}
-   =\xi\bar\xi'e^{i(x_{\xi,p}-x_{\xi',p})}=\xi\bar\xi'+O(p^{-\theta}).
-\]
-In particular the functions are pairwise distinct. Since $\1_{k\mid j}-1/k$ has bounded partial sums, partial summation and \eqref{eq:mertens} give $\sum_{p\le x,\,p\in\Primes^{(k)}}1/p=k^{-1}\log\log x+O(1)$, which proves the formula for the prime sums.
-\end{proof}
-
-\begin{proof}[Proof of \Cref{cor:nonauto}]
-Take $k=2$ in \Cref{thm:pair} and $G=G_1$. The diagonal sum of $G_1$ is $\frac12\log\log x+O(1)$. If the parameters of $G_1$ came from an automorphic representation, \Cref{lem:aut} applied to this system paired with itself would make the leading coefficient a positive integer.
-\end{proof}
-
-\Needspace{8\baselineskip}
-\begin{theorem}\label{thm:prescription}
-Fix integers $d\ge7$ and $N\ge1$, and let $t_1,\ldots,t_N$ be complex functions on the primes with $|t_j(p)|\le d$. There are pairwise distinct primitive entire functions $F_1,\ldots,F_N\in\Sel$ of degree $d$ with Euler products \eqref{eq:unit} and the same functional equation such that
-\begin{equation}\label{eq:prescription}
- \sum_p\frac{\big|a_{F_j}(p)\overline{a_{F_l}(p)}-t_j(p)\overline{t_l(p)}\big|}{p}<\infty
- \qquad(1\le j,l\le N).
-\end{equation}
-If the $t_j$ are real, the $F_j$ have real coefficients.
-\end{theorem}
-
-\begin{proof}
-For $p\ge3$ let $z_{j,p}=t_j(p)(1-1/\log p)$, and let $z_{j,2}=j/(N+1)$. If $|z_{j,p}|\ge1$ we take $A^0_{j,p}=R_{z_{j,p}}$, and otherwise $A^0_{j,p}=P^1_{z_{j,p}}$. Let $A_{j,p}(T)=A^0_{j,p}(\epsilon_pT)$, which is $R_{\epsilon_pz_{j,p}}$ or $P^{\sigma_p}_{\epsilon_pz_{j,p}}$ with $\sigma_p=\epsilon_p^d$ by \eqref{eq:Psign}. We use complex coordinates with $Q_{j,p,c}=R_{\epsilon_pz_{j,p}+c}$ or $P^{\sigma_p}_{\epsilon_pz_{j,p}+c}$, respectively. These are defined for $|c|\le1/\log p$, since $|z_{j,p}|\le d(1-1/\log p)$. The linear coefficient of $A_{j,p}/Q_{j,p,c}$ is $c$, so $z_p=0$, and \eqref{eq:coefdiff} gives \eqref{eq:Qlip}. If $t_j$ is real-valued, then $A^0_{j,p}$ and $A_{j,p}$ have real coefficients and $Q_{j,p,\bar c}=\overline{Q_{j,p,c}}$.
-
-\Cref{thm:main} in the untwisted case gives primitive entire functions $F_j\in\Sel$ of degree $d$ with Euler products \eqref{eq:unit} and the functional equation \eqref{eq:twfe} for $\chi=\chi_0$, which is the same for all $j$. The coefficients $\epsilon_2j/(N+1)$ at $2$ distinguish them. For $p\ge3$ the common sign cancels, and
-\[
- a_{F_j}(p)\overline{a_{F_l}(p)}=t_j(p)\overline{t_l(p)}(1-1/\log p)^2+O(p^{-\theta}),
-\]
-so that the error in \eqref{eq:prescription} is summable by $\sum_p1/(p\log p)<\infty$.
-\end{proof}
-
-\begin{proof}[Proof of \Cref{thm:range}]
-With $y(p)=(a_{F_j}(p))_{j=1}^N$, the matrix on the left of \eqref{eq:range} divided by $\sum_{p\le x}1/p$ is a convex combination of the matrices $y(p)y(p)^*$, and each coordinate of $y(p)$ has modulus at most $d$. Taking the limit proves necessity.
-
-For sufficiency we choose one vector $y_n$ for each prime $p_n$. We give the Hermitian matrices the real inner product $\langle\mathbf A,\mathbf B\rangle=\operatorname{tr}(\mathbf A\mathbf B)$ and let $\mathbf E_0=0$. We choose $y_n$ in the closed polydisc $|y_j|\le d$ with $\langle\mathbf E_{n-1},y_ny_n^*-\mathbf M\rangle\le0$, and put $\mathbf E_n=\mathbf E_{n-1}+y_ny_n^*-\mathbf M$. Such a vector exists, since the minimum of the linear functional $\langle\mathbf E_{n-1},\cdot\rangle$ over the matrices $yy^*$ with $|y_j|\le d$ is also its minimum over $\mathcal C_{d,N}$, which contains $\mathbf M$. Squaring the norm gives $\norm{\mathbf E_n}^2\le\norm{\mathbf E_{n-1}}^2+O_{d,N}(1)$, so $\norm{\mathbf E_n}\ll\sqrt n$. Partial summation gives convergence of $\sum_n(\mathbf E_n-\mathbf E_{n-1})/p_n$, since $\sqrt n/p_n\to0$ and $\sum_n\sqrt n\,(1/p_n-1/p_{n+1})<\infty$ by a second partial summation and $p_n\ge n$. We apply \Cref{thm:prescription} with $t_j(p_n)=(y_n)_j$, and \eqref{eq:prescription} and \eqref{eq:mertens} give \eqref{eq:range}. The proof with real vectors is identical.
-\end{proof}
-
-\begin{example}\label{ex:osc}
-The normalized prime sums need not converge. Let $\mathfrak b_0=1$, let $\mathfrak b_n=\exp(\exp(2^{n^2}))$ and $\mathcal I_n=(\mathfrak b_{n-1},\mathfrak b_n]$ for $n\ge1$, and let $\mathcal O$ be the union of the $\mathcal I_n$ with $n$ odd. By \eqref{eq:mertens},
-\begin{equation}\label{eq:blocks}
- \Sigma_n:=\sum_{p\in\mathcal I_n}\frac1p\sim\log\log \mathfrak b_n,
- \qquad \sum_{p\le \mathfrak b_{n-1}}\frac1p=o(\Sigma_n).
-\end{equation}
-\Cref{thm:prescription} with $t_\pm=\pm d\,\1_{\mathcal O}$ gives primitive functions $F_\pm$ with real coefficients such that each of $\pair{F_+}{F_+}$, $\pair{F_-}{F_-}$ and $-\pair{F_+}{F_-}$ equals $d^2\Sigma_{\mathcal O}(x)+O(1)$, where $\Sigma_{\mathcal O}(x)=\sum_{p\le x,\,p\in\mathcal O}1/p$. By \eqref{eq:blocks}, $\Sigma_{\mathcal O}(\mathfrak b_n)/\log\log \mathfrak b_n$ tends to one along odd $n$ and to zero along even $n$. Since $\Sigma_{\mathcal O}$ is nondecreasing and bounded by $\sum_{p\le x}1/p$, all three sums tend to infinity and, after division by $\log\log x$, have lower limit $0$ and upper limit $d^2$. The construction in the proof of \Cref{thm:prescription} gives $|a_{F_+}(p)|^2=d^2\1_{\mathcal O}(p)+o(1)$. Since $\pi(\mathfrak b_{n-1})=o(\pi(\mathfrak b_n))$, the mean $\pi(x)^{-1}\sum_{p\le x}|a_{F_+}(p)|^2$ tends to $d^2$ along $x=\mathfrak b_n$ with $n$ odd and to $0$ along even $n$.
-\end{example}
-
-For $F,G$ satisfying \eqref{eq:unit}, with local parameters $\alpha_{p,j}$ and $\alpha'_{p,j}$, the \emph{formal Rankin--Selberg convolution} is
-\[
- L(s,F\times\overline G)
- =\prod_p\prod_{j,j'=1}^d
-     (1-\alpha_{p,j}\overline{\alpha'_{p,j'}}p^{-s})^{-1}
- \qquad(\Real s>1).
-\]
-
-\Needspace{7\baselineskip}
-\begin{corollary}\label{cor:boundary}
-For every integer $d\ge7$ there are distinct primitive entire functions $F,G\in\Sel$ of degree $d$ with Euler products \eqref{eq:unit} and the same functional equation such that
-\[
- \pair{F}{F}=\log\log x+O(1),\qquad
- \pair{G}{G}=\log\log x+O(1),
-\]
-and the line $\Real s=1$ is a natural boundary for meromorphic continuation of $L(s,F\times\overline G)$.
-\end{corollary}
-
-\begin{proof}
-Let $(y_n)$ be a sequence of rational numbers in which each rational occurs infinitely often. We apply \Cref{thm:prescription} with $N=2$, $t_1(p)=1$ and $t_2(p)=p^{-iy_n}$ for $p\in\mathcal I_n$, and let $F,G$ be the resulting functions. Since $|t_1(p)|=|t_2(p)|=1$, the two diagonal estimates follow from \eqref{eq:prescription} and \eqref{eq:mertens}.
-
-Taking real parts in the absolutely convergent logarithmic expansion for $\Real s>1$ gives
-\[
- \log |L(s,F\times\overline G)|
-    =\Real\sum_{n\ge1}\sum_{p\in\mathcal I_n}p^{-s+iy_n}+O(1).
-\]
-Indeed, the coefficient of $p^{-s}$ in the logarithm is $a_F(p)\overline{a_G(p)}$, which we may replace by $p^{iy_n}$ with bounded total error by \eqref{eq:prescription}, and since all local parameters have modulus one, the higher powers contribute at most $d^2\sum_p\sum_{l\ge2}p^{-l}/l<\infty$ in absolute value.
-
-Let $s_n=1+1/\log \mathfrak b_n+iy_n$. The primes in $\mathcal I_n$ contribute at least $e^{-1}\Sigma_n$ to the sum at $s_n$, since $p^{-1/\log \mathfrak b_n}\ge e^{-1}$ there. The preceding intervals contribute $o(\Sigma_n)$ in absolute value by \eqref{eq:blocks}. The remaining primes contribute
-\[
- \sum_{p>\mathfrak b_n}p^{-1-1/\log \mathfrak b_n}
- \le\sum_{l\ge1}e^{-l}\sum_{\mathfrak b_n^l<p\le \mathfrak b_n^{l+1}}\frac1p
- \ll 1,
-\]
-since each inner sum is $\log(1+1/l)+O(1)$ by \eqref{eq:mertens}, uniformly in $n$ and $l$. Thus $\log|L(s_n,F\times\overline G)|\ge(e^{-1}+o(1))\Sigma_n\to\infty$. For each rational $y$ the subsequence with $y_n=y$ tends to $1+iy$. A meromorphic continuation to a disc centred on the line would have poles at all such points in the disc, which contradicts the isolation of poles.
-\end{proof}
-
-\section{Non-polynomial Euler products}\label{sec:large}
-
-For each $j\ge1$ we list the primes in $[2^j,2^{j+1})$ in increasing order, starting with index one, and let $\mathcal S_0$ consist of the primes whose indices in their respective intervals are divisible by $j^{39}$. For $\alpha\ge0$ let
-\[
- M_{\alpha,j}=\sum_{\substack{2^j\le p<2^{j+1}\\p\in \mathcal S_0}}\frac{(\log p)^\alpha}{p}.
-\]
-
-\begin{lemma}\label{lem:sparse}
-For $\alpha=0,40$ we have
-\begin{equation}\label{eq:block}
- M_{\alpha,j}=\frac{(\log 2)^\alpha}{j^{39}}\big(1+O(j^{-2})\big)
-           \int_j^{j+1} v^{\alpha-1}\dd v .
-\end{equation}
-In particular, with $W(x)=(\log 2)^{39}\log x+\frac{39}{2}(\log 2)^{40}\log\log x$,
-\begin{equation}\label{eq:momentS}
- \sum_{\substack{p\le x\\p\in \mathcal S_0}}\frac{(\log p)^{40}}{p}=W(x)+O(1).
-\end{equation}
-\end{lemma}
-
-\begin{proof}
-Put $A=2^j$ and $w(t)=(\log t)^\alpha/t$. On every initial subinterval of $[A,2A)$ the number of selected primes differs from $j^{-39}$ times the number of primes by at most one. Partial summation gives
-\[
- M_{\alpha,j}=j^{-39}\sum_{A\le p<2A}w(p)+O(j^\alpha/A)
- =j^{-39}\int_A^{2A}\frac{w(t)}{\log t}\dd t+O(j^\alpha A^{-1/4}),
-\]
-where the second equality follows from the second assertion of \Cref{lem:characters} with $\eps=1/4$. Substituting $t=2^v$ gives \eqref{eq:block}. For $\alpha=40$ we obtain
-\[
- M_{40,j}=(\log 2)^{40}
- \frac{(j+1)^{40}-j^{40}}{40j^{39}}\big(1+O(j^{-2})\big)
- =(\log 2)^{40}\left(1+\frac{39}{2j}+O(j^{-2})\right).
-\]
-There are $(\log x)/\log 2+O(1)$ complete intervals below $x$, and the last incomplete one contributes $O(1)$. Summation proves \eqref{eq:momentS}.
-\end{proof}
-
-\begin{proof}[Proof of \Cref{thm:large}]
-Let $\eta_0$ be the exponent in \eqref{eq:localcoef} and fix $P_0\ge3$ such that $2(\log p)^{20}\le p^{\eta_0}$ for $p\ge P_0$. For a real function $\alpha$ on the primes, supported on $\mathcal S_0\cap[P_0,\infty)$, with $|\alpha(p)|\le(\log p)^{20}$, we use complex coordinates with
-\[
- A_p(T)=(1+\epsilon_p\alpha(p)T)^{-1},\qquad
- A^0_p(T)=(1+\alpha(p)T)^{-1},\qquad
- Q_{p,c}(T)=(1+(\epsilon_p\alpha(p)+c)T)^{-1}.
-\]
-For $l\ge1$ the coefficients of $T^l$ in $A^0_p$, $A_p$, $Q_{p,c}$ and their logarithms are bounded by $(2(\log p)^{20})^l\le\min\{(1+\log p)^{21l},p^{\eta_0l}\}$ where $\alpha(p)\ne0$, and by $1$ elsewhere, since $|c|\le1/\log p<1$ for $p\in\Primes$. The reciprocals $1+\epsilon_p\alpha(p)T$, $1+\alpha(p)T$ and $1+(\epsilon_p\alpha(p)+c)T$ have coefficients at most $2(\log p)^{20}$. The quotient $A_p/Q_{p,c}=1+cT/(1+\epsilon_p\alpha(p)T)$ has linear coefficient $c$ and coefficients $c(-\epsilon_p\alpha(p))^{l-1}$ in degree $l\ge2$, so \eqref{eq:localcoef} and \eqref{eq:Qlip} hold with a constant $C_0$ independent of $\alpha$. The data are real.
-
-For $F_\pm$ we take $\alpha_\pm(p)=\pm(\log p)^{20}$ on $\mathcal S_0\cap[P_0,\infty)$. \Cref{thm:main} in the untwisted case gives primitive entire functions $F_\pm\in\Sel$ of degree $d$ with real coefficients and the same functional equation, with Euler products $\prod_p(1+a_{F_\pm}(p)p^{-s})$, where $a_{F_\pm}(p)=\epsilon_p\alpha_\pm(p)+c_{\pm,p}$ and $c_{\pm,p}=0$ for $p<Y$. For $p\in\mathcal S_0$, $p\ge P_0$, the summands in $\pair{F_+}{F_+}$, $\pair{F_-}{F_-}$ and $-\pair{F_+}{F_-}$ are $(\log p)^{40}/p+O((\log p)^{20}p^{-1-\theta})$, and for the other primes $p\ge P_0$ they are $O(p^{-1-2\theta})$. Hence \Cref{lem:sparse} gives the first assertion.
-
-For a finite set $\Lambda\subset\R$ and $\lambda\in\Lambda$ we take $\alpha_\lambda(p)=\lambda j^{39/2}$ for $p\in\mathcal S_0\cap[2^j,2^{j+1})$ with $p\ge P_0$ and $|\lambda|j^{39/2}\le(\log p)^{20}$, and $\alpha_\lambda(p)=0$ otherwise. For each $\lambda$ the inequality holds for all large $j$. By \eqref{eq:block} with $\alpha=0$,
-\[
- j^{39} M_{0,j}=\log\frac{j+1}{j}+O(j^{-3}).
-\]
-For $\lambda,\mu\in\Lambda$ the contribution of $\mathcal S_0\cap[2^j,2^{j+1})$ to $\pair{F_\lambda}{F_\mu}$ is $\lambda\mu$ times this expression up to $O(j^{20}2^{-j\theta})$, for all large $j$. The logarithms telescope to $\log\log x+O(1)$, the errors are summable, the last incomplete interval contributes $O(1)$, and the primes off $\mathcal S_0$ contribute $O(1)$. In particular $\sum_{p\le x}|a_{F_\lambda}(p)-a_{F_\mu}(p)|^2/p=(\lambda-\mu)^2\log\log x+O(1)$, so the $F_\lambda$ are pairwise distinct.
-
-Finally, each of these functions has positive degree, so $a(p)\ne0$ for some $p$, and then the Euler factor $1+a(p)p^{-s}$ is not the reciprocal of a polynomial in $p^{-s}$. Thus none of these functions has a polynomial Euler product. The prime coefficients of $F_\pm$, and of $F_\lambda$ for $\lambda\ne0$, are unbounded.
-\end{proof}
-
-\section{Dirichlet twists}\label{sec:twisted}
-
-We deduce \Cref{thm:twists} from \Cref{thm:main} in the twisted case, with the polynomials $P^*_z$ of \eqref{eq:twpoly}.
-
-\begin{theorem}\label{thm:twisted-prescription}
-Let $d\ge23$ and let $t_1,\ldots,t_m$ be complex functions on the primes, with $|t_j(p)|\le3/2$. For all sufficiently large integers $L$ there are common signs $\epsilon_p\in\{-1,1\}$ and functions
-\[
- F_j(s)=\sum_{n\ge1}a_j(n)n^{-s}=\prod_p P_{a_j(p)}^*(p^{-s})^{-1}
-\]
-such that $|a_j(p)|<2$ and
-\begin{equation}\label{eq:twtraces}
- a_j(p)=\epsilon_p t_j(p)+O\big(p^{-\theta}(\log p)^{-3}\big)
-\end{equation}
-and the error vanishes for $p<L$. Real data give real coefficients. For every $\chi\in\Ch$ the function $F_{j,\chi}$ is primitive in $\Sel$ and satisfies \eqref{eq:twfe}, and the completed twist and its dual are entire of finite order and bounded in vertical strips.
-\end{theorem}
-
-\begin{proof}
-We apply \Cref{thm:main} in the twisted case with one system with complex coordinates for each $j$, namely $A^0_p=P^*_{t_j(p)}$, $A_p=P^*_{\epsilon_pt_j(p)}$ and $Q_{p,c}=P^*_{\epsilon_pt_j(p)+c}$, which is defined since $|t_j(p)|\le3/2$. By \eqref{eq:Psign}, $A_p$ and $A^0_p(\epsilon_pT)$ coincide when $d$ is even and agree through degree $d-3$ when $d$ is odd. The linear coefficient of $A_p/Q_{p,c}$ is $c$, \eqref{eq:coefdiff} gives \eqref{eq:localcoef} and \eqref{eq:Qlip}, and $P^*_{\bar z}=\overline{P^*_z}$.
-\end{proof}
-
-\subsection{The local representations}\label{sec:localrep}
-
-Suppress the subscript $j$ on $F_j$. By \Cref{sec:main} we can write $P_{a(p)}^*(T)=\prod_{l=1}^d(1-\alpha_{p,l}T)$ with distinct $\alpha_{p,l}$ of modulus one. Take the normalized induction of the unramified characters taking the values $\alpha_{p,l}$ at $p$. At infinity induce from the unitary discrete series of $\GL_2(\R)$ of weights $k_1,\ldots,k_g$, with one further block $\operatorname{sgn}^g$ if $\delta=1$. These normalized inductions are tempered, irreducible and generic. For irreducibility see Lapid and M\'inguez~\cite[Corollary~6.4]{LM} at the finite places and Badulescu and Renard~\cite[Theorem~8.2]{BR} at infinity. The latter result also gives genericity there, and at a finite place the open Bruhat cell gives the Whittaker functional.
-
-Their restricted tensor product $\Pi$ has trivial central character. Indeed, $\prod_l\alpha_{p,l}=1$ and the real discrete series have central characters $\operatorname{sgn}^{k_j}$. The infinitesimal character consists of the distinct numbers $\pm\mu_j$ together with $0$ in odd degree. They belong to $(d-1)/2+\mathbb Z$, giving regular algebraicity. The archimedean constituents are self-dual. For real $a(p)$ the finite parameter sets are invariant under inversion as well.
-
-We check that \eqref{eq:twdata} gives the standard local factors of $\Pi\otimes\chi$. We use the normalizations of Humphries~\cite[Sections~2.1, 2.2 and 2.4]{Hum}, with Fourier kernel $e^{-2\pi ixy}$ over $\R$. Twisting by the sign character preserves each two-dimensional block at infinity. The one-dimensional block, when present, becomes $\operatorname{sgn}^{e_\chi}$. This gives $G_\chi$ and the power of $i$ in $w_\chi$. At $p\nmid q_\chi$ the factor is $1/P_{a(p)}^*(\chi(p)p^{-s})$.
-
-Write $\chi=\prod_{p\mid q_\chi}\chi_{(p)}$ with $\chi_{(p)}$ primitive modulo $p^{\mathfrak f_p}$, $p^{\mathfrak f_p}\parallel q_\chi$. The local id\`ele class character $\chi_p$ restricts to $\bar\chi_{(p)}$ on the units, and $\chi_p(p)=\prod_{r\mid q_\chi,\,r\ne p}\chi_{(r)}(p)$ by triviality on $\mathbb Q^\times$. For any unramified character $\alpha$, the twist $\alpha\chi_p$ has local factor one, conductor exponent $\mathfrak f_p$ and root number $(\alpha(p)\chi_p(p))^{\mathfrak f_p}p^{-\mathfrak f_p/2}\mathfrak g(\chi_{(p)})$. Indeed, the Fourier transform of $\1_{\mathbb Z_p^\times}\chi_{(p)}$ is supported on $p^{-\mathfrak f_p}\mathbb Z_p^\times$ and there takes the value $p^{-\mathfrak f_p}\bar\chi_{(p)}(u)\mathfrak g(\chi_{(p)})$ at $p^{-\mathfrak f_p}u$. Substitution in the one-dimensional local functional equation gives the formula. On multiplying, the $\alpha_{p,l}$ cancel and the Chinese remainder theorem gives
-\[
- \prod_{p\mid q_\chi}\chi_p(p)^{\mathfrak f_p}\mathfrak g(\chi_{(p)})
-   =\prod_{p\mid q_\chi}\chi_{(p)}(q_\chi/p^{\mathfrak f_p})\mathfrak g(\chi_{(p)})
-   =\mathfrak g(\chi).
-\]
-Thus the total epsilon factor is $w_\chi q_\chi^{d(1/2-s)}$. Also $w_{\bar\chi}=\bar w_\chi$ by $\mathfrak g(\bar\chi)=\chi(-1)\overline{\mathfrak g(\chi)}$ and $\sum_j k_j+\delta e_\chi\equiv d\mathfrak p_\chi\bmod 2$.
-
-A further twist by $|\cdot|^{iu}$ replaces $s$ by $s+iu$ and shifts the dual in the opposite direction.
-
-\subsection{Prime sums}
-
-By \Cref{thm:twisted-prescription} the errors at the primes are absolutely summable with weight $1/p$. The common signs cancel, giving
-\begin{equation}\label{eq:twpair}
- \pair{F_{j,\chi}}{F_{j',\nu}}
-    =\sum_{p\le x}\frac{t_j(p)\overline{t_{j'}(p)}\chi(p)\bar\nu(p)}p+O(1).
-\end{equation}
-
-\begin{proof}[Proof of \Cref{thm:twists}]
-Apply \Cref{thm:twisted-prescription} with $t_\pm(p)=\pm1/2$. For every $\chi$ and every sufficiently large prime $p\nmid q_\chi$ the twisted coefficients $\chi(p)a_\pm(p)$ differ, since $a_\pm(p)=\pm\epsilon_p/2+O(p^{-\theta})$, so $F_{+,\chi}\ne F_{-,\chi}$. Equation~\eqref{eq:twpair} gives the asserted matrix by Mertens' formula. By \Cref{lem:aut}, the diagonal coefficient $1/4$ shows that $\Pi_\pm$ is not nearly equivalent to an automorphic representation.
-\end{proof}
-
-\subsection{Orthogonality within a family of twists}
-
-\begin{corollary}\label{cor:allboundary}
-For each $d\ge23$ there is a self-dual $\Pi$ with the local properties in \Cref{thm:twists} such that each $F_\chi$ is entire and primitive in $\Sel$, its completion and the dual completion have the analytic properties stated there, and for all $\chi,\nu\in\Ch$ and $u,v\in\R$,
-\begin{equation}\label{eq:allortho}
- \pair{F_\chi(\cdot+iu)}{F_\nu(\cdot+iv)}
-   =\1_{\{\chi=\nu,\ u=v\}}\log\log x+O_{\chi,\nu,u,v}(1).
-\end{equation}
-For every such pair the formal convolution with the dual has $\Real s=1$ as a natural boundary for meromorphic continuation. In particular $\Pi$ is not nearly equivalent to an automorphic representation.
-\end{corollary}
-
-\begin{proof}
-We choose a set $\mathcal S$ of primes for which $\sum_{p\in\mathcal S}1/p<\infty$ but $\sum_{p\in\mathcal S}(\log p)/p=\infty$, in a way that persists at every rational height. For $j\ge4$ put
-\[
- y_j=2\pi j!,\qquad \mathfrak q_j=\max\{k!:k!\le\sqrt j\},\qquad
- \mathcal S_j=\{p:y_j\le\log p\le y_j+j^{-1/2},\ p\equiv1\bmod \mathfrak q_j\}.
-\]
-By character orthogonality and the prime estimate of \Cref{lem:characters},
-\begin{equation}\label{eq:factorials}
- \sum_{p\in\mathcal S_j}\frac{\log p}{p}\sim\frac1{\sqrt j\,\varphi(\mathfrak q_j)},\qquad
- \sum_{p\in\mathcal S_j}\frac1p\sim\frac1{y_j\sqrt j\,\varphi(\mathfrak q_j)} .
-\end{equation}
-In the first sum partial summation gives the integral of $\dd x/(\varphi(\mathfrak q_j)x)$ with error $O(e^{-0.49y_j}(1+y_j)^4)$. The second estimate follows since $\log p\sim y_j$ uniformly. As $\mathfrak q_j\le\sqrt j$, the first series over $j$ diverges and the second converges.
-
-Take $\mathcal S=\bigcup_j\mathcal S_j$ and $t(p)=(1+\1_{\mathcal S}(p)/2)^{1/2}$. In \eqref{eq:allortho} we may replace $|a(p)|^2$ by one at bounded cost by \eqref{eq:twtraces} and \eqref{eq:factorials}. Partial summation with \Cref{lem:characters} gives the assertion for nonprincipal $\chi\bar\nu$. For the principal character and $u\ne v$ use the boundedness of $\int_2^x t^{-1-i(u-v)}\dd t/\log t$.
-
-Let $\chi_1=\chi\bar\nu$, modulo the least common multiple of the conductors. The convolution at $u=v=0$, omitting primes dividing $q_\chi q_\nu$, satisfies
-\begin{equation}\label{eq:ratiolog}
- \log\frac{\mathcal R_{\chi,\nu}(s)}{L(s,\chi_1)}
-    =\tfrac12\sum_{p\in\mathcal S}\chi_1(p)p^{-s}+\Upsilon(s)\qquad(\Real s>1).
-\end{equation}
-Here $\Upsilon$ is holomorphic on $\Real s>1-\theta$ by \eqref{eq:twtraces} and absolute convergence of the terms of exponent at least two. The right side is continuous up to $\Real s=1$.
-
-Fix $r\in\mathbb Q$. For all sufficiently large $j$ the integer $\mathfrak q_j$ is a multiple of $q_\chi q_\nu$ and $rj!$ is integral. Hence on $\mathcal S_j$ we have $\chi_1(p)=1$ and $p^{-ir}=1+O_r(j^{-1/2})$. By \eqref{eq:factorials} the real part of the derivative in \eqref{eq:ratiolog} tends to $-\infty$ along $s=\sigma+ir$, $\sigma\downarrow1$. A meromorphic continuation of the convolution would give one for the quotient, whose limit is finite and nonzero. Its logarithmic derivative would then be bounded there. The rational heights are dense, and translating by $i(u-v)$ or changing finitely many local factors preserves the natural boundary. The last assertion follows from \Cref{lem:aut}.
-\end{proof}
 
 \section{Absolute convergence of the twists}\label{sec:absolute}
 
