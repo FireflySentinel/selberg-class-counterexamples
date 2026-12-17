@@ -71,7 +71,7 @@
 \DeclareMathOperator{\Imag}{Im}
 
 \hypersetup{pdftitle={The Riemann hypothesis, the orthogonality conjectures and the degree conjecture fail in the Selberg class},
-  pdfauthor={Qiyuan (Alex) Gu},
+  pdfauthor={Qiyuan (Alex) Gu and Jonas Iskander},
   pdfsubject={Prime coefficients of Dirichlet series in the Selberg class}}
 \title{The Riemann hypothesis, the orthogonality conjectures\\and the degree conjecture fail in the Selberg class}
 \author{Qiyuan (Alex) Gu\thanks{University of Chicago, Chicago, IL, USA.\@ Email: \texttt{phoenix1203@uchicago.edu}.}
@@ -82,7 +82,7 @@
 \maketitle
 
 \begin{abstract}
-The Riemann hypothesis for the Selberg class asserts that the zeros of every function in the class in the strip $0<\Real s<1$ lie on the line $\Real s=1/2$. Selberg conjectured in 1989 that for primitive functions $F,G$ in his class the sum of $a_F(p)\overline{a_G(p)}/p$ over primes $p\le x$ is $\log\log x+O(1)$ if $F=G$ and is bounded otherwise. We disprove these three assertions in every degree $d\ge7$, with Euler factors that are reciprocals of polynomials of degree $d$ with distinct roots on the unit circle. Our functions have infinitely many zeros with real part greater than $1-2/d$, and we determine the matrices of leading coefficients of the prime sums that occur. In particular the Selberg class contains primitive functions of every degree $d\ge7$ that do not come from automorphic representations. For $d\ge23$ we construct everywhere tempered representations of $\mathrm{GL}_d(\mathbb A_{\mathbb Q})$ that are not nearly equivalent to any automorphic representation, although every primitive Dirichlet twist of their $L$-function is primitive in the Selberg class and satisfies the standard functional equation. This disproves a conjecture of Piatetski-Shapiro on converse theorems with twists by characters. The Riemann hypothesis and both orthogonality conjectures fail for each of these twists. A second construction gives primitive functions of every real degree $d>3$ with prescribed zeros and bounded diagonal sums, contrary to the degree conjecture, and a function of degree $43$ with two different factorizations into primitive functions.
+The Riemann hypothesis for the Selberg class asserts that the zeros of every function in the class in the strip $0<\Real s<1$ lie on the line $\Real s=1/2$. Selberg conjectured in 1989 that for primitive functions $F,G$ in his class the sum of $a_F(p)\overline{a_G(p)}/p$ over primes $p\le x$ is $\log\log x+O(1)$ if $F=G$ and is bounded otherwise. We disprove these three assertions in every degree $d\ge7$, with Euler factors that are reciprocals of polynomials of degree $d$ with distinct roots on the unit circle. Our functions have infinitely many zeros with real part greater than $1-2/d$ and violate the Lindelöf hypothesis and the analogue of the density hypothesis, and we determine the matrices of leading coefficients of the prime sums that occur. In particular the Selberg class contains primitive functions of every degree $d\ge7$ that do not come from automorphic representations. For $d\ge23$ we construct everywhere tempered representations of $\mathrm{GL}_d(\mathbb A_{\mathbb Q})$ that are not nearly equivalent to any automorphic representation, although every primitive Dirichlet twist of their $L$-function is primitive in the Selberg class and satisfies the standard functional equation. This disproves a conjecture of Piatetski-Shapiro on converse theorems with twists by characters. The Riemann hypothesis and both orthogonality conjectures fail for each of these twists. In degrees $5$ and $9$ we construct functions that satisfy the Riemann hypothesis, with all zeros simple, but do not come from automorphic representations; in degree $9$ the same holds for all primitive Dirichlet twists, which disproves the conjecture of Piatetski-Shapiro also in degree $9$, with the Riemann hypothesis for every twist. A second construction gives primitive functions of every real degree $d>3$ with prescribed zeros and bounded diagonal sums, contrary to the degree conjecture, primitive functions without zeros on the critical line, and a function of degree $43$ with two different factorizations into primitive functions. Coupling two such functions, we obtain functions with real zeros arbitrarily close to $1$ in terms of the conductor, and functions vanishing at $s=1$, for which the prime number theorem fails.
 \end{abstract}
 
 \section{Introduction}
@@ -111,14 +111,11 @@ For every $F\in\Sel$ with $F\ne1$ there is a positive integer $n_F$ such that
 \end{enumerate}
 \end{conjecture}
 
-Every nonconstant member of $\Sel$ is a product of primitive functions~\cite[Corollary~3.3]{CG}. If $F=\prod_i P_i^{e_i}$ with distinct primitive $P_i$, then $a_F(p)=\sum_i e_i a_{P_i}(p)$, so the two conjectures would give $n_F=\sum_i e_i^2$ and would recover each $e_i$ from $\pair{F}{P_i}$. In particular they would imply unique factorization in $\Sel$~\cite[Proposition~4.4]{CG}. Murty~\cite[Theorem~3.1]{Mur} deduced Artin's holomorphy conjecture from the orthogonality relations, and Bombieri and Hejhal~\cite[Section~3]{BH} use a quantitative form of orthogonality in their study of the zeros of linear combinations of Euler products. Two related conditions appear in the literature. Kaczorowski and Perelli~\cite[p.~257]{KP03} formulated the \emph{normality conjecture}: if $F\in\Sel$ has degree $d_F>0$, then
+Every nonconstant member of $\Sel$ is a product of primitive functions~\cite[Corollary~3.3]{CG}. If $F=\prod_i P_i^{e_i}$ with distinct primitive $P_i$, then $a_F(p)=\sum_i e_i a_{P_i}(p)$, so the two conjectures would give $n_F=\sum_i e_i^2$ and would recover each $e_i$ from $\pair{F}{P_i}$. In particular they would imply unique factorization in $\Sel$~\cite[Proposition~4.4]{CG}. Murty~\cite[Theorem~3.1]{Mur} deduced Artin's holomorphy conjecture from the orthogonality relations, and Bombieri and Hejhal~\cite[Section~3]{BH} use a quantitative form of orthogonality in their study of the zeros of linear combinations of Euler products. Kaczorowski and Perelli~\cite[p.~257]{KP03} formulated the \emph{normality conjecture}: if $F\in\Sel$ has degree $d_F>0$, then
 \[
  \sum_{p\le x}\frac{|a_F(p)|^2}p=n_F\log\log x+o(\log\log x)
 \]
-with a constant $n_F>0$, and $n_F\le1$ if $F$ is primitive. They showed that it implies the nonvanishing of every $F\in\Sel$ on the line $\Real s=1$. Steuding~\cite[Section~2.2]{Ste07} studied a class $\tilde\Sel$ of Dirichlet series with polynomial Euler products under the prime mean-square condition
-\[
- \lim_{x\to\infty}\frac1{\pi(x)}\sum_{p\le x}|a(p)|^2=\kappa_0>0 .
-\]
+with a constant $n_F>0$, and $n_F\le1$ if $F$ is primitive. They showed that it implies the nonvanishing of every $F\in\Sel$ on the line $\Real s=1$.
 
 In degree one both conjectures follow from the classification of Kaczorowski and Perelli~\cite[Theorem~3 and its corollary]{KP99}. For the standard $L$-functions of unitary cuspidal automorphic representations of $\GL_m$ over $\mathbb Q$, Rudnick and Sarnak observed that the Rankin--Selberg theory of Jacquet, Piatetski-Shapiro and Shalika gives the diagonal relation, under a hypothesis on prime powers which they proved for $m\le3$~\cite[Section~1 and Proposition~2.4]{RS}. Liu, Wang and Ye~\cite[Corollary~1.5]{LWY} proved the orthogonality relations for unitary cuspidal representations of $\GL_m$ and $\GL_{m'}$, at least one of them self-contragredient, unconditionally when $m,m'\le4$ and under the hypothesis of Rudnick and Sarnak otherwise. Here distinct primitive functions correspond to inequivalent cuspidal representations.
 
@@ -167,7 +164,7 @@ By \Cref{lem:aut}, the diagonal coefficient $1/2$ in \Cref{thm:pair} rules out t
 For every integer $d\ge7$ there is a primitive entire function $G\in\Sel$ of degree $d$ with Euler product \eqref{eq:unit} such that no automorphic representation of $\GL_n(\mathbb A_{\mathbb Q})$, $n\ge1$, has the local parameters of $G$ as its Satake parameters at almost all primes. In particular, no change of finitely many Euler factors makes $G$ an automorphic $L$-function.
 \end{corollary}
 
-This contradicts the expectation described in~\cite[Introduction]{KP11}. With $N=1$, \Cref{thm:range} gives primitive functions of degree $d$ with $n_F=0$ and with $n_F=d^2>1$. In \Cref{ex:osc} we construct a primitive function $F$ for which $\pair{F}{F}/\log\log x$ has lower limit $0$ and upper limit $d^2$, and for which $\pi(x)^{-1}\sum_{p\le x}|a_F(p)|^2$ has no limit. Hence the normality conjecture fails in every degree $d\ge7$, and Steuding's prime mean-square condition is not a consequence of the axioms of $\Sel$, even for primitive functions with a polynomial Euler product.
+This contradicts the expectation described in~\cite[Introduction]{KP11}. With $N=1$, \Cref{thm:range} gives primitive functions of degree $d$ with $n_F=0$ and with $n_F=d^2>1$, so the normality conjecture fails in every degree $d\ge7$.
 
 We next consider linear Euler factors $1+a(p)p^{-s}$. They give counterexamples to the expectation that every function in $\Sel$ has a polynomial Euler product.
 
@@ -180,7 +177,7 @@ Let $d\ge7$, and let $W(x)\sim(\log2)^{39}\log x$ be the function of \Cref{lem:s
 None of these functions has a polynomial Euler product, and the prime coefficients of $F_+$ and $F_-$ are unbounded.
 \end{theorem}
 
-The diagonal sums of $F_\pm$ grow like $\log x$, contrary to the normality conjecture, and the examples $F_\pm$ also disprove the conjectural bound $|a_F(p)|\ll_F1$ discussed in~\cite[Section~2.2]{PS}.
+The diagonal sums of $F_\pm$ grow like $\log x$, contrary to the normality conjecture.
 
 For automorphic $L$-functions the orthogonality relations come from the analytic properties of Rankin--Selberg convolutions, which are not part of the axioms of $\Sel$. Do the functional equations of all primitive Dirichlet twists imply Selberg's orthogonality relations? Here the twist of $F(s)=\sum_n a(n)n^{-s}$ by a primitive Dirichlet character $\chi$, including the trivial character $\chi_0$ of conductor one, is $F_\chi(s)=\sum_n a(n)\chi(n)n^{-s}$, and we require the conductor, the gamma factors and the root number of each twist to be those of a single system of local representations. These are the twists by $\GL_1$ in the converse theorem of Cogdell and Piatetski-Shapiro~\cite[Theorem~1]{CPS}, which uses twists up to $\GL_{d-2}$.
 
@@ -207,11 +204,53 @@ Our functions also violate the Riemann hypothesis for $\Sel$. Let $\tau=1/(100d(
 Let $F$ be one of the functions in \Cref{thm:pair,thm:range,thm:large}, or a twist $F_{\pm,\chi}$ in \Cref{thm:twists}. For every $b<1-1/d-\tau$, $F$ has infinitely many zeros with $b<\Real s<1$.
 \end{theorem}
 
+Let $N_F(\sigma,T)$ be the number of zeros of $F$ with $\Real s\ge\sigma$ and $|\Imag s|\le T$, counted with multiplicity. For the Riemann zeta function the density hypothesis asserts $N(\sigma,T)\ll_\eps T^{2(1-\sigma)+\eps}$ for $\sigma\ge1/2$.
+
+\begin{theorem}\label{thm:density}
+Let $F$ be as in \Cref{thm:zeros}, $1/2\le b<1-1/d-\tau$ and $\eps>0$. Then $N_F(b,2T)-N_F(b,T)\gg_{F,b,\eps}T^{1-d\tau-\eps}\log T$ for all large $T$. In particular the analogue of the density hypothesis fails for $F$ at $\sigma=1-2/d$.
+\end{theorem}
+
 For the functions with linear Euler factors in \Cref{thm:large} the diagonal sums are large, and this gives many more zeros.
 
 \begin{theorem}\label{thm:manyzeros}
 Let $F$ be $F_+$ or $F_-$ in \Cref{thm:large}. For all sufficiently large $T$, the interval $(T,2T)$ contains $\gg_F T$ distinct ordinates of zeros of $F$ with $1/2<\Real s<1$.
 \end{theorem}
+
+The zeros near the line $\Real s=1$ are not restricted either. For Dirichlet $L$-functions a real zero close to $1$ in terms of the conductor would be a Landau--Siegel zero, and such zeros are excluded by the generalized Riemann hypothesis~\cite{Alp}. In $\Sel$ they occur with fixed degree and gamma factors.
+
+\begin{theorem}\label{thm:siegel}
+Let $d\ge40$ be real. For all sufficiently large $Q$, depending only on $d$, and every $0<a\le1/100$ there is an entire function $F\in\Sel$ of degree $2d$ with real coefficients, Euler factors $\prod_{j=1}^3(1-\alpha_{p,j}p^{-s})^{-1}$ with $|\alpha_{p,j}|\le1$, and functional equation
+\[
+ \Lambda(s)=Q^{2s}\Gamma(ds/2)\Gamma(ds/2+d/4)F(s)=\Lambda(1-s),
+\]
+which has a simple zero at $1-a$ and no other zeros in the half-plane $\Real s>19/20$.
+\end{theorem}
+
+Since $Q_F=Q^2$ in \eqref{eq:fe}, taking $a=1/\log^2Q$ gives, for every $c>0$, functions $F\in\Sel$ of degree $2d$ with the same gamma factors and a real zero in $(1-c/\log Q_F,1)$.
+
+Kaczorowski and Perelli~\cite[pp.~255--256]{KP03} note that the prime number theorem is expected in the form $\sum_{n\le x}\Lambda_F(n)=m_Fx+o(x)$ for every $F\in\Sel$, where $-F'/F(s)=\sum_n\Lambda_F(n)n^{-s}$ and $m_F$ is the order of the pole of $F$ at $1$, and they prove that this is equivalent to $F(1+it)\ne0$ for all real $t$~\cite[Theorem~1]{KP03}.
+
+\begin{theorem}\label{thm:one}
+Let $d\ge40$ be real. There is an entire function $F\in\Sel$ of degree $2d$ with real coefficients and $F(1)=0$, whose only zero in the half-plane $\Real s>19/20$ is the simple zero at $1$. Moreover $\sum_{n\le x}\Lambda_F(n)=-x+o(x)$.
+\end{theorem}
+
+In particular the nonvanishing on the line $\Real s=1$ and the prime number theorem fail in $\Sel$.
+
+The Riemann hypothesis does not force automorphy. Write $\Gamma_{\R}(s)=\pi^{-s/2}\Gamma(s/2)$ and $\Gamma_{\C}(s)=2(2\pi)^{-s}\Gamma(s)$, let $\Ch$ be the set of primitive Dirichlet characters, including $\chi_0$, and for $\chi\in\Ch$ of conductor $q_\chi$ with $\chi(-1)=(-1)^{\mathfrak p_\chi}$, $\mathfrak p_\chi\in\{0,1\}$, let $W_\chi=\mathfrak g(\chi)/(i^{\mathfrak p_\chi}\sqrt{q_\chi})$ be its root number, where $\mathfrak g(\chi)$ is the Gauss sum.
+
+\begin{theorem}\label{thm:rh}
+Let $d=5$ and $\Xs=\{\chi_0\}$, or $d=9$ and $\Xs=\Ch$, and put $m=(d-1)/2$. For every sufficiently large odd integer $M$ there is an entire function $F\in\Sel$ of degree $d$ with real coefficients and Euler product \eqref{eq:unit} with the following properties. For every $\chi\in\Xs$ the twist $F_\chi$ is an entire function in $\Sel$, and its completion
+\[
+ \Lambda_\chi(s)=q_\chi^{ds/2}\Gamma_{\R}(s+\mathfrak p_\chi)\prod_{j=1}^m\Gamma_{\C}(s+jM)\,F_\chi(s)
+\]
+is entire, bounded in vertical strips of finite width and satisfies $\Lambda_\chi(s)=W_\chi^d\Lambda_{\bar\chi}(1-s)$. All zeros of $\Lambda_\chi$ are simple and lie on the line $\Real s=1/2$. No automorphic representation of $\GL_n(\mathbb A_{\mathbb Q})$, $n\ge1$, has the local parameters of $F$ as its Satake parameters at almost all primes.
+\end{theorem}
+
+For $d=9$ every primitive Dirichlet twist satisfies the Riemann hypothesis, and we obtain a counterexample to the conjecture of Piatetski-Shapiro in lower degree than in \Cref{cor:ps}.
+
+\begin{corollary}\label{cor:ps9}
+There is an irreducible admissible representation of $\GL_9(\mathbb A_{\mathbb Q})$ that satisfies the hypotheses of the conjecture of Piatetski-Shapiro and is not quasi-automorphic, and whose twists by all characters of $\mathbb Q^\times\backslash\mathbb A^\times$ of modulus one satisfy the Riemann hypothesis.
+\end{corollary}
 
 Two further conjectures concern the structure of $\Sel$. The degree conjecture asserts that every degree is an integer, and \Cref{conj:diag,conj:mixed} would imply unique factorization into primitive functions~\cite[Proposition~4.4]{CG}. A second construction, in which the degree is an arbitrary real number, disproves both.
 
@@ -219,7 +258,19 @@ Two further conjectures concern the structure of $\Sel$. The degree conjecture a
 Let $d>3$ be real. Let $z_1,\ldots,z_k$ be points of the strip $0<\Real s<1$, forming a set invariant under $s\mapsto\bar s$ and $s\mapsto1-s$, and let $m_1,\ldots,m_k\ge0$ be integers that are equal at points of the same orbit, with $m_j$ even if $z_j=1/2$. There is a primitive entire function $F\in\Sel$ of degree $d$, with real completely multiplicative coefficients, which vanishes to order exactly $m_j$ at $z_j$ for every $j$.
 \end{theorem}
 
-In particular $\Sel$ contains primitive functions of every real degree $d>3$, and the Riemann hypothesis fails for primitive functions in each such degree. The prime coefficients of these functions satisfy $\sum_p|a_F(p)|/p<\infty$, so $\pair FF$ is bounded, and \Cref{conj:diag} and part~(i) of \Cref{conj:mixed} fail in every real degree $d>3$.
+In particular $\Sel$ contains primitive functions of every real degree $d>3$, and the Riemann hypothesis fails for primitive functions in each such degree. The prime coefficients of these functions satisfy $\sum_p|a_F(p)|/p<\infty$, so $\pair FF$ is bounded, and \Cref{conj:diag} and part~(i) of \Cref{conj:mixed} fail in every real degree $d>3$. Prescribing double zeros at $2/5$ and $3/5$ gives a primitive function with multiple zeros, and prescribing the same zero in two different degrees gives distinct primitive functions with a common zero.
+
+The Lindelöf hypothesis for $\Sel$ asserts that $F(1/2+it)\ll_{F,\eps}(2+|t|)^\eps$ for every $F\in\Sel$. For entire $F$ it follows from the Riemann hypothesis for $F$ by the argument of~\cite[\S14.2]{Tit}; compare \Cref{lem:lindelof} below.
+
+\begin{corollary}\label{cor:lindelof}
+The Lindelöf hypothesis fails for every function in \Cref{thm:pair,thm:range,thm:large,thm:degree} and for every twist $F_{\pm,\chi}$ in \Cref{thm:twists}.
+\end{corollary}
+
+The Riemann zeta function has infinitely many zeros on the critical line, by a theorem of Hardy, and a positive proportion of its zeros lie there, by a theorem of Selberg. Neither property holds in $\Sel$.
+
+\begin{theorem}\label{thm:nocritical}
+Let $d>4$ be real and $1/(d-2)<b\le1/2$. There is a primitive entire function $F\in\Sel$ of degree $d$ with real completely multiplicative coefficients whose completion has no zeros in the strip $b\le\Real s\le1-b$. In particular $F$ has no zeros on the critical line.
+\end{theorem}
 
 \begin{theorem}\label{thm:ufd}
 Let $L_3$ and $L_4$ be the $L$-functions of the primitive odd quadratic characters of conductors $3$ and $4$. There are entire functions $U_3,U_4\in\Sel$ of degree $42$ with $U_3L_4=U_4L_3$, such that $L_3\nmid U_3$ and $L_4\nmid U_4$ in $\Sel$. Hence this function of degree $43$ has two factorizations into primitive functions, only one of which contains $L_3$, and neither $L_3$ nor $L_4$ is a prime element of $\Sel$.
@@ -234,7 +285,7 @@ Does part~(ii) of \Cref{conj:mixed} hold for the functions in $\Sel$ of degree $
 \end{question}
 
 \begin{question}
-Does the conjecture of Piatetski-Shapiro hold for $\GL_d$ over $\mathbb Q$ when $4\le d\le22$?
+Does the conjecture of Piatetski-Shapiro hold for $\GL_d$ over $\mathbb Q$ when $4\le d\le22$ and $d\ne9$?
 \end{question}
 
 \subsection{Outline of the proof}\label{sec:outline}
@@ -259,7 +310,7 @@ In \Cref{sec:manyfixed} we use the bounds on $r_u$ and the reconstruction formul
 \]
 for the test functions in \eqref{eq:twsample} with $Rf=-f$, and the functional $\Vcal$ vanishes on \eqref{eq:twotests}. For the oscillatory test function in \Cref{sec:manyfinish} we estimate the error in \eqref{eq:twmaster} directly and obtain a main term of order $Z^{1-\tau}$, whereas a nontrivial factorization would give the smaller bound $O(Z^{1-1/(2d(d-1))})$ by \Cref{prop:product}.
 
-In \Cref{sec:main,sec:large,sec:twisted} we choose local data and deduce \Cref{thm:pair,thm:range,thm:large,thm:twists} from \Cref{thm:main}. The proof of \Cref{thm:main} occupies \Cref{sec:parameters,sec:reflection,sec:characters,sec:manyrecovery,sec:manyfixed,sec:manyfinish}. In \Cref{sec:zeros} we deduce \Cref{thm:zeros} from the asymptotic for the oscillatory test function at the end of \Cref{sec:manyfinish}, and \Cref{thm:manyzeros} from the size of the prime sums. \Cref{sec:realdegree,sec:ufd} give the second construction and prove \Cref{thm:degree,thm:ufd}. The public repository \url{https://github.com/FireflySentinel/selberg-orthogonality} contains a Lean formalization of the proof.
+In \Cref{sec:main,sec:large,sec:twisted} we choose local data and deduce \Cref{thm:pair,thm:range,thm:large,thm:twists} from \Cref{thm:main}. The proof of \Cref{thm:main} occupies \Cref{sec:parameters,sec:reflection,sec:characters,sec:manyrecovery,sec:manyfixed,sec:manyfinish}. In \Cref{sec:zeros} we deduce \Cref{thm:zeros,thm:density} from the asymptotic for the oscillatory test function at the end of \Cref{sec:manyfinish}, and \Cref{thm:manyzeros} from the size of the prime sums. \Cref{sec:rh} proves \Cref{thm:rh,cor:ps9} by a third construction. Near the critical line the completed function is a sum of two terms with equal moduli on the line, and the Euler product is matched to it through a Cauchy integral, so that all zeros lie on the line. \Cref{sec:realdegree,sec:ufd} give the second construction and prove \Cref{thm:degree,thm:nocritical,thm:ufd}, and \Cref{sec:one} couples two copies of it to prove \Cref{thm:siegel,thm:one}. The public repository \url{https://github.com/FireflySentinel/selberg-orthogonality} contains a Lean formalization of the proof.
 
 \section{Preliminaries}\label{sec:products}
 
@@ -491,14 +542,6 @@ With $y(p)=(a_{F_j}(p))_{j=1}^N$, the matrix on the left of \eqref{eq:range} div
 For sufficiency we choose one vector $y_n$ for each prime $p_n$. We give the Hermitian matrices the real inner product $\langle\mathbf A,\mathbf B\rangle=\operatorname{tr}(\mathbf A\mathbf B)$ and let $\mathbf E_0=0$. We choose $y_n$ in the closed polydisc $|y_j|\le d$ with $\langle\mathbf E_{n-1},y_ny_n^*-\mathbf M\rangle\le0$, and put $\mathbf E_n=\mathbf E_{n-1}+y_ny_n^*-\mathbf M$. Such a vector exists, since the minimum of the linear functional $\langle\mathbf E_{n-1},\cdot\rangle$ over the matrices $yy^*$ with $|y_j|\le d$ is also its minimum over $\mathcal C_{d,N}$, which contains $\mathbf M$. Squaring the norm gives $\norm{\mathbf E_n}^2\le\norm{\mathbf E_{n-1}}^2+O_{d,N}(1)$, so $\norm{\mathbf E_n}\ll\sqrt n$. Partial summation gives convergence of $\sum_n(\mathbf E_n-\mathbf E_{n-1})/p_n$, since $\sqrt n/p_n\to0$ and $\sum_n\sqrt n\,(1/p_n-1/p_{n+1})<\infty$ by a second partial summation and $p_n\ge n$. We apply \Cref{thm:prescription} with $t_j(p_n)=(y_n)_j$, and \eqref{eq:prescription} and \eqref{eq:mertens} give \eqref{eq:range}. The proof with real vectors is identical.
 \end{proof}
 
-\begin{example}\label{ex:osc}
-The normalized prime sums need not converge. Let $\mathfrak b_0=1$, let $\mathfrak b_n=\exp(\exp(2^{n^2}))$ and $\mathcal I_n=(\mathfrak b_{n-1},\mathfrak b_n]$ for $n\ge1$, and let $\mathcal O$ be the union of the $\mathcal I_n$ with $n$ odd. By \eqref{eq:mertens},
-\begin{equation}\label{eq:blocks}
- \Sigma_n:=\sum_{p\in\mathcal I_n}\frac1p\sim\log\log \mathfrak b_n,
- \qquad \sum_{p\le \mathfrak b_{n-1}}\frac1p=o(\Sigma_n).
-\end{equation}
-\Cref{thm:prescription} with $t_\pm=\pm d\,\1_{\mathcal O}$ gives primitive functions $F_\pm$ with real coefficients such that each of $\pair{F_+}{F_+}$, $\pair{F_-}{F_-}$ and $-\pair{F_+}{F_-}$ equals $d^2\Sigma_{\mathcal O}(x)+O(1)$, where $\Sigma_{\mathcal O}(x)=\sum_{p\le x,\,p\in\mathcal O}1/p$. By \eqref{eq:blocks}, $\Sigma_{\mathcal O}(\mathfrak b_n)/\log\log \mathfrak b_n$ tends to one along odd $n$ and to zero along even $n$. Since $\Sigma_{\mathcal O}$ is nondecreasing and bounded by $\sum_{p\le x}1/p$, all three sums tend to infinity and, after division by $\log\log x$, have lower limit $0$ and upper limit $d^2$. The construction in the proof of \Cref{thm:prescription} gives $|a_{F_+}(p)|^2=d^2\1_{\mathcal O}(p)+o(1)$. Since $\pi(\mathfrak b_{n-1})=o(\pi(\mathfrak b_n))$, the mean $\pi(x)^{-1}\sum_{p\le x}|a_{F_+}(p)|^2$ tends to $d^2$ along $x=\mathfrak b_n$ with $n$ odd and to $0$ along even $n$.
-\end{example}
 
 \section{Non-polynomial Euler products}\label{sec:large}
 
@@ -1260,6 +1303,58 @@ for large $Z$. Together with \Cref{lem:lindelof} this bounds the sum by
 Since $\sigma+1/d<1-\tau$, this contradicts \eqref{eq:oscbig} for small $\eps$.
 \end{proof}
 
+\begin{lemma}\label{lem:rd-moments}
+Let $L\in\Sel$ have degree $d_L$, and let $1/2\le\sigma\le1$. Then for $T\ge1$ and $\eps>0$,
+\[
+ \int_T^{2T}|L(\sigma+it)|^2\dd t\ll_{L,\sigma,\eps}T^{\max(1,d_L(1-\sigma))+\eps}.
+\]
+If $d_L\ge3$ and $L=L_1L_2$ with nonunits $L_1,L_2\in\Sel$, then $\int_T^{2T}|L(1/2+it)|\dd t\ll_{L_1,L_2,\eps}T^{(d_L+1)/4+\eps}$.
+\end{lemma}
+
+\begin{proof}
+Let $L_0(s)=(s-1)^jL(s)$ be entire and $s_t=\sigma+it$ with $t\in[T,2T]$. Put $W(x)=\int_\R L_0(s_t+iv)e^{-v^2+ixv}\dd v$. Shifting $iv$ to $\mp1+iv$ for $x\gtrless0$ gives $W(x)\ll T^Ce^{-|x|}$, and Fourier inversion recovers $L_0(s_t)$ from $(2\pi)^{-1}\int W(x)\dd x$, with error $O(1)$ after truncation to $|x|\le C'\log T$. Take $N=\lceil T^{d_L/2+\zeta_0}\rceil$ with $\zeta_0>0$ small and $P_N(s)=\sum_{n\le N}a_L(n)n^{-s}$. For $x\le(d_L/2)\log T$ shift to real part $B_0$, a large constant, and replace $L$ by $P_N$, with error $O(T^je^{B_0x}N^{2-\sigma-B_0})=O(T^j)$. For $x\ge(d_L/2)\log T$ shift to real part $-B_0$ and use $L(s)=X(s)\overline{L(1-\bar s)}$, where $X(\sigma'+it)\asymp(1+|t|)^{d_L(1/2-\sigma')}$ by Stirling's formula; replacing the reflected series by the reflected $P_N$ costs $O(T^je^{-B_0x}T^{d_L(B_0+\sigma)}N^{1+\sigma-B_0})=O(T^j)$. Shifting the models back gives
+\[
+ |L(s_t)|\ll\log(2T)\Big(1+\int_\R(1+|v|)^je^{-v^2}\big(|P_N(s_{t+v})|+T^{d_L(1/2-\sigma)}|P_N(1-\bar s_{t+v})|\big)\dd v\Big).
+\]
+By the mean value theorem of Montgomery and Vaughan~\cite{MV74},
+\[
+ \int_T^{2T}\Big|\sum_{n\le N}c_nn^{-it}\Big|^2\dd t=\sum_{n\le N}|c_n|^2(T+O(n)).
+\]
+With the Ramanujan bound the two polynomials therefore have mean squares
+\[
+ \ll T^{1+\eps}+N^{2-2\sigma+\eps},\qquad
+ \ll T^{d_L(1-2\sigma)}\big(TN^{2\sigma-1+\eps}+N^{2\sigma+\eps}\big),
+\]
+and both are $O(T^{\max(1,d_L(1-\sigma))+\eps})$ when $\zeta_0$ is small, since $\sigma\ge1/2$. The Cauchy--Schwarz inequality gives the first assertion. For the second, $d_{L_1}+d_{L_2}=d_L$ with $d_{L_i}\ge1$~\cite[Theorem~3.1]{CG}, and $\max(1,d_{L_1}/2)+\max(1,d_{L_2}/2)\le(d_L+1)/2$ when $d_L\ge3$; apply the Cauchy--Schwarz inequality to the two factors with $\sigma=1/2$.
+\end{proof}
+
+\begin{proposition}\label{prop:clusters}
+Let $F$ be one of the functions in \Cref{thm:main}, $\chi\in\Xs$, $1/2\le b<1-1/d-\tau$ and $\eps>0$. For all large $T$ there are $\gg_{F,\chi,b,\eps}T^{1-d\tau-\eps}$ pairwise disjoint intervals of length $4$ in $(T,2T)$, each containing the ordinates of $\gg_{F,\chi,b}\log T$ zeros of $F_\chi$ with $\Real s>b$, counted with multiplicity.
+\end{proposition}
+
+\begin{proof}
+Let $\vartheta$ and $\eta_\chi$ be as at the end of \Cref{sec:manyfinish} and put $f_\pm(x)=\bar\eta_\chi\psi(x/Z)e^{\mp i\vartheta(x)}$. The estimates there treat the two exponentials in $\cos\vartheta$ separately, and $\Real(e^{\mp i\vartheta}\cos\vartheta)=\cos^2\vartheta$ by \eqref{eq:vphase}, so the same argument gives
+\begin{equation}\label{eq:signed}
+ \Real\sum_{n\ge1}a(n)\chi(n)f_\pm(n)=\frac{c_{\chi,L}}2Z^{1-\tau}\int_1^2\psi(y)y^{-\tau}\dd y+o(Z^{1-\tau}).
+\end{equation}
+Fix $\sigma$ with $b<\sigma<1-1/d-\tau$, choose $Z$ with $2\pi(Z/D_\chi)^{1/h}=5T/4$, and put $I=[11T/10,19T/10]$. Put $\widehat f_\pm(s)=\int_0^\infty f_\pm(x)x^{s-1}\dd x$. After $x=Ze^v$ the phase of $\widehat f_\pm(\sigma+it)$ has derivative $t\mp(5T/4)e^{v/h}$ on $0<v<\log2$, with second derivative of modulus $\asymp T$. Since $(5/4)2^{1/h}<19/10$, the first derivative is $\gg T+|t|$ when $\pm t\notin I$. The second derivative test and repeated integration by parts give
+\[
+ |\widehat f_\pm(\sigma+it)|\ll Z^\sigma T^{-1/2}\quad(\pm t\in I),\qquad
+ |\widehat f_\pm(\sigma+it)|\ll_A Z^\sigma(T+|t|)^{-A}\quad(\pm t\notin I).
+\]
+Mellin inversion, a shift of the line of integration to $\Real s=\sigma$ and \eqref{eq:signed} give
+\[
+ \int_{\pm t\in I}|F_\chi(\sigma+it)|\dd t\gg Z^{1-\tau-\sigma}T^{1/2}\asymp T^\kappa,\qquad\kappa=\frac12+\frac d2(1-\tau-\sigma)>1 .
+\]
+Take $0<\lambda<\kappa-1$. The set $\mathcal E_\pm$ of $t$ with $\pm t\in I$ and $|F_\chi(\sigma+it)|\ge T^\lambda$ carries $\gg T^\kappa$ of this integral, since the rest is $O(T^{1+\lambda})$. As $d(1-\sigma)>1$, \Cref{lem:rd-moments} and the Cauchy--Schwarz inequality give $|\mathcal E_\pm|\gg T^{2\kappa-d(1-\sigma)-\eps}=T^{1-d\tau-\eps}$.
+
+Fix $2-\sigma<r_1<r_2<r_3<r_4<2-b$ with $r_1+r_3<4$. Let $t\in\mathcal E_\pm$ and $c=2+it$, let $m$ be the number of zeros $\rho$ of $F_\chi$ in $|s-c|\le r_3$, with multiplicity, and put $H(s)=F_\chi(s)\prod_\rho4/(s-\rho)$ over these zeros. Jensen's formula, $|F_\chi(c)|\gg1$ and the polynomial growth of $F_\chi$ give $m\ll\log T$, and the maximum principle gives $|H|\le T^C$ on $|s-c|\le r_4$. The function $H$ has no zeros in $|s-c|\le r_3$, and $|\log H(c)|\ll m+1$; the Borel--Carath\'eodory inequality gives $|\log H|\ll\log T$ on $|s-c|\le r_2$. On $|s-c|=1/2$ we have $\Real s\ge3/2$ and $|s-\rho|\ge1/2$, so $|\log H|\ll m+1$ there. Hadamard's three circles theorem with $\omega=\log(2r_1)/\log(2r_2)\in(0,1)$ gives
+\[
+ \lambda\log T\le\log|F_\chi(\sigma+it)|\le\log|H(\sigma+it)|\ll(m+1)^{1-\omega}(\log T)^\omega,
+\]
+where the middle inequality holds since $|\sigma+it-\rho|\le r_1+r_3<4$. Hence $m\gg\log T$. These zeros satisfy $\Real\rho>2-r_3>b$ and $|\Imag\rho-t|<2$. A maximal subset of $\mathcal E_\pm$ with mutual distances at least $4$ gives the intervals.
+\end{proof}
+
 \begin{lemma}\label{lem:edge}
 Let $F\in\Sel$ be entire with $\sum_{p\le x}|a_F(p)|^2/p\ll\log\log x$. Then $F$ has only finitely many zeros on the line $\Real s=1$.
 \end{lemma}
@@ -1278,6 +1373,10 @@ which bounds the number of zeros on $\Real s=1$.
 
 \begin{proof}[Proof of \Cref{thm:zeros}]
 These functions come from \Cref{thm:main}, and by \Cref{prop:zeros} each has infinitely many zeros with $\Real s>b$. The Euler product has no zeros on $\Real s>1$. For the functions in \Cref{thm:pair,thm:range,thm:twists} and the functions $F_\lambda$ of \Cref{thm:large} the diagonal sums are $O(\log\log x)$, so \Cref{lem:edge} leaves only finitely many zeros on $\Real s=1$. The functions $F_\pm$ of \Cref{thm:large} have no zeros on $\Real s=1$, as shown at the beginning of the next proof.
+\end{proof}
+
+\begin{proof}[Proof of \Cref{thm:density}]
+\Cref{prop:clusters} gives $\gg T^{1-d\tau-\eps}$ disjoint intervals in $(T,2T)$, each containing the ordinates of $\gg\log T$ zeros with $\Real s>b$. For $\sigma=1-2/d$ we have $b=\sigma<1-1/d-\tau$ and $2(1-\sigma)=4/d<1-d\tau$, since $d\ge7$.
 \end{proof}
 
 \begin{proof}[Proof of \Cref{thm:manyzeros}]
@@ -1322,9 +1421,141 @@ H\"older's inequality gives $\mathbb E|X|\ge(\mathbb EX^2)^{3/2}(\mathbb EX^4)^{
 By the Cauchy--Schwarz inequality, $\Real Z(t)>A_F\log T$ on a set of $t$ of measure $\gg T$. Discard the $t$ within $2$ of the endpoints. By the first part, each remaining $t$ lies within distance $2$ of the ordinate of a zero with $1/2<\Real\rho<1$ and $T<\Imag\rho<2T$, and each ordinate accounts for a set of measure at most $4$.
 \end{proof}
 
+\section{Functions satisfying the Riemann hypothesis}\label{sec:rh}
+
+In this section $d\in\{5,9\}$, $m=(d-1)/2$, and $\Xs=\{\chi_0\}$ if $d=5$, $\Xs=\Ch$ if $d=9$. The notation is independent of the other sections. For $\chi\in\Xs$ put $W_\chi=\mathfrak g(\chi)/(i^{\mathfrak p_\chi}\sqrt{q_\chi})$, so that $|W_\chi|=1$ and $W_{\bar\chi}=\overline{W_\chi}$, and for an odd integer $M\ge3$ put
+\[
+ G_\chi(s)=q_\chi^{ds/2}\Gamma_{\R}(s+\mathfrak p_\chi)\prod_{j=1}^m\Gamma_{\C}(s+jM),\qquad \omega_\chi=W_\chi^d .
+\]
+Thus $G_\chi=G_{\bar\chi}$ is real on the real axis. We write $z=s-1/2$, fix $h=7/30$, and write $\int_{(b)}$ for an integral over the upward line $\Real w=b$. We shall use
+\[
+ 5h>1,\qquad 9h>2,\qquad 1-2h=\frac8{15}>\frac12,\qquad 4\Big(\frac12-h\Big)=\frac{16}{15}>1 .
+\]
+All implied constants below are independent of $M$ and $\chi$.
+
+\begin{lemma}\label{lem:rh-kernel}
+For $\chi,\nu\in\Xs$ the function
+\[
+ H_{\chi\nu}(u)=\sum_p\frac{\chi(p)\bar\nu(p)\log p}{p^u}-\frac{\1_{\chi=\nu}}{u-1}\qquad(\Real u>1)
+\]
+extends holomorphically to $\Real u>1/2$, and $|H_{\chi\nu}(u)|+|H'_{\chi\nu}(u)|\ll\log(q_\chi q_\nu(2+|\Imag u|))$ for $\Real u\ge8/15$.
+\end{lemma}
+
+\begin{proof}
+Let $\xi$ be the primitive character inducing $\chi\bar\nu$; it is trivial exactly when $\chi=\nu$. The prime sum differs from $-L'/L(u,\xi)$ by the terms at the powers $p^k$, $k\ge2$, which are bounded with their derivatives on $\Real u\ge8/15$, and by the terms at the $O(\log(q_\chi q_\nu))$ primes dividing $q_\chi q_\nu$, each bounded with its derivative there. Let $J(u)=(u-1)^{\1_{\chi=\nu}}L(u,\xi)$, which has no zeros in $\Real u>1/2$ by the generalized Riemann hypothesis~\cite{Alp}. On the disk of radius $89/60$ about $2+it$ the real part of $\log J$ is $O(\log(q_\chi q_\nu(2+|t|)))$ by partial summation, and at the center $\log J$ is bounded by the Euler product. The Borel--Carath\'eodory inequality and Cauchy's estimates, on two intermediate radii larger than $22/15$, bound $(\log J)'$ and $(\log J)''$ by $O(\log(q_\chi q_\nu(2+|t|)))$ for $8/15\le\Real u\le2$ and $\Imag u=t$. To the right of $2$ we use absolute convergence. Since $-J'/J=-L'/L(u,\xi)-\1_{\chi=\nu}/(u-1)$, this proves the lemma.
+\end{proof}
+
+\subsection{The reflected term}
+
+Let $\mathcal B$ be the real Banach space of families $D=(D_\chi)_{\chi\in\Xs}$ of functions holomorphic on $|\Real z|<h$, continuous with their first derivatives on $|\Real z|\le h$, with $D_{\bar\chi}(\bar z)=\overline{D_\chi(z)}$ and
+\[
+ \norm D=\sup_{\chi\in\Xs}\,\sup_{|\Real z|\le h}\frac{|D_\chi(z)|+|D'_\chi(z)|}{\ell_\chi(\Imag z)}<\infty,\qquad \ell_\chi(t)=\log(q_\chi(M+|t|)).
+\]
+For $D$ in the closed ball of radius $r_0=1/100$ put
+\[
+ B_\chi(z)=G_\chi(1/2+z)e^{D_\chi(z)},\qquad R_\chi(z)=\frac{\omega_\chi B_{\bar\chi}(-z)}{B_\chi(z)},
+\]
+so that $\overline{B_\chi(\bar z)}=B_{\bar\chi}(z)$. For $|x|\le h$ the real gamma argument has real part at least $(1/2-h)/2$ and the $j$th complex gamma argument has modulus $\asymp jM+|t|$, so Stirling's formula for the digamma function gives
+\begin{equation}\label{eq:rh-positive}
+ 2\Real\frac{B'_\chi}{B_\chi}(x+it)=d\log q_\chi+\log(2+|t|)+(d-1)\log(M+|t|)+2\Real D'_\chi(x+it)+O(1).
+\end{equation}
+Since $|D'_\chi|\le r_0\ell_\chi$, this is positive for large $M$. As $|B_{\bar\chi}(-x-it)|=|B_\chi(-x+it)|$, for $0<x\le h$ we get
+\[
+ \log|R_\chi(x+it)|=-\int_{-x}^x\Real\frac{B'_\chi}{B_\chi}(v+it)\dd v<0 .
+\]
+Hence $f_\chi(z)=\log(1+R_\chi(z))$, defined by the series at $R=0$, is holomorphic on $0<\Real z<h$ and continuous up to $\Real z=h$. Integrating \eqref{eq:rh-positive} over $|x|\le h$ gives, with $b=(d-2r_0)h$,
+\begin{equation}\label{eq:rh-envelope}
+ |R_\chi(h+it)|\ll E_\chi(t):=q_\chi^{-b}(M+|t|)^{h-b}(2+|t|)^{-h},
+\end{equation}
+and $E_\chi(t)\ll M^{h-b}$ is less than $1/2$, with the implied constant, for large $M$. For $j=0,1,2$,
+\begin{equation}\label{eq:rh-sigma}
+ \sum_{\chi\in\Xs}\int_\R E_\chi(t)\ell_\chi(t)^j\dd t\ll M^{1-b}(1+\log M)^j .
+\end{equation}
+Indeed, splitting at $|t|=M$, the integral for a character of conductor $q$ is $O(q^{-b}M^{1-b}(1+\log(qM))^j)$. For $d=5$ we have $b>1$ and one character, and for $d=9$ we have $b>2$ and at most $q$ characters of conductor $q$. Put $\eta=M^{1-b}(1+\log M)^2$. Then $|f_\chi(h+it)|\ll E_\chi(t)$, and for $D,\widetilde D$ in the ball
+\begin{equation}\label{eq:rh-lip}
+ |f_\chi(h+it)-\widetilde f_\chi(h+it)|\ll E_\chi(t)\ell_\chi(t)\norm{D-\widetilde D}.
+\end{equation}
+Indeed, along the segment from $D$ to $\widetilde D$ the derivative of $f_\chi$ is $R_\chi/(1+R_\chi)$ times the variation of $D_{\bar\chi}(-z)-D_\chi(z)$, which is at most $2\ell_\chi(t)\norm{D-\widetilde D}$.
+
+\subsection{The Euler product and the fixed point}
+
+For a prime $p$ put
+\begin{equation}\label{eq:rh-tp}
+ t_p=\frac{\log p}{\sqrt p}\sum_{\nu\in\Xs}\bar\nu(p)\int_{(h)}\big(f_\nu(w)p^w-f_{\bar\nu}(w)p^{-w}\big)\frac{\dd w}{2\pi i}.
+\end{equation}
+Complex conjugation exchanges the terms for $\nu$ and $\bar\nu$, so $t_p$ is real, and \eqref{eq:rh-sigma} and \eqref{eq:rh-lip} give
+\begin{equation}\label{eq:rh-small}
+ |t_p|\ll\eta(\log p)p^{h-1/2},\qquad |t_p-\widetilde t_p|\ll\eta(\log p)p^{h-1/2}\norm{D-\widetilde D}.
+\end{equation}
+Put
+\[
+ P_p(X)=1-t_pX-X^{d-1}(X-t_p)=\prod_{j=1}^d(1-\alpha_{p,j}X).
+\]
+Since $|1-t_pX|^2-|X-t_p|^2=(1-t_p^2)(1-|X|^2)$, the first modulus exceeds $|X|^{d-1}|X-t_p|$ on $|X|<1$ and is smaller on $|X|>1$, so all $\alpha_{p,j}$ have modulus one. For large $M$ all $t_p$ are small, and the roots are simple, as for $1-X^d$. Since $d$ is odd, $\prod_j\alpha_{p,j}=1$, and the multiset of the $\alpha_{p,j}$ is invariant under complex conjugation. The power sums $s_{p,k}=\sum_j\alpha_{p,j}^k$ satisfy
+\begin{equation}\label{eq:rh-powers}
+ s_{p,k}=t_p^k\quad(1\le k\le d-2),\qquad |s_{p,k}|\le d,\qquad |s_{p,k}-\widetilde s_{p,k}|\ll k|t_p-\widetilde t_p|,
+\end{equation}
+the first by expanding $-\log P_p(X)$, the last since the simple roots depend smoothly on $t_p$.
+
+Put
+\[
+ U_\chi(z)=\sum_p\sum_{k\ge2}\frac{s_{p,k}\chi(p)^k}{kp^{k(1/2+z)}} .
+\]
+On $\Real z\ge-h$ the series and its derivative converge absolutely and are bounded: by \eqref{eq:rh-small} and \eqref{eq:rh-powers} the terms with $k=2,3$ are $O((\log p)^4p^{-2(1-2h)})$, and those with $k\ge4$ are $O(p^{-4(1/2-h)})$ in total for each $p$; both exponents are at least $16/15$. For two inputs the difference is $O(\eta\norm{D-\widetilde D})$. For $\Real z\ge-h$ define
+\begin{equation}\label{eq:rh-map}
+ (\mathcal TD)_\chi(z)=U_\chi(z)+\sum_{\nu\in\Xs}\int_{(h)}\big\{f_\nu(w)H_{\chi\nu}(1+z-w)-f_{\bar\nu}(w)H_{\chi\nu}(1+z+w)\big\}\frac{\dd w}{2\pi i}.
+\end{equation}
+The kernel arguments have real part at least $8/15$, so by \Cref{lem:rh-kernel} the kernels and their derivatives are $O(\ell_\chi(\Imag z)+\ell_\nu(\Imag w))$. By \eqref{eq:rh-sigma} and \eqref{eq:rh-lip} the integrals converge absolutely, also after differentiation, conjugation preserves the symmetry, and
+\[
+ \norm{\mathcal TD}\ll\frac1{\log M}+\eta,\qquad \norm{\mathcal TD-\mathcal T\widetilde D}\ll\eta\norm{D-\widetilde D}.
+\]
+For large $M$, $\mathcal T$ is a contraction of the ball into itself. We fix its fixed point $D$ and use \eqref{eq:rh-map} to extend $D_\chi$ to $\Real z\ge-h$. The bounds just used give $|D_\chi(z)|+|D'_\chi(z)|\ll\ell_\chi(\Imag z)$ there.
+
+\subsection{The completed functions}
+
+Let $F_\chi(s)=\prod_pP_p(\chi(p)p^{-s})^{-1}$. Then
+\[
+ \log F_\chi(1/2+z)=\sum_pt_p\chi(p)p^{-1/2-z}+U_\chi(z),
+\]
+which converges absolutely for $\Real z>h$ by \eqref{eq:rh-small}. For $0<c\le h$ and $\Real z\ne\pm c$ put
+\[
+ C_{\chi,c}(z)=\int_{(c)}\Big(\frac{f_\chi(w)}{z-w}-\frac{f_{\bar\chi}(w)}{z+w}\Big)\frac{\dd w}{2\pi i}.
+\]
+The proof of \eqref{eq:rh-envelope} with $c$ in place of $h$ shows that $f_\chi(c+it)$ decays like a negative power of $2+|t|$, so the integral converges absolutely. Clearly $C_{\chi,c}(z)=C_{\bar\chi,c}(-z)$. For $\Real z>h$, inserting \eqref{eq:rh-tp} into the prime sum and using the definition of $H_{\chi\nu}$, in which only $\nu=\chi$ gives a polar term, we get
+\begin{equation}\label{eq:rh-right}
+ \log F_\chi(1/2+z)=D_\chi(z)+C_{\chi,h}(z);
+\end{equation}
+the interchange is justified by \eqref{eq:rh-sigma}, since the prime sums at $1+z\pm w$ converge absolutely, uniformly in the ordinates and the characters. For $0<c<h$, moving the line of integration gives
+\begin{equation}\label{eq:rh-shift}
+ C_{\chi,c}(z)=\begin{cases}C_{\chi,h}(z),&\Real z>h,\\ C_{\chi,h}(z)+f_\chi(z),&c<\Real z<h,\end{cases}
+\end{equation}
+since $f_\chi(w)/(z-w)$ has residue $-f_\chi(z)$ at $w=z$, the pole at $w=-z$ lies to the left of both lines, and the horizontal integrals vanish by the decay of $f_\chi$, uniformly for $c\le\Real w\le h$.
+
+\begin{proof}[Proof of \Cref{thm:rh}]
+Put $\Lambda_\chi(s)=G_\chi(s)F_\chi(s)$. By \eqref{eq:rh-right}, $\Lambda_\chi(1/2+z)=B_\chi(z)\exp C_{\chi,h}(z)$ for $\Real z>h$, and by \eqref{eq:rh-shift} this continues to $\Real z>c$ as $B_\chi(z)\exp C_{\chi,c}(z)$. On $c<\Real z<h$ it equals
+\[
+ \Xi_\chi(z)=\big(B_\chi(z)+\omega_\chi B_{\bar\chi}(-z)\big)\exp C_{\chi,h}(z),
+\]
+which is holomorphic on $|\Real z|<h$. Since $\omega_\chi\omega_{\bar\chi}=1$ and $C_{\chi,h}(z)=C_{\bar\chi,h}(-z)$, we have $\Xi_\chi(z)=\omega_\chi\Xi_{\bar\chi}(-z)$. Hence $\Lambda_\chi$ extends to an entire function with $\Lambda_\chi(s)=\omega_\chi\Lambda_{\bar\chi}(1-s)$.
+
+On $\Real z>c$ the function $B_\chi\exp C_{\chi,c}$ has no zeros, and on $0<\Real z<h$ neither has $\Xi_\chi=B_\chi(1+R_\chi)\exp C_{\chi,h}$, since $|R_\chi|<1$. The functional equation excludes zeros with $\Real z<0$. On the line $\Real z=0$ we have $|R_\chi|=1$ and
+\[
+ \frac{R'_\chi(it)}{R_\chi(it)}=-2\Real\frac{B'_\chi}{B_\chi}(it)<0 .
+\]
+Thus the zeros of $\Lambda_\chi$ are the points $1/2+it$ with $R_\chi(it)=-1$, they are simple, and there are infinitely many, since by \eqref{eq:rh-positive} the argument of $R_\chi(it)$ decreases with derivative bounded above by a negative constant.
+
+On $|\Real z|\le h/2$ the function $C_{\chi,h}$ is bounded. On $\Real z\ge h/2$ we use $C_{\chi,h/4}$. Its two kernels are $O((1+|\Imag z\mp\Imag w|)^{-1})$, and by H\"older's inequality their convolutions with $O((2+|\Imag w|)^{-\kappa})$, $\kappa>0$, are bounded. Since $\exp D_\chi$ grows at most polynomially, Stirling's formula and the functional equation show that $\Lambda_\chi$ is bounded in vertical strips of finite width and of finite order. As $1/\Gamma$ is entire, $F_\chi=\Lambda_\chi/G_\chi$ is entire of finite order.
+
+The coefficients of $F_\chi$ are bounded by the $d$-fold divisor function, the coefficients of $\log F_\chi$ at $p^k$ are $s_{p,k}\chi(p)^k/k$, of modulus at most $d/k$, and $\Lambda_{\bar\chi}(1-s)=\overline{\Lambda_\chi(1-\bar s)}$. The gamma factors have $\lambda_j\in\{1/2,1\}$ and nonnegative shifts, so $F_\chi\in\Sel$ has degree $1+2m=d$ and Euler product \eqref{eq:unit}, with real coefficients for real $\chi$. For $\chi=\chi_0$ we have $a(p)=t_p$ and $\sum_pt_p^2/p<\infty$ by \eqref{eq:rh-small}, so by \Cref{lem:aut} the parameters $\alpha_{p,j}$ do not come from an automorphic representation.
+\end{proof}
+
+\begin{proof}[Proof of \Cref{cor:ps9}]
+Let $d=9$ and define $\Pi$ as in \Cref{sec:localrep}, with $g=m=4$, $\delta=1$, the weights $k_j=2jM+1$ in place of $2L+2j+\delta$, and the parameters $\alpha_{p,j}$ of \Cref{thm:rh}. The argument there applies without change, so $\Pi$ is irreducible, generic and self-dual with trivial central character, and the completed $L$-function of $\Pi\otimes\chi$ is $q_\chi^{9s/2}\Gamma_{\R}(s+e_\chi)\prod_j\Gamma_{\C}(s+(k_j-1)/2)F_\chi(s)$ with root number $w_\chi$ given by \eqref{eq:twdata}. Here $e_\chi=\mathfrak p_\chi$ and $(k_j-1)/2=jM$, so the completion is $\Lambda_\chi$. Since $\sum_jk_j=20M+4\equiv0\bmod4$ and $(d-1)\mathfrak p_\chi\equiv0\bmod 8$, we get $w_\chi=i^{-\mathfrak p_\chi}(\mathfrak g(\chi)/\sqrt{q_\chi})^9=\omega_\chi$. As in the proof of \Cref{cor:ps}, every character of $\mathbb Q^\times\backslash\mathbb A^\times$ has the form $\omega_\chi|\cdot|^{s_0}$ with $\chi\in\Ch$ and $s_0\in\C$, and the twist by $|\cdot|^{s_0}$ replaces $s$ by $s+s_0$ in $L(s,\Pi\otimes\omega_\chi)$ and by $s-s_0$ in the dual. By \Cref{thm:rh} every twist of $\Pi$ and of $\widetilde\Pi\simeq\Pi$ is therefore nice, and the twists with $\Real s_0=0$ satisfy the Riemann hypothesis. Since $\Pi$ is unramified at every prime, a quasi-automorphic $\Pi$ would be nearly equivalent to an automorphic representation, contrary to \Cref{thm:rh}.
+\end{proof}
+
 \section{Functions of real degree}\label{sec:realdegree}
 
-In this section and the next we use a second construction, in which the degree need not be an integer. The notation is independent of \Cref{sec:parameters,sec:reflection,sec:characters,sec:manyrecovery,sec:manyfixed,sec:manyfinish}.
+In this section and in \Cref{sec:one,sec:ufd} we use a second construction, in which the degree need not be an integer. The notation is independent of \Cref{sec:parameters,sec:reflection,sec:characters,sec:manyrecovery,sec:manyfixed,sec:manyfinish}.
 
 Fix a real number $d>3$ and $e_0\in\{0,1\}$, and put
 \[
@@ -1477,21 +1708,6 @@ with $o(\Omega)/\Omega\to0$ uniformly as $Q\to\infty$. Indeed, affine interpolat
 \]
 the net exponent of $P$ is at most $\delta-\eps/4<0$, and $Q^\sigma\le Q^{1-b}=o(\Omega)$. Below the first shell the contribution is $O(\Omega(P_0/Q)^{1-c-\sigma})=o(\Omega)$. The same Taylor bound applied to $\Phi(xy)$ and integrated against $y^{\sigma-1}\dd y$ justifies the Mellin integral of the grouped residual, and gives continuity in $\mathbf a$. By \eqref{eq:rd-theta}, $\Lambda/\Omega=G+o(1)$ uniformly on compact subsets of the band, with derivatives on smaller open sets.
 
-\begin{lemma}\label{lem:rd-moments}
-Let $L\in\Sel$ have degree $d_L$. Then for $T\ge1$ and $\eps>0$,
-\[
- \int_T^{2T}|L(1/2+it)|^2\dd t\ll_{L,\eps}T^{\max(1,d_L/2)+\eps}.
-\]
-If $d_L\ge3$ and $L=L_1L_2$ with nonunits $L_1,L_2\in\Sel$, then $\int_T^{2T}|L(1/2+it)|\dd t\ll_{L_1,L_2,\eps}T^{(d_L+1)/4+\eps}$.
-\end{lemma}
-
-\begin{proof}
-Let $L_0(s)=(s-1)^jL(s)$ be entire and $s_t=1/2+it$ with $t\in[T,2T]$. Put $W(x)=\int_\R L_0(s_t+iv)e^{-v^2+ixv}\dd v$. Shifting $iv$ to $\mp1+iv$ for $x\gtrless0$ gives $W(x)\ll T^Ce^{-|x|}$, and Fourier inversion recovers $L_0(s_t)$ from $(2\pi)^{-1}\int W(x)\dd x$, with error $O(1)$ after truncation to $|x|\le C'\log T$. Take $N=\lceil T^{d_L/2+\zeta_0}\rceil$ with $\zeta_0>0$ small and $P_N(s)=\sum_{n\le N}a_L(n)n^{-s}$. For $x\le(d_L/2)\log T$ shift to real part $B_0$, a large constant, and replace $L$ by $P_N$, with error $O(T^je^{B_0x}N^{3/2-B_0})=O(T^j)$. For $x\ge(d_L/2)\log T$ shift to real part $-B_0$ and use $L(s)=X(s)\overline{L(1-\bar s)}$, where $X$ has modulus one on the critical line and is $O((1+|\Imag s|)^{d_LB_0})$ on $\Real s=1/2-B_0$; replacing the reflected series by the reflected $P_N$ costs $O(T^je^{-B_0x}T^{d_LB_0}N^{3/2-B_0})=O(T^j)$. Shifting the models back gives
-\[
- |L(s_t)|\ll\log(2T)\Big(1+\int_\R(1+|v|)^je^{-v^2}|P_N(s_{t+v})|\dd v\Big).
-\]
-The mean value $\int_T^{2T}|P_N(s_{t+v})|^2\dd t\ll(T+N\log2N)\sum_{n\le N}|a_L(n)|^2/n$, the Ramanujan bound and the Cauchy--Schwarz inequality give the first assertion. For the second, $d_{L_1}+d_{L_2}=d_L$ with $d_{L_i}\ge1$~\cite[Theorem~3.1]{CG}, and $\max(1,d_{L_1}/2)+\max(1,d_{L_2}/2)\le(d_L+1)/2$ when $d_L\ge3$; apply the Cauchy--Schwarz inequality to the two factors.
-\end{proof}
 
 \begin{proof}[Proof of \Cref{thm:degree}]
 Take $B=B_0$. In each orbit choose a point $z$ with order $m$, and prescribe for $\Lambda$ the derivatives of orders below $m$ equal to zero and the derivative of order $m$ equal to $i^m$ if $\Real z=1/2$ and equal to $1$ otherwise. Extending to the orbit by $\Lambda(s)=\Lambda(1-s)=\overline{\Lambda(\bar s)}$ is consistent, and gives jets $\mathbf j\in V$. By the preceding paragraph the jets of $\Lambda/\Omega$ are $\mathbf a+e_Q(\mathbf a)$ with $e_Q$ continuous and $\sup\norm{e_Q}=o(1)$ on the unit ball, since $G_0$ vanishes to higher order at the $z_j$. Brouwer's theorem applied to $\mathbf a\mapsto\mathbf j/\Omega-e_Q(\mathbf a)$ gives $\mathbf a$ with jets of $\Lambda$ equal to $\mathbf j$. Since $Q^sB(s)$ is regular and nonzero in the strip, $F$ vanishes to order exactly $m_j$ at $z_j$. Dividing $\Lambda$ by $Q^s\Gamma(ds/2)$ shows that $F$ is entire of finite order, so $F\in\Sel$ has degree $d$.
@@ -1504,6 +1720,122 @@ As $\nu<3/4$, this contradicts \Cref{lem:rd-moments} for any factorization of $F
 \end{proof}
 
 
+
+\begin{proof}[Proof of \Cref{thm:nocritical}]
+Take $B=B_0$ and no points, so that $\mathsf P=1$, $G=G_0$ has no zeros, and choose $\nu$ with $1/2<\nu<\min(3/4,d/4,(d/2-1)b)$, which is possible since $b>1/(d-2)$ and $d>4$. Decrease $b$ slightly, keeping $(d/2-1)b>\nu$, take $2c<b$ and $\eps>0$ with $\nu+\eps<(d/2-1)b$, and apply \eqref{eq:rd-rem} at $s$ and at $1-s$. By \eqref{eq:rd-stirling} and the size of $G_0$, uniformly for $b\le\sigma\le1-b$ and $|t|\ge1$,
+\[
+ \frac{|B(s)|(1+|t|)^{1-\sigma+\eps}+|B(1-s)|(1+|t|)^{\sigma+\eps}}{|G_0(s)|}
+ \ll(1+|t|)^{\nu+\eps-(d/2-1)\min(1-\sigma,\sigma)}\ll1 .
+\]
+Since $\Lambda=\Omega G_0+\int_0^\infty E(y)y^{s-1}\dd y+\int_0^\infty E(y)y^{-s}\dd y$ by \eqref{eq:rd-theta}, we obtain $\Lambda(s)/(\Omega G_0(s))=1+o(1)$ uniformly on the strip as $Q\to\infty$, with bounded heights covered by the uniform approximation on compact sets. Hence $\Lambda$ has no zeros there for large $Q$. Primitivity and membership in $\Sel$ follow as in the proof of \Cref{thm:degree}.
+\end{proof}
+
+\begin{proof}[Proof of \Cref{cor:lindelof}]
+For the functions in \Cref{thm:degree} the lower bound at the end of the preceding proof gives $\int_T^{2T}|F(1/2+it)|\dd t\gg_FT^{1+d/4-\nu}$ with $\nu<d/4$. The other functions are twists $F_\chi$ of functions $F$ in \Cref{thm:main}. Suppose $F_\chi(1/2+it)\ll(2+|t|)^\eps$ for every $\eps>0$. Since $F_\chi$ is bounded on $\Real s=2$ and has polynomial growth in vertical strips, the Phragm\'en--Lindel\"of principle gives $F_\chi(\sigma+it)\ll(2+|t|)^{\eps}$ uniformly for $1/2\le\sigma\le2$. The proof of \Cref{prop:zeros} with $\sigma=1/2$ then bounds the sum in \eqref{eq:oscbig} by $O(Z^{1/2+1/d+\eps})$, which contradicts \eqref{eq:oscbig} since $1/2+1/d<1-\tau$.
+\end{proof}
+
+\section{Zeros near and on the line \texorpdfstring{$\Real s=1$}{Re s=1}}\label{sec:one}
+
+We couple two copies of the construction of \Cref{sec:realdegree}, whose functional equations exchange the two functions. Fix a real number $d\ge40$ and put
+\[
+ B_1(s)=\Gamma(ds/2),\qquad B_2(s)=\Gamma(ds/2+d/4),\qquad c_1=\frac35,\qquad c_2=\frac1{20}.
+\]
+Let $V_1$ be holomorphic on a neighborhood of the half-plane $\Real s\ge c_1$ and real on the real axis, and suppose that for some constant $C_V$
+\begin{equation}\label{eq:one-cost}
+ |V_1(s)|\le C_V(2+|s|)^2\quad(\Real s\ge c_1),\qquad |V_1(s)|^{-1}\le C_V(2+|s|)^2\quad(\Real s=1-c_2).
+\end{equation}
+Put $V_2=1$ and $M_i=B_iV_i$. Below $\{i,j\}=\{1,2\}$, and implied constants depend only on $d$ and $C_V$. For $u\ge c_i$ put
+\[
+ \Phi_i(x)=\frac1{2\pi i}\int_{(u)}M_i(s)x^{-s}\dd s\qquad(x>0),
+\]
+which does not depend on $u$, since $M_i$ decays exponentially in vertical strips by Stirling's formula. Then $\Phi_i$ is real, $(x\partial_x)^k\Phi_i(x)\ll_{k,u}x^{-u}$ for all $k\ge0$ and $u\ge c_i$, and $\int_0^\infty\Phi_i(x)x^{s-1}\dd x=M_i(s)$ for $\Real s>c_i$. Put
+\[
+ K_1(x)=\frac1{2\pi i}\int_{(c_1)}\frac{M_1(s)}{M_2(1-s)}x^{-s}\dd s,\qquad
+ K_2(x)=\frac1{2\pi i}\int_{(c_2)}\frac{M_2(s)}{M_1(1-s)}x^{-s}\dd s .
+\]
+By Stirling's formula, for $|t|\ge1$ we have $|B_1(s)/B_2(1-s)|\asymp|t|^{-3d/20}$ on $\Real s=c_1$ and $|B_2(s)/B_1(1-s)|\asymp|t|^{-d/5}$ on $\Real s=c_2$. Since $d\ge40$, \eqref{eq:one-cost} bounds both integrands by $O((1+|t|)^{-4})$, so
+\begin{equation}\label{eq:one-K}
+ (x\partial_x)^kK_i(x)\ll x^{-c_i}\qquad(k=0,1,2).
+\end{equation}
+Since $1-c_i>c_j$, integrating first in $x$ supplies $r^{-s}y^{s-1}M_j(1-s)$, and
+\begin{equation}\label{eq:one-kernel}
+ \int_0^\infty K_i(rx)\Phi_j(xy)\dd x=y^{-1}\Phi_i(r/y)\qquad(r,y>0),
+\end{equation}
+where absolute convergence at $x=0$ follows from $c_1+c_2<1$.
+
+We use the levels, the weights $A_p$ and the operators $\Pi$ and $\Delta_\xi$ of \Cref{sec:realdegree}, constructed there with some $\delta\le1/8$, and $P_0=Q^{3/4}$.
+
+\begin{lemma}\label{lem:one-interp}
+For $t>0$ and $Qx\ge P_0$, with $u$ the level used at $Qx$ and $P$ its dyadic shell,
+\[
+ \Big|K_i(tx)-\sum_pA_p(x)K_i(tp/Q)\Big|+\Big|\Phi_i(tx)-\sum_pA_p(x)\Phi_i(tp/Q)\Big|\ll(tx)^{-c_i}P^{-2u}.
+\]
+\end{lemma}
+
+\begin{proof}
+For nodes $x<x_1<x_2$ the error of affine interpolation at $x$ of a function $g$ is $(x-x_1)(x-x_2)g''(v)/2$ for some $v\in[x,x_2]$. The nodes lie within $4Y/Q$ of $x$, where $Y=P^{1-u}$ and $Y/(Qx)\le P^{-u}$. For $g(v)=K_i(tv)$ we have $v^2|g''(v)|\ll(tv)^{-c_i}$ by \eqref{eq:one-K}, and similarly for $\Phi_i$. Averaging over the nodes proves the claim.
+\end{proof}
+
+Put $\eta=7/40$, $\Omega=Q^{1-2\eta}$ and $\varrho_0=Q^{-\eta}$. For real sequences $\mathbf b=(b_p)$ vanishing for $p<P_0$ put $\norm{\mathbf b}_*=\sup_{p\ge P_0}(\log p)^2(p/Q)^{c_2}|b_p|$, and define $a_{\mathbf b}$ and $u_{\mathbf b}$ as in \Cref{sec:realdegree}. For $c>0$ and real measurable $f$ put $\norm f_c=\sup_{x>0}x^c|f(x)|$. For $\norm{\mathbf b_i}_*\le\varrho_0$, $\norm{f_1}_{c_2}\le\Omega$ and $\norm{f_2}_{c_1}\le\Omega$ put
+\[
+ \xi_i=u_{\mathbf b_i}-f_i(x)\dd x,\qquad E_i(y)=\Phi_i(y/Q)+\Delta_{\xi_i}(\Phi_i(y\,\cdot)),
+\]
+and define the update
+\begin{equation}\label{eq:one-update}
+ b'_{i,p}=-(\Pi\xi_i)_p,\qquad f'_i(t)=K_j(t/Q)+\Delta_{\xi_j}(K_j(t\,\cdot)).
+\end{equation}
+Recall that $V^\#(y)=y^{-1}V(1/y)$.
+
+\begin{proposition}\label{prop:one-fixed}
+For all large $Q$ the update maps this set into itself and is a contraction. At the fixed point, $|b_{i,p}|\le\varrho_0(Q/p)^{c_2}(\log p)^{-2}$, $b_{i,p}=0$ for $p<P_0$, and
+\begin{equation}\label{eq:one-theta}
+ \Theta_i(y):=\sum_{n\ge1}a_{\mathbf b_i}(n)\Phi_i(ny/Q)=E_i(y)+E_j^\#(y).
+\end{equation}
+In particular $\Theta_1=\Theta_2^\#$.
+\end{proposition}
+
+\begin{proof}
+We follow the proof of \Cref{prop:rd-fixed}. Differences of two outputs again satisfy the bounds below multiplied by the distance of the inputs.
+
+For the composite masses, each prime factor $q$ of $n$ now carries the additional factor $(Q/q)^{c_2}$. For $n$ with $k\ge2$ prime factors near a prime $p$ their product is at most $Q^{(k-1)c_2}(Q/p)^{c_2}$, and $\varrho_0Q^{c_2}=Q^{c_2-\eta}=o(1)$. The argument of \Cref{prop:rd-fixed} therefore gives $\norm{\Pi u_{\mathbf b_i}}_*\ll\varrho_0^2Q^{c_2}=o(\varrho_0)$. For the continuous part, $|f_i(x)|\le\Omega x^{-c_j}$ and the weights give
+\[
+ \norm{\Pi(f_i\dd x)}_*\ll\sup_{P\ge P_0}\frac\Omega Q\Big(\frac QP\Big)^{c_j-c_2}\log^3P\ll Q^{-2\eta+(c_1-c_2)/4}\log^3Q=o(\varrho_0),
+\]
+since $\eta>(c_1-c_2)/4=11/80$.
+
+Next, $\norm{K_j(\cdot/Q)}_{c_j}\le Q^{c_j}\le Q^{3/5}=o(\Omega)$. Below the first shell, $\Delta_{\xi_j}$ involves only the density, since composite masses lie at $x\ge P_0^2/Q$, and $\int_0^{P_0/Q}(tx)^{-c_j}\Omega x^{-c_i}\dd x\ll t^{-c_j}\Omega(P_0/Q)^{1-c_1-c_2}=o(t^{-c_j}\Omega)$. By \Cref{lem:one-interp} and the counts of points at each level, the remaining part of $\norm{f_i'}_{c_j}$ is
+\[
+ \ll\sum_{P,u}\Big(\frac QP\Big)^{c_j}P^{u+\delta-2u}\Big(\varrho_0^2Q^{c_2}\Big(\frac QP\Big)^{c_2}+\frac\Omega Q\Big(\frac QP\Big)^{c_i}\Big)=o(\Omega),
+\]
+since $u\ge1/4>\delta$ and $(Q/P)^{c_1+c_2}\le Q^{1/4}$. Thus the update maps the set into itself and is a contraction for large $Q$.
+
+At the fixed point, \eqref{eq:one-kernel} with $r=1/Q$ and with $r$ the points of $\xi_j$ gives $\int_0^\infty f_i(t)\Phi_i(ty)\dd t=E_j^\#(y)$; the summable majorant from \Cref{lem:one-interp} times $t^{-c_j}|\Phi_i(ty)|$ justifies the interchange. Separating $n=1$, primes and composites, the equation for $\mathbf b_i$ gives $\Theta_i=E_i+\int_0^\infty f_i(t)\Phi_i(t\,\cdot)\dd t$, which is \eqref{eq:one-theta}. Since $\#$ is an involution, $\Theta_2^\#=E_2^\#+E_1=\Theta_1$.
+\end{proof}
+
+At the fixed point put $A_i(s)=\sum_na_{\mathbf b_i}(n)n^{-s}$ and
+\[
+ L_i(s)=\int_0^\infty\Theta_i(y)y^{s-1}\dd y .
+\]
+By the bound on $\Phi_i$, $\Theta_i(y)$ decays faster than any power of $y$ as $y\to\infty$, and by $\Theta_i=\Theta_j^\#$ also as $y\to0$. Hence $L_i$ is entire and bounded in every vertical strip of finite width, $L_i(s)=L_j(1-s)$, and $L_i(s)=Q^sM_i(s)A_i(s)$ for $\Real s>1$. The latter, the reflection and Stirling's formula show that $L_i$ has finite order. All kernels are real, so the $b_{i,p}$ are real. By the bound on $b_{i,p}$ in \Cref{prop:one-fixed}, $\sum_p|b_{i,p}|p^{-\sigma}$ converges for $\sigma>1-c_2=19/20$ and is $o(1)$ uniformly for $\sigma\ge49/50$. Hence the Euler product $A_i(s)=\prod_p(1-b_{i,p}p^{-s})^{-1}$ converges absolutely on $\Real s>19/20$, where $A_i$ is holomorphic and has no zeros, and
+\begin{equation}\label{eq:one-A}
+ L_i(s)=Q^sM_i(s)A_i(s)\qquad(\Real s>19/20).
+\end{equation}
+
+\begin{proof}[Proof of \Cref{thm:siegel}]
+Let $0<a\le1/100$ and $V_1(s)=\zeta(2s+2a)/\zeta(s+a)$. On $\Real s\ge c_1$ the numerator is bounded, and $1/\zeta(s+a)$ is holomorphic by the Riemann hypothesis~\cite{Alp} and is $O(2+|s|)$ uniformly in $a$~\cite[\S14.2]{Tit}. On $\Real s=19/20$ we have $|1/\zeta(2s+2a)|\le\zeta(19/10)$ and $|s+a-1|\ge1/25$, so $|\zeta(s+a)|\ll(2+|s|)^2$. Thus \eqref{eq:one-cost} holds with $C_V$ independent of $a$, and so does the threshold for $Q$ in \Cref{prop:one-fixed}. Put
+\[
+ F(s)=\frac{\zeta(2s+2a)}{\zeta(s+a)}A_1(s)A_2(s)=\prod_p\frac1{(1+p^{-a}p^{-s})(1-b_{1,p}p^{-s})(1-b_{2,p}p^{-s})}\qquad(\Real s>1).
+\]
+Then $\Lambda=L_1L_2=Q^{2s}B_1B_2F$ is entire of finite order and $\Lambda(s)=\Lambda(1-s)$. As $1/\Gamma$ is entire, $F$ is entire of finite order. Its Euler factors have three parameters of modulus at most one, so its coefficients are bounded by the threefold divisor function and those of $\log F$ by $3/k$ at $p^k$. The coefficients are real, so $\Lambda(s)=\overline{\Lambda(1-\bar s)}$, and $F\in\Sel$ has degree $2d$. By \eqref{eq:one-A}, on $\Real s>19/20$ the zeros of $F$ are those of $1/\zeta(s+a)$, since $\zeta(2s+2a)\ne0$ there and $\zeta$ has no zeros in $\Real s>1/2$~\cite{Alp}. The only one is the simple zero at $1-a$.
+\end{proof}
+
+\begin{proof}[Proof of \Cref{thm:one}]
+Let $Z_0(s)=(s-1)\zeta(s)$ and $V_1=1/Z_0$. By the Riemann hypothesis~\cite{Alp}, $Z_0$ has no zeros in $\Real s>1/2$, and $1/Z_0$ is $O(1)$ on $\Real s\ge c_1$~\cite[\S14.2]{Tit}. On $\Real s=19/20$ we have $|Z_0(s)|\ll(2+|s|)^2$. Thus \eqref{eq:one-cost} holds. By the reflection, $\Lambda_0=L_1L_2=Q^{2s}B_1B_2A_1A_2/Z_0$ satisfies $\Lambda_0(s)=\Lambda_0(1-s)$, and so does
+\[
+ \Lambda(s)=\frac d2s(s-1)\Lambda_0(s)=Q^{2s}\Gamma(ds/2+1)\Gamma(ds/2+d/4)F(s),\qquad F=\frac{A_1A_2}{\zeta}.
+\]
+As in the preceding proof, $F$ is entire of finite order, its Euler factor at $p$ is $(1-p^{-s})(1-b_{1,p}p^{-s})^{-1}(1-b_{2,p}p^{-s})^{-1}$, its coefficients are bounded by the threefold divisor function, and $F\in\Sel$ has degree $2d$ and real coefficients. By \eqref{eq:one-A}, in $\Real s>19/20$ the zeros of $F$ are those of $1/\zeta$, and the only one is the simple zero at $1$. Finally $-F'/F=\zeta'/\zeta-A_1'/A_1-A_2'/A_2$, and $\sum_{p^k\le x}|b_{i,p}|^k\log p\ll\varrho_0Q^{c_2}x^{1-c_2}$, so the prime number theorem gives $\sum_{n\le x}\Lambda_F(n)=-x+o(x)$.
+\end{proof}
 
 \section{Failure of unique factorization}\label{sec:ufd}
 
@@ -1643,6 +1975,11 @@ F.~Mertens.
 \newblock \href{https://doi.org/10.1515/crll.1874.78.46}{Ein Beitrag zur analytischen Zahlentheorie}.
 \newblock \emph{J. Reine Angew. Math.} \textbf{78} (1874), 46--62.
 
+\bibitem[MV74]{MV74}
+H.~L. Montgomery and R.~C. Vaughan.
+\newblock \href{https://doi.org/10.1112/jlms/s2-8.1.73}{Hilbert's inequality}.
+\newblock \emph{J. London Math. Soc.} (2) \textbf{8} (1974), 73--82.
+
 \bibitem[MW89]{MW}
 C.~M{\oe}glin and J.-L. Waldspurger.
 \newblock \href{https://www.numdam.org/item/ASENS_1989_4_22_4_605_0.pdf}{Le spectre r\'esiduel de $\GL(n)$}.
@@ -1673,11 +2010,6 @@ H.~S.~A. Potter.
 \newblock \href{https://doi.org/10.1112/plms/s2-46.1.467}{The mean values of certain Dirichlet series, I}.
 \newblock \emph{Proc. London Math. Soc.} (2) \textbf{46} (1940), 467--478.
 
-\bibitem[PS22]{PS}
-N.~Paloj\"arvi and A.~Simoni\v{c}.
-\newblock \href{https://arxiv.org/pdf/2211.01121}{Conditional estimates for $L$-functions in the Selberg class}.
-\newblock arXiv:2211.01121, 2022.
-
 \bibitem[RS96]{RS}
 Z.~Rudnick and P.~Sarnak.
 \newblock Zeros of principal $L$-functions and random matrix theory.
@@ -1687,11 +2019,6 @@ Z.~Rudnick and P.~Sarnak.
 A.~Selberg.
 \newblock Old and new conjectures and results about a class of Dirichlet series.
 \newblock In \emph{Proceedings of the Amalfi Conference on Analytic Number Theory} (Maiori, 1989), Universit\`a di Salerno, Salerno, 1992, 367--385; \emph{Collected Papers}, Vol.~II, Springer, Berlin, 1991, 47--63.
-
-\bibitem[Ste07]{Ste07}
-J.~Steuding.
-\newblock \emph{Value-Distribution of $L$-Functions}.
-\newblock Lecture Notes in Mathematics \textbf{1877}, Springer, Berlin, 2007.
 
 \bibitem[Tit86]{Tit}
 E.~C. Titchmarsh.
