@@ -39,12 +39,6 @@ C_x(F_{\pm,\chi},F_{\pm,\chi})=\frac14\log\log x+O_\chi(1),\qquad
 C_x(F_{+,\chi},F_{-,\chi})=-\frac14\log\log x+O_\chi(1).
 $$
 
-**Corollary 4.3.** There are two distinct primitive entire functions $F,G$ of degree $d$ with the same functional equation for which both diagonal sums are $\log\log x+O(1)$, yet the line $\operatorname{Re}s=1$ is a natural boundary for meromorphic continuation of their formal Rankin–Selberg convolution $L(s,F\times\overline G)$.
-
-**Corollary 6.2.** For every integer $d\ge 23$ there is an example in which all unitary twists satisfy the usual prime orthogonality relations, yet every pairwise formal Rankin–Selberg convolution with the dual has a natural boundary on $\operatorname{Re}s=1$.
-
-**Theorem 13.1.** In every integer degree $d\ge 25$ a further construction gives nonautomorphic examples whose Dirichlet twists satisfy the standard functional equations and converge absolutely on $\operatorname{Re}s\ge 3/5$.
-
 ## Lean formalization
 
 The Lean 4 formalization in [`lean/`](lean/) disproves both conjectures using the construction in version 2 of the paper. The theorem numbers in the Lean files refer to that version.
