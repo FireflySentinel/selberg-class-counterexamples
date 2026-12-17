@@ -4,7 +4,7 @@
 # `lake exe mathlib/cache get`. Without it, `lake build` compiles the package from source.
 set -euo pipefail
 cd "$(dirname "${BASH_SOURCE[0]}")"
-url=https://github.com/FireflySentinel/selberg-orthogonality/releases/download/grh-compact-cache/grh-compact-72fead1-lean4.35.0-linux-x86_64.tar.zst
+url=https://github.com/FireflySentinel/selberg-class-counterexamples/releases/download/grh-compact-cache/grh-compact-72fead1-lean4.35.0-linux-x86_64.tar.zst
 dest=.lake/packages/GRH/grh-compact
 archive=$(mktemp)
 trap 'rm -f "$archive"' EXIT
