@@ -81,7 +81,7 @@
 \maketitle
 
 \begin{abstract}
-Selberg conjectured in 1989 that for primitive functions $F,G$ in his class the sum of $a_F(p)\overline{a_G(p)}/p$ over primes $p\le x$ is $\log\log x+O(1)$ if $F=G$ and is bounded otherwise. We disprove both assertions in every degree $d\ge7$, with Euler factors that are reciprocals of polynomials of degree $d$ with distinct roots on the unit circle, and we determine the matrices of leading coefficients that occur. In particular the Selberg class contains primitive functions of every degree $d\ge7$ that do not come from automorphic representations. For $d\ge23$ we construct everywhere tempered representations of $\mathrm{GL}_d(\mathbb A_{\mathbb Q})$ that are not nearly equivalent to any automorphic representation, although every primitive Dirichlet twist of their $L$-function is primitive in the Selberg class and satisfies the standard functional equation; both conjectures fail for each of these twists. For $d\ge25$ we also construct functions of degree $d$ in the Selberg class which, together with all their primitive Dirichlet twists, converge absolutely on $\Real s\ge3/5$.
+Selberg conjectured in 1989 that for primitive functions $F,G$ in his class the sum of $a_F(p)\overline{a_G(p)}/p$ over primes $p\le x$ is $\log\log x+O(1)$ if $F=G$ and is bounded otherwise. We disprove both assertions in every degree $d\ge7$, with Euler factors that are reciprocals of polynomials of degree $d$ with distinct roots on the unit circle, and we determine the matrices of leading coefficients that occur. In particular the Selberg class contains primitive functions of every degree $d\ge7$ that do not come from automorphic representations. For $d\ge23$ we construct everywhere tempered representations of $\mathrm{GL}_d(\mathbb A_{\mathbb Q})$ that are not nearly equivalent to any automorphic representation, although every primitive Dirichlet twist of their $L$-function is primitive in the Selberg class and satisfies the standard functional equation; both conjectures fail for each of these twists.
 \end{abstract}
 
 \section{Introduction}
@@ -156,7 +156,7 @@ for pairwise distinct primitive functions $F_1,\ldots,F_N\in\Sel$ of degree $d$ 
 One may take all $F_j$ entire with the same functional equation. For functions with real coefficients the same assertion holds with $w\in\R^N$.
 \end{theorem}
 
-In particular, all diagonal coefficients in $[0,d^2]$ occur. For $F,G\in\Sel$, Perelli~\cite[Section~7]{Per2} considers, following Narayanan, the Rankin--Selberg convolution $F\otimes\overline G$ with Euler factors given by $\log(F\otimes\overline G)_p(s)=\sum_{m\ge1}mb_F(p^m)\overline{b_G(p^m)}p^{-ms}$, where $\overline G(s)=\overline{G(\bar s)}$; for Euler products \eqref{eq:unit} this is the formal Rankin--Selberg convolution of \Cref{sec:main}. He records the expectation that $F,G\in\Sel$ are coprime if and only if $F\otimes\overline G$ is holomorphic at $s=1$. \Cref{cor:boundary} gives distinct primitive functions $F,G$ of every degree $d\ge7$, with diagonal sums $\log\log x+O(1)$, for which $\Real s=1$ is a natural boundary of $F\otimes\overline G$. Thus $F$ and $G$ are coprime while $F\otimes\overline G$ is not holomorphic at $s=1$, contrary to this expectation, and $F\otimes\overline G$ does not belong to $\Sel$.
+In particular, all diagonal coefficients in $[0,d^2]$ occur.
 
 By \Cref{lem:aut}, the diagonal coefficient $1/2$ in \Cref{thm:pair} rules out that the Satake parameters come from an automorphic representation.
 
@@ -192,8 +192,6 @@ Write $F_\pm$ for their finite standard $L$-functions. For every primitive Diric
 \]
 \end{theorem}
 
-In \Cref{cor:allboundary} the twists satisfy the usual orthogonality relations, yet every pairwise formal Rankin--Selberg convolution, including each diagonal one, has the natural boundary $\Real s=1$; every pair of distinct twists then contradicts the expectation recorded by Perelli. The extended Selberg class $\Sel^\sharp$ consists of the Dirichlet series, not identically zero, that satisfy the axioms of absolute convergence on $\Real s>1$, analytic continuation and functional equation of $\Sel$~\cite[Section~2]{Per1}. Perelli asked whether every $F\in\Sel^\sharp$ of positive degree has abscissa of absolute convergence $\sigma_a(F)=1$~\cite[Section~5, Problem~5.1]{Per2}; under the Selberg orthonormality conjecture this holds for every $F\in\Sel$ with $F\ne1$~\cite[Theorem~3.6(vi)]{Per1}. A variation of the construction for $d\ge25$ gives a representation as in \Cref{thm:twists} whose twists by all primitive Dirichlet characters converge absolutely on $\Real s\ge3/5$ (\Cref{thm:abs}). These functions lie in $\Sel$, have degree $d$ and satisfy $\sigma_a(F)\le3/5$, so the answer to Perelli's question is negative already in $\Sel$. Their diagonal sums are bounded.
-
 \subsection{Questions}
 
 Our method requires $d\ge7$, whereas a classification is known only for $d<2$.
@@ -228,7 +226,7 @@ In \Cref{sec:manyfixed} we use the bounds on $r_u$ and the reconstruction formul
 \]
 for the test functions in \eqref{eq:twsample} with $Rf=-f$, and the functional $\Vcal$ vanishes on \eqref{eq:twotests}. For the oscillatory test function in \Cref{sec:manyfinish} we estimate the error in \eqref{eq:twmaster} directly and obtain a main term of order $Z^{1-\tau}$, whereas a nontrivial factorization would give the smaller bound $O(Z^{1-1/(2d(d-1))})$ by \Cref{prop:product}.
 
-In \Cref{sec:main,sec:large,sec:twisted} we choose local data and deduce \Cref{thm:pair,thm:range,thm:large,thm:twists} from \Cref{thm:main}. The proof of \Cref{thm:main} occupies \Cref{sec:parameters,sec:reflection,sec:characters,sec:manyrecovery,sec:manyfixed,sec:manyfinish}, and \Cref{sec:absolute} treats absolute convergence. The public repository \url{https://github.com/FireflySentinel/selberg-orthogonality} contains a Lean formalization of the proof.
+In \Cref{sec:main,sec:large,sec:twisted} we choose local data and deduce \Cref{thm:pair,thm:range,thm:large,thm:twists} from \Cref{thm:main}. The proof of \Cref{thm:main} occupies \Cref{sec:parameters,sec:reflection,sec:characters,sec:manyrecovery,sec:manyfixed,sec:manyfinish}. The public repository \url{https://github.com/FireflySentinel/selberg-orthogonality} contains a Lean formalization of the proof.
 
 \section{Preliminaries}\label{sec:products}
 
@@ -469,43 +467,6 @@ The normalized prime sums need not converge. Let $\mathfrak b_0=1$, let $\mathfr
 \Cref{thm:prescription} with $t_\pm=\pm d\,\1_{\mathcal O}$ gives primitive functions $F_\pm$ with real coefficients such that each of $\pair{F_+}{F_+}$, $\pair{F_-}{F_-}$ and $-\pair{F_+}{F_-}$ equals $d^2\Sigma_{\mathcal O}(x)+O(1)$, where $\Sigma_{\mathcal O}(x)=\sum_{p\le x,\,p\in\mathcal O}1/p$. By \eqref{eq:blocks}, $\Sigma_{\mathcal O}(\mathfrak b_n)/\log\log \mathfrak b_n$ tends to one along odd $n$ and to zero along even $n$. Since $\Sigma_{\mathcal O}$ is nondecreasing and bounded by $\sum_{p\le x}1/p$, all three sums tend to infinity and, after division by $\log\log x$, have lower limit $0$ and upper limit $d^2$. The construction in the proof of \Cref{thm:prescription} gives $|a_{F_+}(p)|^2=d^2\1_{\mathcal O}(p)+o(1)$. Since $\pi(\mathfrak b_{n-1})=o(\pi(\mathfrak b_n))$, the mean $\pi(x)^{-1}\sum_{p\le x}|a_{F_+}(p)|^2$ tends to $d^2$ along $x=\mathfrak b_n$ with $n$ odd and to $0$ along even $n$.
 \end{example}
 
-For $F,G$ satisfying \eqref{eq:unit}, with local parameters $\alpha_{p,j}$ and $\alpha'_{p,j}$, the \emph{formal Rankin--Selberg convolution} is
-\[
- L(s,F\times\overline G)
- =\prod_p\prod_{j,j'=1}^d
-     (1-\alpha_{p,j}\overline{\alpha'_{p,j'}}p^{-s})^{-1}
- \qquad(\Real s>1).
-\]
-
-\Needspace{7\baselineskip}
-\begin{corollary}\label{cor:boundary}
-For every integer $d\ge7$ there are distinct primitive entire functions $F,G\in\Sel$ of degree $d$ with Euler products \eqref{eq:unit} and the same functional equation such that
-\[
- \pair{F}{F}=\log\log x+O(1),\qquad
- \pair{G}{G}=\log\log x+O(1),
-\]
-and the line $\Real s=1$ is a natural boundary for meromorphic continuation of $L(s,F\times\overline G)$.
-\end{corollary}
-
-\begin{proof}
-Let $(y_n)$ be a sequence of rational numbers in which each rational occurs infinitely often. We apply \Cref{thm:prescription} with $N=2$, $t_1(p)=1$ and $t_2(p)=p^{-iy_n}$ for $p\in\mathcal I_n$, and let $F,G$ be the resulting functions. Since $|t_1(p)|=|t_2(p)|=1$, the two diagonal estimates follow from \eqref{eq:prescription} and \eqref{eq:mertens}.
-
-Taking real parts in the absolutely convergent logarithmic expansion for $\Real s>1$ gives
-\[
- \log |L(s,F\times\overline G)|
-    =\Real\sum_{n\ge1}\sum_{p\in\mathcal I_n}p^{-s+iy_n}+O(1).
-\]
-Indeed, the coefficient of $p^{-s}$ in the logarithm is $a_F(p)\overline{a_G(p)}$, which we may replace by $p^{iy_n}$ with bounded total error by \eqref{eq:prescription}, and since all local parameters have modulus one, the higher powers contribute at most $d^2\sum_p\sum_{l\ge2}p^{-l}/l<\infty$ in absolute value.
-
-Let $s_n=1+1/\log \mathfrak b_n+iy_n$. The primes in $\mathcal I_n$ contribute at least $e^{-1}\Sigma_n$ to the sum at $s_n$, since $p^{-1/\log \mathfrak b_n}\ge e^{-1}$ there. The preceding intervals contribute $o(\Sigma_n)$ in absolute value by \eqref{eq:blocks}. The remaining primes contribute
-\[
- \sum_{p>\mathfrak b_n}p^{-1-1/\log \mathfrak b_n}
- \le\sum_{l\ge1}e^{-l}\sum_{\mathfrak b_n^l<p\le \mathfrak b_n^{l+1}}\frac1p
- \ll 1,
-\]
-since each inner sum is $\log(1+1/l)+O(1)$ by \eqref{eq:mertens}, uniformly in $n$ and $l$. Thus $\log|L(s_n,F\times\overline G)|\ge(e^{-1}+o(1))\Sigma_n\to\infty$. For each rational $y$ the subsequence with $y_n=y$ tends to $1+iy$. A meromorphic continuation to a disc centred on the line would have poles at all such points in the disc, which contradicts the isolation of poles.
-\end{proof}
-
 \section{Non-polynomial Euler products}\label{sec:large}
 
 For each $j\ge1$ we list the primes in $[2^j,2^{j+1})$ in increasing order, starting with index one, and let $\mathcal S_0$ consist of the primes whose indices in their respective intervals are divisible by $j^{39}$. For $\alpha\ge0$ let
@@ -608,42 +569,6 @@ By \Cref{thm:twisted-prescription} the errors at the primes are absolutely summa
 
 \begin{proof}[Proof of \Cref{thm:twists}]
 Apply \Cref{thm:twisted-prescription} with $t_\pm(p)=\pm1/2$. For every $\chi$ and every sufficiently large prime $p\nmid q_\chi$ the twisted coefficients $\chi(p)a_\pm(p)$ differ, since $a_\pm(p)=\pm\epsilon_p/2+O(p^{-\theta})$, so $F_{+,\chi}\ne F_{-,\chi}$. Equation~\eqref{eq:twpair} gives the asserted matrix by Mertens' formula. By \Cref{lem:aut}, the diagonal coefficient $1/4$ shows that $\Pi_\pm$ is not nearly equivalent to an automorphic representation.
-\end{proof}
-
-\subsection{Orthogonality within a family of twists}
-
-\begin{corollary}\label{cor:allboundary}
-For each $d\ge23$ there is a self-dual $\Pi$ with the local properties in \Cref{thm:twists} such that each $F_\chi$ is entire and primitive in $\Sel$, its completion and the dual completion have the analytic properties stated there, and for all $\chi,\nu\in\Ch$ and $u,v\in\R$,
-\begin{equation}\label{eq:allortho}
- \pair{F_\chi(\cdot+iu)}{F_\nu(\cdot+iv)}
-   =\1_{\{\chi=\nu,\ u=v\}}\log\log x+O_{\chi,\nu,u,v}(1).
-\end{equation}
-For every such pair the formal convolution with the dual has $\Real s=1$ as a natural boundary for meromorphic continuation. In particular $\Pi$ is not nearly equivalent to an automorphic representation.
-\end{corollary}
-
-\begin{proof}
-We choose a set $\mathcal S$ of primes for which $\sum_{p\in\mathcal S}1/p<\infty$ but $\sum_{p\in\mathcal S}(\log p)/p=\infty$, in a way that persists at every rational height. For $j\ge4$ put
-\[
- y_j=2\pi j!,\qquad \mathfrak q_j=\max\{k!:k!\le\sqrt j\},\qquad
- \mathcal S_j=\{p:y_j\le\log p\le y_j+j^{-1/2},\ p\equiv1\bmod \mathfrak q_j\}.
-\]
-By character orthogonality and the prime estimate of \Cref{lem:characters},
-\begin{equation}\label{eq:factorials}
- \sum_{p\in\mathcal S_j}\frac{\log p}{p}\sim\frac1{\sqrt j\,\varphi(\mathfrak q_j)},\qquad
- \sum_{p\in\mathcal S_j}\frac1p\sim\frac1{y_j\sqrt j\,\varphi(\mathfrak q_j)} .
-\end{equation}
-In the first sum partial summation gives the integral of $\dd x/(\varphi(\mathfrak q_j)x)$ with error $O(e^{-0.49y_j}(1+y_j)^4)$. The second estimate follows since $\log p\sim y_j$ uniformly. As $\mathfrak q_j\le\sqrt j$, the first series over $j$ diverges and the second converges.
-
-Take $\mathcal S=\bigcup_j\mathcal S_j$ and $t(p)=(1+\1_{\mathcal S}(p)/2)^{1/2}$. In \eqref{eq:allortho} we may replace $|a(p)|^2$ by one at bounded cost by \eqref{eq:twtraces} and \eqref{eq:factorials}. Partial summation with \Cref{lem:characters} gives the assertion for nonprincipal $\chi\bar\nu$. For the principal character and $u\ne v$ use the boundedness of $\int_2^x t^{-1-i(u-v)}\dd t/\log t$.
-
-Let $\chi_1=\chi\bar\nu$, modulo the least common multiple of the conductors. The convolution at $u=v=0$, omitting primes dividing $q_\chi q_\nu$, satisfies
-\begin{equation}\label{eq:ratiolog}
- \log\frac{\mathcal R_{\chi,\nu}(s)}{L(s,\chi_1)}
-    =\tfrac12\sum_{p\in\mathcal S}\chi_1(p)p^{-s}+\Upsilon(s)\qquad(\Real s>1).
-\end{equation}
-Here $\Upsilon$ is holomorphic on $\Real s>1-\theta$ by \eqref{eq:twtraces} and absolute convergence of the terms of exponent at least two. The right side is continuous up to $\Real s=1$.
-
-Fix $r\in\mathbb Q$. For all sufficiently large $j$ the integer $\mathfrak q_j$ is a multiple of $q_\chi q_\nu$ and $rj!$ is integral. Hence on $\mathcal S_j$ we have $\chi_1(p)=1$ and $p^{-ir}=1+O_r(j^{-1/2})$. By \eqref{eq:factorials} the real part of the derivative in \eqref{eq:ratiolog} tends to $-\infty$ along $s=\sigma+ir$, $\sigma\downarrow1$. A meromorphic continuation of the convolution would give one for the quotient, whose limit is finite and nonzero. Its logarithmic derivative would then be bounded there. The rational heights are dense, and translating by $i(u-v)$ or changing finitely many local factors preserves the natural boundary. The last assertion follows from \Cref{lem:aut}.
 \end{proof}
 
 \section{Parameters}\label{sec:parameters}
@@ -1249,59 +1174,6 @@ Finally, in $\Vcal(f)$ the leading oscillation in \eqref{eq:vphase} gives $\cos^
        +o(Z^{1-\tau}),
 \]
 since $\varpi>\tau$ by \ref{C1}. The integral is positive. Since $1/h=2/d$ and $\tau<1/(2d(d-1))$ by \ref{C1}, this asymptotic contradicts \Cref{prop:product}, with $\lambda=2\pi hD_\chi^{-2/d}$ and $\beta=\beta_\chi$, if $F_\chi$ factors nontrivially in $\Sel$. This completes the proof of \Cref{thm:main}.
-
-\section{Absolute convergence of the twists}\label{sec:absolute}
-
-For $t=0$ the Dirichlet coefficients of the unperturbed product vanish off perfect $d$th powers, which permits much smaller corrections at the primes.
-
-\begin{theorem}\label{thm:abs}
-For every integer $d\ge25$ there is a self-dual representation with the local data of \Cref{sec:localrep} for which every $F_\chi$, $\chi\in\Ch$, belongs to $\Sel$ and converges absolutely on $\Real s\ge3/5$. The completed twists and their duals are entire of finite order, bounded in vertical strips, and satisfy \eqref{eq:twfe}. Neither the representation nor any of its twists is nearly equivalent to an automorphic representation.
-\end{theorem}
-
-\begin{proof}
-Take $t(p)=0$ in the construction of \Cref{thm:twisted-prescription} and omit $\Vcal$ from \eqref{eq:tfunctional}. We use the following parameters and indicate the changes in the proof of \Cref{thm:main}. Since $P_0^*(T)=1+(-1)^dT^d$, the sequences $A$ and $b$ are supported on perfect $d$th powers and have modulus at most one. We keep $Y=L$ and $b_*=2.05$, and take
-\[
- \varpi=0.402,\quad \theta=0.4,\quad \ell=d(1/2-\varpi)\ge2.45,\quad
- \rho=0.145,\quad \gamma=0.09,\quad J=2,\quad \sigma_0=0.65.
-\]
-Thus $H=X^{0.855}$ and the interpolation uses linear polynomials. Condition \ref{C2} holds, so the matrix estimates of \Cref{sec:characters} apply.
-
-For the coefficients at composite integers (\Cref{sec:manyfixed}): for $2\le l\le22$ the coefficient in \eqref{eq:rub} is $(l+1)(c_p/2)^l$, since $d-2\ge23$. On this range we replace $\mathfrak m(p^l)$ in \eqref{eq:maj} by $C^lp^{-l\theta}$. The scaled majorant $\mathfrak m_*$ still satisfies \eqref{eq:hsum}, as $23(11/20-\theta)>1$. Thus \eqref{eq:twshort} and \eqref{eq:twanyshort} apply. In \eqref{eq:twprime} we have $1/2+\rho=0.645<0.65=\sigma_0$. In \eqref{eq:Ztw} the logarithms after subtraction of their linear terms, including difference quotients, are now $O_C(p^{-2\sigma_0}+p^{-23(\sigma_0-\theta)})$, again summable. Since $\sigma_0+2\gamma=0.83<0.855=1-\rho$, as in \ref{C8}, the proof of \Cref{lem:aggregate} gives \eqref{eq:manyactive} and \eqref{eq:manyinactive} with the new parameters.
-
-For the recovery (\Cref{sec:manyrecovery}): in the proof of \Cref{prop:manyerror} we can take $W=S(-Rf)$ directly, since $\sum_m|A(m)|m^{-\varpi}\le\sum_{r\ge1}r^{-d\varpi}<\infty$. Define $Ef=\Delta W$ as before. The integral of \eqref{eq:gammaratio} against $(1+|t|)^v$ is $O(L^{1+v-\ell})$ for $0\le v\le1.4$. In particular $\sup_I|W_\chi|+\Var_I W_\chi\ll X^{-\varpi}q^{-\ell}\norm{f_\chi}_\varpi$. On active coordinates we subtract the linear Taylor polynomial at $X$. For $\Real s=\varpi$ and $x\in I$,
-\[
- \big|(x/X)^{-s}-1+s(x/X-1)\big|
-          \ll \big((1+|s|)|x/X-1|\big)^{1.4}.
-\]
-Indeed, when $(1+|s|)|x/X-1|\le1$ this follows from the second derivative, and otherwise we bound the three terms separately. Thus the remainders are $O(X^{-\varpi-1.4\rho}q^{-\ell}\norm{f_\chi}_\varpi)$, with $\varpi+1.4\rho=0.605$. Their suprema sum to $O(X^{-0.605}\norm f)$.
-
-For inactive inputs we use \Cref{lem:characters} in \eqref{eq:recovermom}, with the variation bound for $W_\chi$ and the row bound \eqref{eq:Minverse} for the inverse. Their projected contribution to each active output is
-\[
- \ll X^{-\varpi-0.34-0.09(\ell-b_*-0.001)}\norm f ,
-\]
-where $0.51+\rho-1=-0.345<-0.34$, the exponent $0.51$ bounding $1/2$ together with the factors $X^{O(\eps_1)}$ and the logarithms from \Cref{lem:characters}. Hence \eqref{eq:manyerror} holds with $X^{-0.604}$ in place of $X^{-1-\delta_1}$. The inactive output is $W_\chi$, and the absolute sum at $1$ is $O(\norm f)$.
-
-In \eqref{eq:UandJ} the bound $\sum_m|b(m)|m^{-0.604}<\infty$ preserves the active bound for $Uf$. Integrating on both parts gives
-\[
- \norm U\ll Y^{1-\varpi-0.604}
-  +L^{1-\ell}\sup_{q\ge1}q^{-\ell}
-         \big(Y^{1-2\varpi}+q^{(1-2\varpi)/\gamma}\big)=o(1)
-\]
-since $\gamma\ell>1-2\varpi$. For the basis vectors of \Cref{prop:twrecover}, a change of variables in each term of $\mathcal Je$ gives $\norm{(\mathcal Je)_\chi}_\varpi\ll B_{\chi e}X^{-\varpi}\log X\sum_m|b(m)|m^{-1+\varpi}\ll B_{\chi e}X^{-\varpi}\log X$. Summing by rows gives $\sum_{e\text{ on }I}\norm{\mathcal Ke}\ll X^{-\varpi}\log X$. The recovery identity follows by the same Dirichlet inversion.
-
-For the fixed point (\Cref{sec:manyfixed}): in the proof of \Cref{lem:Ev} the Taylor remainders are estimated by \eqref{eq:twshort} and the projected linear polynomials by \eqref{eq:manyactive}. The active contribution per interval is $O(X^{0.855-\theta-0.604}(\log X)^{-4}\norm f)$. For inactive coordinates partial summation with \eqref{eq:manyinactive} and the variation bound gives
-\[
- \ll X^{0.652-\theta-\varpi-0.09(\ell-b_*-0.001)}\norm f .
-\]
-After summing over the $O(X^{0.145})$ intervals in a dyadic range, the two contributions are $O((X^{-0.004}+X^{-0.04091})\norm f)$. This proves the boundedness of $\mathcal E_u$ and its difference quotients. As $\varpi>\theta$, the sum over $e$ of the resulting bounds on $\mathcal Ke$ is $o(X^{-\theta}(\log X)^{-3})$. The $\Dcal$ term of \eqref{eq:tfunctional} is controlled by \eqref{eq:manyactive}. Thus the argument of \Cref{prop:twfixed} applies without $\Vcal$, giving real coefficients and \eqref{eq:tests0} for \eqref{eq:twotests}. The Mellin argument in \Cref{sec:manyfinish} gives the claimed analytic properties.
-
-Finally $|a(p)|\ll p^{-0.4}(\log p)^{-3}$. By \eqref{eq:localbound},
-\[
- \sum_p |a(p)|p^{-3/5}\ll\sum_p\frac1{p(\log p)^3}<\infty,\qquad
- \sum_p\sum_{l\ge2}|a(p^l)|p^{-3l/5}\ll_d\sum_p p^{-6/5}<\infty .
-\]
-This proves absolute convergence on $\Real s\ge3/5$, also after twisting. The bounded diagonal prime sum contradicts \Cref{lem:aut} for any representation nearly equivalent to an automorphic one.
-\end{proof}
 
 \pdfbookmark[1]{AI Declaration}{ai-declaration}
 \subsection*{AI Declaration}
