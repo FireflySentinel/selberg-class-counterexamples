@@ -9,8 +9,6 @@ public import Mathlib.Tactic.FieldSimp
 
 @[expose] public section
 
-/-! # Polynomial bounds on vertical lines -/
-
 noncomputable section
 open Real Filter Finset
 namespace Selberg

@@ -8,8 +8,6 @@ public import Mathlib.NumberTheory.LSeries.Injectivity
 
 @[expose] public section
 
-/-! # The degree gap and primitive factorization in the Selberg class -/
-
 noncomputable section
 open Real Filter
 open scoped Topology ComplexConjugate

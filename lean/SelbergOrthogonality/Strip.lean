@@ -6,12 +6,6 @@ public import Mathlib.Analysis.SpecialFunctions.Gaussian.GaussianIntegral
 
 @[expose] public section
 
-/-! # A contour shift for entire functions of arbitrary finite order
-
-The factor exp(-cos z) has double exponential decay in |Re z| ≤ 1.
-We center the original variable at its only possible pole before scaling.
--/
-
 noncomputable section
 open Real MeasureTheory Filter Set
 open scoped Topology

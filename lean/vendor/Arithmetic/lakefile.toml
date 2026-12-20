@@ -1,0 +1,30 @@
+name = "Arithmetic"
+defaultTargets = ["Definitions", "Lib", "New", "Theorems"]
+
+[leanOptions]
+autoImplicit = false
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "56a005855ea17e0b0958f73ec801ae140b0a1679"
+
+[[lean_lib]]
+name = "Definitions"
+srcDir = "src"
+globs = ["Definitions.+"]
+
+[[lean_lib]]
+name = "Lib"
+srcDir = "src"
+globs = ["Lib.+"]
+
+[[lean_lib]]
+name = "New"
+srcDir = "src"
+globs = ["New.+"]
+
+[[lean_lib]]
+name = "Theorems"
+srcDir = "src"
+globs = ["Theorems.+"]

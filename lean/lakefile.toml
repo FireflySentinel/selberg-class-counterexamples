@@ -7,10 +7,12 @@ autoImplicit = false
 relaxedAutoImplicit = false
 
 [[require]]
-name = "GRH"
-git = "https://github.com/lsernau/grh-lean"
-rev = "72fead102f663d5c7a407964a13dc0cf9d977207"
-subDir = "grh-compact"
+name = "Arithmetic"
+path = "vendor/Arithmetic"
+
+[[require]]
+name = "PrimeNumberTheoremAnd"
+path = "vendor/PrimeNumberTheoremAnd"
 
 [[require]]
 name = "mathlib"
@@ -18,9 +20,13 @@ git = "https://github.com/leanprover-community/mathlib4"
 rev = "56a005855ea17e0b0958f73ec801ae140b0a1679"
 
 [[lean_lib]]
+name = "SelbergDefinitions"
+globs = ["SelbergDefinitions", "SelbergDefinitions.+"]
+
+[[lean_lib]]
 name = "SelbergOrthogonality"
 globs = ["SelbergOrthogonality", "SelbergOrthogonality.+"]
 
 [[lean_lib]]
 name = "SelbergChallenge"
-globs = ["SelbergChallenge", "SelbergChallenge.+"]
+globs = ["SelbergChallenge"]

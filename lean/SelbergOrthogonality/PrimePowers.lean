@@ -4,8 +4,6 @@ public import SelbergOrthogonality.EulerProduct
 
 @[expose] public section
 
-/-! # Multiplicative completion of prescribed prime-power coefficients -/
-
 noncomputable section
 open Real Finset
 namespace Selberg

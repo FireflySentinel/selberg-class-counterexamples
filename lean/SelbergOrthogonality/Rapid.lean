@@ -1,10 +1,9 @@
 module
 
 public import SelbergOrthogonality.CoefficientBound
+public import SelbergOrthogonality.MellinGrowth
 
 @[expose] public section
-
-/-! # Rapid decay of the coefficients in degree below one -/
 
 noncomputable section
 open Real Filter MeasureTheory Asymptotics

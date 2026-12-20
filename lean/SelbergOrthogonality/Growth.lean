@@ -1,5 +1,6 @@
 module
 
+public import SelbergDefinitions.Growth
 public import SelbergOrthogonality.Definitions
 public import Mathlib.Analysis.SpecialFunctions.Gamma.Beta
 public import Mathlib.NumberTheory.Harmonic.Bounds
@@ -10,15 +11,10 @@ public import Mathlib.Tactic.Ring
 
 @[expose] public section
 
-/-! # Global growth estimates for the completion factors -/
-
 noncomputable section
 open Filter Finset Real
 open scoped Topology
 namespace Selberg
-
-def QuadraticGrowth (g : ℂ → ℂ) : Prop :=
-  ∃ C : ℝ, 0 < C ∧ ∀ z : ℂ, ‖g z‖ ≤ exp (C * (1 + ‖z‖)^2)
 
 theorem QuadraticGrowth.finiteOrder {g : ℂ → ℂ} (hg : QuadraticGrowth g) :
     FiniteOrder g := by
@@ -109,7 +105,6 @@ private theorem gamma_limit_estimate (z : ℂ) {n : ℕ} (hn : 0 < n) :
         ← mul_sum, hu]
       linarith [mul_le_mul_of_nonneg_left hsum (show 0 ≤ ‖z‖^2 / 2 by positivity)]
 
-/-- A quadratic bound from Euler's limit, valid also at the zeros of 1/Γ. -/
 theorem reciprocal_gamma_growth : QuadraticGrowth (fun z => (Complex.Gamma z)⁻¹) := by
   have hs := reciprocalSum_nonneg
   refine ⟨2 + reciprocalSum, by positivity, fun z => ?_⟩

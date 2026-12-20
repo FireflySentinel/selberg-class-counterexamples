@@ -17,10 +17,17 @@ jobs:
       run:
         working-directory: lean
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
+      - name: Check for unfinished proofs
+        run: |
+          if git grep -n -w -E 'sorry|admit' -- '*.lean' ':!SelbergChallenge.lean'; then
+            exit 1
+          else
+            test "$?" -eq 1
+          fi
       - name: Free disk space and add swap
         # `lake comparator` exports and replays the proof together with everything it depends on,
-        # including the proof of the Riemann hypothesis in the GRH package.
+        # including the proof of the Riemann hypothesis in vendor/Arithmetic.
         working-directory: /
         run: |
           sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL
@@ -36,18 +43,18 @@ jobs:
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
       - name: Fetch the Mathlib cache
         run: lake exe mathlib/cache get
-      - name: Fetch the compiled GRH package
-        run: ./fetch-grh-cache.sh
-      - name: Build
-        run: lake build
-      - name: Check axioms of the main theorems
+      - name: Download compiled dependencies from the GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
-          names="large_sums exists_primitive_factorization primitive_factors prescribed_loglog nonnegative_loglog small_abscissa not_diagonalConjecture not_primitiveDiagonalConjecture not_mixedConjecture"
-          { echo 'import SelbergOrthogonality'; for t in $names; do echo "#print axioms Selberg.$t"; done; } > /tmp/axioms.lean
-          lake env lean /tmp/axioms.lean | tee /tmp/axioms.raw
-          tr '\n' ' ' < /tmp/axioms.raw | tr -s ' ' > /tmp/axioms.out
-          if grep -q sorryAx /tmp/axioms.out; then echo "sorry found"; exit 1; fi
-          test "$(grep -o 'depends on axioms: \[propext, Classical.choice, Quot.sound\]' /tmp/axioms.out | wc -l)" -eq "$(echo $names | wc -w)"
+          gh release download selberg-deps-lean4.35.0 --repo "$GITHUB_REPOSITORY" \
+            --pattern selberg-deps-lean4.35.0-linux-x86_64.tar.zst --output "$RUNNER_TEMP/selberg-deps.tar.zst"
+          tar --zstd -xf "$RUNNER_TEMP/selberg-deps.tar.zst"
+          lake build --no-build Arithmetic/Theorems PrimeNumberTheoremAnd/PrimeNumberTheoremAnd
+      - name: Build the proof library
+        run: lake build SelbergOrthogonality
+      - name: Build the challenge statements
+        run: lake build SelbergChallenge
       - name: Install bubblewrap for lake comparator
         run: |
           sudo apt-get update -qq

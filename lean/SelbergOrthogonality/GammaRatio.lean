@@ -4,14 +4,11 @@ public import SelbergOrthogonality.Vertical
 
 @[expose] public section
 
-/-! # Bounds for ratios of gamma factors from the beta integral -/
-
 noncomputable section
 open Real Filter Finset MeasureTheory
 open Complex (Gamma)
 namespace Selberg
 
-/-- Positive shifts give a uniform bound by taking absolute values in Euler's integral. -/
 theorem gamma_beta {z : ℂ} {b : ℝ} (hz : 0 < z.re) (hb : 0 < b) (a : ℝ) :
     Upper (fun t => Gamma (vertical z a t) * (Gamma (vertical (z+b) a t))⁻¹) 0 := by
   let M := ∫ x : ℝ in (0:ℝ)..1, x ^ (z.re-1) * ‖(1 - (x:ℂ)) ^ ((b:ℂ) - 1)‖

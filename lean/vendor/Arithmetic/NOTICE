@@ -1,0 +1,25 @@
+abc, Riemann, Vojta and related theorems, in Lean 4
+Copyright 2026 Anthropic, PBC
+
+This product is licensed under the Apache License, Version 2.0 (see LICENSE).
+
+This product is a rewriting of the public Lean proof in the release of Alpöge et al. (https://math.mit.edu/~drew/alpoge-anon-claude/).
+The definitions in src/Definitions and the statements of the stronger forms in src/Theorems are adapted, with
+changes, from the statement files of that release, and lakefile.toml is adapted from it. The other Lean files were
+written with that release's proofs as a guide.
+The material from the release is included under Apache 2.0.
+
+This product depends on, but does not include, Lean 4 (https://github.com/leanprover/lean4) and Mathlib
+(https://github.com/leanprover-community/mathlib4), both under the Apache License, Version 2.0, and Mathlib's
+dependencies. The build tool fetches Mathlib and its dependencies from their public repositories at the revisions
+pinned in lake-manifest.json: batteries, aesop, Qq, ProofWidgets4, import-graph, LeanSearchClient and plausible
+under the Apache License, Version 2.0, and Cli (leanprover/lean4-cli) under the MIT License (Copyright (c) 2021
+mhuisi).
+
+Some declarations, or parts of their proofs, adapt definitions, statements and proofs from Mathlib, with changes
+(copyright the Mathlib authors, Apache License, Version 2.0).
+See ATTRIBUTION.md.
+
+The .lean files in src/ are modified copies of files of abc-lean (https://github.com/lsernau/abc-lean, revision 6b1a33c1a32933e35fb9584b09ac00f74f4eea16): the retained files come from src/Theorems/Riemann.lean and its dependencies. They were converted to Lean modules, stripped of comments and ported from Lean 4.36.0 and Mathlib fc4f59e5 to Lean 4.35.0 and Mathlib 56a00585. src/Lib/Compat.lean and the files in src/Lib/Compat supply declarations of Mathlib fc4f59e5 that Mathlib 56a00585 lacks, with statements and proofs copied or adapted from Mathlib (copyright the Mathlib authors, Apache License, Version 2.0). lakefile.toml is adapted from the lakefile.toml of abc-lean.
+
+Unused files and declarations were removed for the Selberg formalization. Imports and proofs were adjusted accordingly.

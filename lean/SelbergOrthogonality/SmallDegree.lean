@@ -5,8 +5,6 @@ public import Mathlib.NumberTheory.LSeries.Deriv
 
 @[expose] public section
 
-/-! # The open interval (0,1) contains no degree -/
-
 noncomputable section
 open Real Filter Finset
 open scoped Topology

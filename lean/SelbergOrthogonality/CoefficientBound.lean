@@ -4,8 +4,6 @@ public import SelbergOrthogonality.Extraction
 
 @[expose] public section
 
-/-! # A coefficient bound from any polynomial estimate on a left vertical line -/
-
 noncomputable section
 open Real MeasureTheory
 namespace Selberg

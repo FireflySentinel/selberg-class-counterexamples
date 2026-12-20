@@ -1,89 +1,162 @@
-import SelbergChallenge.Statement
+module
 
-/-!
-# Counterexamples to Selberg's orthogonality conjectures
+public import SelbergDefinitions
 
-For `F, G` in the Selberg class with Dirichlet coefficients `a_F(n)`, `a_G(n)`, consider the sum of
-`a_F(p) conj(a_G(p)) / p` over the primes `p ≤ x`. Selberg conjectured that for every `F` the sum
-for `F = G` is `n_F log log x + O(1)` with an integer `n_F`, that `n_F = 1` if `F` is primitive, and
-that the sum for two distinct primitive functions is bounded. All three assertions are false.
+public section
 
-This file states the main results. The `SelbergChallenge` library imports only Mathlib. The definitions
-are in `SelbergChallenge/Statement.lean`, with the same text as `SelbergOrthogonality/Statement.lean`.
+open Filter Finset Topology
 
-* `Selberg.large_sums`: Theorem 1.3.
-* `Selberg.exists_primitive_factorization`: every function of the Selberg class is a finite product of
-  primitive functions (the empty product is `1`).
-* `Selberg.primitive_factors`: Theorem 1.4, for every two functions as in Theorem 1.3 and all their
-  factorizations into primitive functions.
-* `Selberg.prescribed_loglog`: Corollary 3.5.
-* `Selberg.nonnegative_loglog`: every `α ≥ 0` is the coefficient of `log log x` in a diagonal sum with
-  bounded remainder.
-* `Selberg.small_abscissa`: Theorem A.1.
-* `Selberg.not_diagonalConjecture`, `Selberg.not_primitiveDiagonalConjecture`: both parts of
-  Conjecture 1.1 are false.
-* `Selberg.not_mixedConjecture`: Conjecture 1.2 is false.
--/
-
-open Real Filter Finset
 namespace Selberg
 
-/-- Theorem 1.3. There are two entire functions `F_+, F_-` of degree `101` in the Selberg class with
-real coefficients and the same functional equation whose sums over primes are `ε δ W(x) + O(1)`. -/
-theorem large_sums : ∃ F : ℤˣ → Coeff, LargeSums F := by
-  sorry
+theorem range_theorem :
+    ∀ d N : ℕ, 5 ≤ d → 1 ≤ N → ∀ M : Matrix (Fin N) (Fin N) ℂ, M.IsHermitian →
+      ((∃ F, Realizes d N M F) ↔ M ∈ rangeSet d N) ∧
+      ((∃ F, Realizes d N M F ∧ ∀ j, RealCoeff (F j)) ↔ M ∈ realRangeSet d N) ∧
+      (M ∈ rangeSet d N → ∃ F, Realizes d N M F ∧ SameEntireFE d F) ∧
+      (M ∈ realRangeSet d N → ∃ F, Realizes d N M F ∧ SameEntireFE d F ∧ ∀ j, RealCoeff (F j)) :=
+  by sorry
 
-/-- Every function of the Selberg class is a product of primitive functions. -/
-theorem exists_primitive_factorization {a : Coeff} (ha : SelbergClass a) :
-    ∃ (m : ℕ) (f : Fin m → Coeff), (∀ i, PrimitiveFunction (f i)) ∧ ∏ i, f i = a := by
-  sorry
+theorem twists_theorem :
+    ∀ d : ℕ, 11 ≤ d → ∃ L₀ : ℕ, ∀ L : ℕ, L₀ ≤ L → ∃ π : Bool → UnramifiedRepresentation d,
+      (∀ i, (π i).SelfDual ∧ (π i).TrivialCentralCharacter ∧ (π i).EverywhereTempered ∧
+        (π i).LocallyGeneric ∧ (π i).RegularAlgebraic ∧ (π i).param.arch = archTwists d L ∧
+        (π i).DistinctSatake ∧ ¬ (π i).NearlyEquivalentToAutomorphic) ∧
+      ∀ χ : PrimChar, twist (π true).finiteL χ ≠ twist (π false).finiteL χ ∧
+        (∀ i, PrimitiveFunction (twist (π i).finiteL χ) ∧ IsEntire (twist (π i).finiteL χ) ∧
+          ∃ Λ : ℂ → ℂ, TwistCompletion d L χ (π i).finiteL Λ ∧ FiniteOrder Λ ∧ BoundedStrips Λ ∧
+            ∀ s : ℂ, Λ s = 0 → s.re = 1 / 2) ∧
+        ∀ i j, SumAsymp (twist (π i).finiteL χ) (twist (π j).finiteL χ) 1 loglog :=
+  by sorry
 
-/-- Theorem 1.4. Factor `F_+` and `F_-` from Theorem 1.3 into primitive functions in any way. There
-are distinct factors `P = U i` of `F_+` and `Q = V j` of `F_-` and a constant `c > 0` such that both
-diagonal sums and the negative of the real part of the mixed sum are at least `c log x` for
-infinitely many `x = 2^l`. -/
-theorem primitive_factors {F : ℤˣ → Coeff} (hF : LargeSums F) {h k : ℕ}
-    (U : Fin h → Coeff) (V : Fin k → Coeff)
-    (hU : ∀ i, PrimitiveFunction (U i)) (hV : ∀ j, PrimitiveFunction (V j))
-    (hUF : ∏ i, U i = F 1) (hVF : ∏ j, V j = F (-1)) :
-    ∃ i j, U i ≠ V j ∧ ∃ c : ℝ, 0 < c ∧ ∃ᶠ l : ℕ in atTop,
-      c * log (2 ^ l) ≤ min (diag (U i) (2 ^ l))
-        (min (diag (V j) (2 ^ l)) (-(corr (U i) (V j) (2 ^ l)).re)) := by
-  sorry
+theorem main_theorem :
+    ∀ d : ℕ, 5 ≤ d → ∀ (n : ℕ) (S : Fin n → LocalData),
+      (∀ i, ∃ C₀ L₀, IsLocalData d (S i) C₀ L₀) →
+      ∃ L₁ : ℕ, ∀ L : ℕ, L₁ ≤ L → ∃ (ε : ℕ → ℤˣ) (c : Fin n → ℕ → ℂ), ∀ i,
+        (∀ p : ℕ, p.Prime → L ≤ p →
+          ‖c i p‖ ≤ (p : ℝ) ^ (-thetaMain d) * Real.log p ^ (-3 : ℝ)) ∧
+        BaseConclusion d L (localCoeff (S i) L ε (c i)) ∧
+        ((∃ L₀, RealData (S i) L₀) → RealCoeff (localCoeff (S i) L ε (c i))) :=
+  by sorry
 
-/-- Corollary 3.5. There is a family `(G_t)` of entire functions of degree `101` in the Selberg class,
-all with the same functional equation, such that the sum for `G_t` and `G_v` is
-`t v log log x + O(1)`. -/
-theorem prescribed_loglog :
-    ∃ (A : Archimedean) (G : ℝ → Coeff) (g : ℝ → ℂ → ℂ), A.degree = 101 ∧
-      (∀ t, SelbergClass (G t) ∧ Continuation (G t) A 0 (g t)) ∧
-      ∀ t v : ℝ, ∃ C : ℝ, ∀ᶠ x : ℝ in atTop,
-        ‖corr (G t) (G v) x - ((t * v * log (log x) : ℝ) : ℂ)‖ ≤ C := by
-  sorry
+theorem prescription_theorem :
+    ∀ d N : ℕ, 5 ≤ d → 1 ≤ N → ∀ t : Fin N → ℕ → ℂ, (∀ j p, p.Prime → ‖t j p‖ ≤ d) →
+      (∃ F, PrescriptionFamily d N t F) ∧
+      ((∀ j p, p.Prime → (t j p).im = 0) → ∃ F, PrescriptionFamily d N t F ∧ ∀ j, RealCoeff (F j)) :=
+  by sorry
 
-/-- Every `α ≥ 0` is the coefficient of `log log x` in the diagonal sum of an entire function of degree
-`101` in the Selberg class, with bounded remainder. -/
-theorem nonnegative_loglog {α : ℝ} (hα : 0 ≤ α) :
-    ∃ (a : Coeff) (A : Archimedean) (g : ℂ → ℂ), SelbergClass a ∧ A.degree = 101 ∧
-      Continuation a A 0 g ∧
-      ∃ C : ℝ, ∀ᶠ x : ℝ in atTop, |diag a x - α * log (log x)| ≤ C := by
-  sorry
+theorem boundary_theorem :
+    ∀ d N : ℕ, 5 ≤ d → 1 ≤ N → ∃ (F : Fin N → Coeff) (α : Fin N → ℕ → Fin d → ℂ),
+      Function.Injective F ∧ (∀ i, PrimitiveFunction (F i)) ∧ SameEntireFE d F ∧
+      (∀ i, RealCoeff (F i)) ∧ (∀ i, UnitEuler d (F i) (α i)) ∧
+      (∀ i j, ∃ c : ℂ, Tendsto (fun x => corr (F i) (F j) x -
+        (if i = j then 1 else 0) * loglog x) atTop (𝓝 c)) ∧
+      (∀ i j, NaturalBoundary (rankinSelberg (α i) (α j)) ∧
+        NaturalBoundary (pointwise (F i) (F j))) :=
+  by sorry
 
-/-- Theorem A.1. There is an entire function of degree `25` in the Selberg class with abscissa of
-absolute convergence at most `3/5` and bounded diagonal sum. -/
-theorem small_abscissa : ∃ a : Coeff, SmallAbscissa a := by
-  sorry
+theorem large_theorem :
+    ∀ d : ℕ, 5 ≤ d → ∃ Fp Fm : Coeff, Fp ≠ Fm ∧ PrimitiveFunction Fp ∧ PrimitiveFunction Fm ∧
+      SameEntireFE d ![Fp, Fm] ∧ RealCoeff Fp ∧ RealCoeff Fm ∧ LinearEuler Fp ∧ LinearEuler Fm ∧
+      SumAsymp Fp Fp 1 Real.log ∧ SumAsymp Fm Fm 1 Real.log ∧ SumAsymp Fp Fm (-1) Real.log ∧
+      ¬ PolynomialEuler Fp ∧ ¬ PolynomialEuler Fm ∧
+      (¬ ∃ C : ℝ, ∀ p : ℕ, p.Prime → ‖Fp p‖ ≤ C) ∧ (¬ ∃ C : ℝ, ∀ p : ℕ, p.Prime → ‖Fm p‖ ≤ C) :=
+  by sorry
 
-/-- The first part of Conjecture 1.1 is false. -/
-theorem not_diagonalConjecture : ¬ DiagonalConjecture := by
-  sorry
+theorem density_theorem :
+    RangeConstruction DensityZeros ∧ LargeConstruction DensityZeros ∧
+      BoundaryConstruction DensityZeros :=
+  by sorry
 
-/-- The second part of Conjecture 1.1 is false. -/
-theorem not_primitiveDiagonalConjecture : ¬ PrimitiveDiagonalConjecture := by
-  sorry
+theorem nearOne_theorem :
+    ∃ d₀ : ℕ, ∀ d : ℕ, d₀ ≤ d → ∀ ℓ : ℕ, ℓ.Prime → ∃ n₀ : ℕ, ∀ n : ℕ, n₀ ≤ n →
+      ∃ a₀ : ℝ, 0 < a₀ ∧ ∀ x : ℝ, 0 < x → x < a₀ →
+        (∃ (F : Coeff) (g : ℂ → ℂ), NearSetting d ((ℓ : ℝ) ^ n) F 2 g ∧ g 1 ≠ 0 ∧
+          analyticOrderAt g (1 - x) = 1 ∧ Positivity F) ∧
+        ∃ (F : Coeff) (g : ℂ → ℂ), NearSetting d ((ℓ : ℝ) ^ n) F 0 g ∧
+          analyticOrderAt g (1 - x) = 1 :=
+  by sorry
 
-/-- Conjecture 1.2 is false. -/
-theorem not_mixedConjecture : ¬ MixedConjecture := by
-  sorry
+theorem one_theorem :
+    ∃ d₀ : ℕ, ∀ d : ℕ, d₀ ≤ d → ∀ ℓ : ℕ, ℓ.Prime → ∃ n₀ : ℕ, ∀ n : ℕ, n₀ ≤ n →
+      ∃ (F : Coeff) (g : ℂ → ℂ) (b : Coeff), NearSetting d ((ℓ : ℝ) ^ n) F 0 g ∧
+        analyticOrderAt g 1 = 1 ∧ (∀ s : ℂ, 1 ≤ s.re → g s = 0 → s = 1) ∧ LogCoeff F b ∧
+        (fun x : ℝ => (∑ k ∈ Icc 1 ⌊x⌋₊, b k * Real.log k) + x) =o[atTop] fun x : ℝ => (x : ℂ) :=
+  by sorry
+
+theorem rhDiag_theorem :
+    ∀ a : Coeff, SelbergClass a → ∀ (A : Archimedean) (m : ℕ) (g : ℂ → ℂ), Continuation a A m g →
+      (∃ T₀ : ℝ, ∀ s : ℂ, 1 / 2 < s.re → s.re < 1 → T₀ < s.im → g s ≠ 0) →
+      ∃ C : ℝ, ∀ᶠ x : ℝ in atTop, ‖corr a a x‖ ≤ C * loglog x :=
+  by sorry
+
+theorem rh_theorem :
+    (∀ d : ℕ, 5 ≤ d → ∃ L₀ : ℕ, ∀ L : ℕ, L₀ ≤ L →
+      ∃ (F : Coeff) (α : ℕ → Fin d → ℂ), PrimitiveFunction F ∧ IsEntire F ∧ HasDegree F d ∧
+        RealCoeff F ∧ UnitEuler d F α ∧
+        (∀ χ : PrimChar, χ.q = 1 → PrimitiveFunction (twist F χ) ∧ IsEntire (twist F χ) ∧
+          Summable (fun p : Nat.Primes => ‖twist F χ p‖ ^ 2 / (p : ℝ)) ∧
+          ∃ Λ : ℂ → ℂ, TwistCompletion d L χ F Λ ∧ FiniteOrder Λ ∧ BoundedStrips Λ ∧
+            ∀ s : ℂ, Λ s = 0 → s.re = 1 / 2 ∧ deriv Λ s ≠ 0) ∧
+        ¬ NearlyAutomorphic (satakeOf α)) ∧
+    (∀ d : ℕ, 9 ≤ d → ∃ L₀ : ℕ, ∀ L : ℕ, L₀ ≤ L →
+      ∃ (F : Coeff) (α : ℕ → Fin d → ℂ), PrimitiveFunction F ∧ IsEntire F ∧ HasDegree F d ∧
+        RealCoeff F ∧ UnitEuler d F α ∧
+        (∀ χ : PrimChar, PrimitiveFunction (twist F χ) ∧ IsEntire (twist F χ) ∧
+          Summable (fun p : Nat.Primes => ‖twist F χ p‖ ^ 2 / (p : ℝ)) ∧
+          ∃ Λ : ℂ → ℂ, TwistCompletion d L χ F Λ ∧ FiniteOrder Λ ∧ BoundedStrips Λ ∧
+            ∀ s : ℂ, Λ s = 0 → s.re = 1 / 2 ∧ deriv Λ s ≠ 0) ∧
+        ¬ NearlyAutomorphic (satakeOf α)) :=
+  by sorry
+
+theorem rhDegree_theorem :
+    ∀ d : ℝ, 4 < d → ∃ Q₀ : ℝ, ∀ Q : ℝ, Q₀ ≤ Q → ∃ (F : Coeff) (Λ : ℂ → ℂ),
+      SelbergClass F ∧ IsEntire F ∧ HasDegree F d ∧ OurFE d Q F Λ ∧ RealCoeff F ∧
+      CompletelyMultiplicative F ∧ Summable (fun p : Nat.Primes => ‖F p‖ / (p : ℝ)) ∧
+      ∀ s : ℂ, Λ s = 0 → s.re = 1 / 2 ∧ deriv Λ s ≠ 0 :=
+  by sorry
+
+theorem noPrime_theorem :
+    NoPrimeIn SelbergClass ∧ NoPrimeIn fun a => SelbergClass a ∧ RiemannHypothesis a :=
+  by sorry
+
+theorem ufd_theorem :
+    ∃ χ₃ : DirichletCharacter ℂ 3, χ₃.IsPrimitive ∧ χ₃.Odd ∧ χ₃ ^ 2 = 1 ∧
+    ∃ χ₄ : DirichletCharacter ℂ 4, χ₄.IsPrimitive ∧ χ₄.Odd ∧ χ₄ ^ 2 = 1 ∧
+      ∃ U₃ U₄ : Coeff, SelbergClass U₃ ∧ SelbergClass U₄ ∧ IsEntire U₃ ∧ IsEntire U₄ ∧
+        HasDegree U₃ 6 ∧ HasDegree U₄ 6 ∧ U₃ * dirichletCoeff χ₄ = U₄ * dirichletCoeff χ₃ ∧
+        RiemannHypothesis U₃ ∧ RiemannHypothesis U₄ ∧
+        ¬ DividesIn SelbergClass (dirichletCoeff χ₃) U₃ ∧
+        ¬ DividesIn SelbergClass (dirichletCoeff χ₄) U₄ ∧
+        HasDegree (U₃ * dirichletCoeff χ₄) 7 ∧ RiemannHypothesis (U₃ * dirichletCoeff χ₄) ∧
+        ∃ l₁ l₂ : List Coeff, (∀ P ∈ l₁, PrimitiveFunction P) ∧ (∀ P ∈ l₂, PrimitiveFunction P) ∧
+          l₁.prod = U₃ * dirichletCoeff χ₄ ∧ l₂.prod = U₃ * dirichletCoeff χ₄ ∧
+          dirichletCoeff χ₃ ∈ l₁ ∧ dirichletCoeff χ₃ ∉ l₂ :=
+  by sorry
+
+theorem densityUpper_theorem :
+    ∀ a : Coeff, SelbergClass a → ∀ d : ℝ, HasDegree a d →
+      ∀ (A : Archimedean) (m : ℕ) (g : ℂ → ℂ), Continuation a A m g →
+      ∀ σ : ℝ, 1 / 2 ≤ σ → σ ≤ 1 → ∀ ε : ℝ, 0 < ε → ∃ C : ℝ, ∀ᶠ T : ℝ in atTop,
+        zeroCount g σ T ≤ C * T ^ (min 1 (max 3 d * (1 - σ)) + ε) :=
+  by sorry
+
+theorem combined_theorem :
+    ∀ c ϑ : ℝ, 0 < c → 0 < ϑ → ϑ < 1 → ∀ d : ℝ, 3 < d → ∀ b : ℝ,
+      max (1 / d) (1 / (2 * (d - 2))) < b → b < 1 / 2 →
+      ∃ Q₀ : ℝ, ∀ Q : ℝ, Q₀ ≤ Q → ∃ (F : Coeff) (g Λ : ℂ → ℂ),
+        PrimitiveFunction F ∧ IsEntire F ∧ HasDegree F d ∧ OurFE d Q F Λ ∧
+        Differentiable ℂ g ∧ (∀ s : ℂ, 1 < s.re → LSeriesHasSum F s (g s)) ∧
+        RealCoeff F ∧ CompletelyMultiplicative F ∧
+        (∀ p : ℕ, p.Prime → ‖F p‖ ≤ weightW c ϑ p) ∧
+        (∀ s : ℂ, b ≤ s.re → s.re ≤ 1 - b → Λ s ≠ 0) ∧
+        (∀ t : ℝ, (Λ (1 / 2 + t * Complex.I)).im = 0 ∧ 0 < (Λ (1 / 2 + t * Complex.I)).re) ∧
+        (∃ e : ℝ → ℝ, Tendsto e atTop (𝓝 0) ∧
+          (fun T => badZeroCount d Λ (e T) T) =o[atTop] fun T => T * Real.log T) ∧
+        (∀ σ : ℝ, 1 / 2 ≤ σ → σ < 1 →
+          Tendsto (fun T => Real.log (1 + simpleZeroCount g σ T) / Real.log T) atTop
+            (𝓝 (min 1 (d * (1 - σ)))) ∧
+          Tendsto (fun T => Real.log (1 + zeroCount g σ T) / Real.log T) atTop
+            (𝓝 (min 1 (d * (1 - σ))))) :=
+  by sorry
 
 end Selberg

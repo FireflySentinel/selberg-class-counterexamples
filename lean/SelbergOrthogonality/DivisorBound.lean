@@ -7,8 +7,6 @@ public import Mathlib.Algebra.Ring.GeomSum
 
 @[expose] public section
 
-/-! # The Ramanujan estimate for Dirichlet convolution -/
-
 noncomputable section
 open Real Filter Finset
 namespace Selberg

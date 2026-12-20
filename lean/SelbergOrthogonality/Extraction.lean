@@ -5,8 +5,6 @@ public import SelbergOrthogonality.DegreeGrowth
 
 @[expose] public section
 
-/-! # Extracting a coefficient on the line of absolute convergence -/
-
 noncomputable section
 open Real MeasureTheory
 namespace Selberg
@@ -106,7 +104,7 @@ theorem transform_error {U : ℝ} (hU : 2 ≤ U) {n : ℕ} (hn : 0 < n) :
   exact le_of_eq (by ring)
 
 end Continuation
-/-- Multiplication by the even power removes the possible pole at s = 1. -/
+
 theorem Continuation.transform_shift {a : Coeff} {m : ℕ} {g : ℂ → ℂ} {A : Archimedean}
     (h : Continuation a A m g) {U : ℝ} (hU : 2 ≤ U) {n : ℕ} (hn : 0 < n)
     {x : ℝ} (hx : |x| ≤ 1) (hx' : x ≠ 0) :

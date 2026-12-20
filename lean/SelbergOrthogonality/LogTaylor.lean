@@ -7,8 +7,6 @@ public import Mathlib.Analysis.Complex.Liouville
 
 @[expose] public section
 
-/-! # Taylor coefficients of the exponential of a local logarithm -/
-
 noncomputable section
 open Real Filter Metric
 namespace Selberg

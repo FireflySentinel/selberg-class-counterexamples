@@ -7,15 +7,11 @@ public import Mathlib.Tactic.FieldSimp
 
 @[expose] public section
 
-/-! # Finite order from the theta transformation -/
-
 noncomputable section
 open Filter Real MeasureTheory Set
-open scoped Topology
+open scoped ComplexConjugate Topology
 namespace Selberg
 
-/-- This weaker form of the exponential maximum estimate is uniform in
-the exponent. It avoids any vertical asymptotics for Γ. -/
 theorem rpow_exp_bound {u a b : ℝ} (hu : 0 < u) (ha : 0 ≤ a) (hb : 0 < b) :
     u ^ a * exp (-b * u) ≤ exp (a ^ 2 / b) := by
   rw [rpow_def_of_pos hu, ← exp_add, exp_le_exp, le_div_iff₀ hb]
@@ -26,8 +22,8 @@ theorem rpow_exp_bound {u a b : ℝ} (hu : 0 < u) (ha : 0 ≤ a) (hb : 0 < b) :
   nlinarith [sq_nonneg (a - b * √u),
     congrArg (fun x : ℝ => b^2 * x) (sq_sqrt hu.le)]
 
-def ThetaSymmetry (f : ℝ → ℂ) (k : ℝ) : Prop :=
-  ∀ t : ℝ, 0 < t → f (1/t) = (↑(t ^ k) : ℂ) * f t
+def ThetaConjSymmetry (f : ℝ → ℂ) (k : ℝ) : Prop :=
+  ∀ t : ℝ, 0 < t → f (1/t) = (↑(t ^ k) : ℂ) * conj (f t)
 
 def ExpDecay (f : ℝ → ℂ) : Prop :=
   ∃ b C : ℝ, 0 < b ∧ 0 ≤ C ∧ ∀ t : ℝ, 1 ≤ t → ‖f t‖ ≤ C * exp (-b * t)
@@ -50,9 +46,10 @@ private theorem kernelMajorant_int : IntegrableOn kernelMajorant (Ioi 0) := by
   · exact fun t ht => by simp [kernelMajorant, ht.2]
   · exact fun t ht => by simp [kernelMajorant, not_le.mpr (mem_Ioi.mp ht)]
 
-private theorem integrand_bound {f : ℝ → ℂ} {k b C : ℝ}
-    (hk : 0 < k) (h : ThetaSymmetry f k) (hb : 0 < b) (hc : 0 ≤ C)
+private theorem integrand_bound {f g : ℝ → ℂ} {k b C : ℝ}
+    (hk : 0 < k) (h : ∀ t : ℝ, 0 < t → ‖f (1/t)‖ = t ^ k * ‖g t‖) (hb : 0 < b) (hc : 0 ≤ C)
     (hC : ∀ t : ℝ, 1 ≤ t → ‖f t‖ ≤ C * exp (-b * t))
+    (hCg : ∀ t : ℝ, 1 ≤ t → ‖g t‖ ≤ C * exp (-b * t))
     (z : ℂ) (t : ℝ) (ht : 0 < t) :
     ‖(t : ℂ) ^ (z-1) • f t‖ ≤
       (C * exp ((k+1+‖z‖)^2 / b)) * kernelMajorant t := by
@@ -68,12 +65,11 @@ private theorem integrand_bound {f : ℝ → ℂ} {k b C : ℝ}
     rw [show 1/u = t by simp [u]] at he
     have hrp : t ^ (z.re - 1) = u ^ (1 - z.re) := by
       rw [show t = u⁻¹ by simp [u], inv_rpow hu.le, ← rpow_neg hu.le, neg_sub]
-    rw [kernelMajorant, ite_eq_left hle, mul_one, he, norm_mul,
-      Complex.norm_real, norm_of_nonneg (rpow_pos_of_pos hu k).le, hrp, ← mul_assoc,
+    rw [kernelMajorant, ite_eq_left hle, mul_one, he, hrp, ← mul_assoc,
       ← rpow_add hu]
     calc
       _ ≤ u ^ (k + 1 + ‖z‖) * (C * exp (-b * u)) :=
-        mul_le_mul (rpow_le_rpow_of_exponent_le hu1 (by linarith)) (hC u hu1)
+        mul_le_mul (rpow_le_rpow_of_exponent_le hu1 (by linarith)) (hCg u hu1)
           (norm_nonneg _) (by positivity)
       _ ≤ _ := by
         rw [mul_left_comm]
@@ -90,10 +86,21 @@ private theorem integrand_bound {f : ℝ → ℂ} {k b C : ℝ}
       _ ≤ _ := mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left
         (rpow_exp_bound ht (by positivity) hb) hc) (by positivity)
 
-theorem mellin_growth {f : ℝ → ℂ} {k : ℝ}
-    (hk : 0 < k) (h : ThetaSymmetry f k) (hd : ExpDecay f) :
-    QuadraticGrowth (mellin f) := by
-  obtain ⟨b, C, hb, hc, hC⟩ := hd
+theorem mellin_growth_of_pair {f g : ℝ → ℂ} {k : ℝ}
+    (hk : 0 < k) (h : ∀ t : ℝ, 0 < t → ‖f (1/t)‖ = t ^ k * ‖g t‖) (hd : ExpDecay f)
+    (hdg : ExpDecay g) : QuadraticGrowth (mellin f) := by
+  obtain ⟨b₁, C₁, hb₁, hc₁, hC₁⟩ := hd
+  obtain ⟨b₂, C₂, hb₂, hc₂, hC₂⟩ := hdg
+  set b := min b₁ b₂
+  set C := C₁ + C₂
+  have hb : 0 < b := lt_min hb₁ hb₂
+  have hc : 0 ≤ C := add_nonneg hc₁ hc₂
+  have hC : ∀ t : ℝ, 1 ≤ t → ‖f t‖ ≤ C * exp (-b * t) := fun t ht =>
+    (hC₁ t ht).trans (mul_le_mul (by linarith) (exp_le_exp.mpr (by
+      nlinarith [min_le_left b₁ b₂])) (exp_pos _).le hc)
+  have hCg : ∀ t : ℝ, 1 ≤ t → ‖g t‖ ≤ C * exp (-b * t) := fun t ht =>
+    (hC₂ t ht).trans (mul_le_mul (by linarith) (exp_le_exp.mpr (by
+      nlinarith [min_le_right b₁ b₂])) (exp_pos _).le hc)
   let D := C * ∫ t in Ioi (0 : ℝ), kernelMajorant t
   refine ⟨1 + |D| + (k+1)^2 / b, by positivity, fun z => ?_⟩
   let E := (k + 1 + ‖z‖)^2 / b
@@ -112,7 +119,7 @@ theorem mellin_growth {f : ℝ → ℂ} {k : ℝ}
     ‖mellin f z‖ ≤ ∫ t in Ioi (0:ℝ), (C * exp E) * kernelMajorant t := by
       exact norm_integral_le_of_norm_le (kernelMajorant_int.integrable.const_mul _)
         ((ae_restrict_mem measurableSet_Ioi).mono fun t ht =>
-          integrand_bound hk h hb hc hC z t ht)
+          integrand_bound hk h hb hc hC hCg z t ht)
     _ = D * exp E := by
       rw [integral_const_mul]
       unfold D
@@ -120,5 +127,17 @@ theorem mellin_growth {f : ℝ → ℂ} {k : ℝ}
     _ ≤ _ := by
       rw [add_mul, exp_add]
       exact mul_le_mul h₁ (exp_le_exp.mpr h₂) (exp_pos _).le (exp_pos _).le
+
+theorem mellin_growth_of_norm_symmetry {f : ℝ → ℂ} {k : ℝ}
+    (hk : 0 < k) (h : ∀ t : ℝ, 0 < t → ‖f (1/t)‖ = t ^ k * ‖f t‖) (hd : ExpDecay f) :
+    QuadraticGrowth (mellin f) :=
+  mellin_growth_of_pair hk h hd hd
+
+theorem mellin_growth_conj {f : ℝ → ℂ} {k : ℝ}
+    (hk : 0 < k) (h : ThetaConjSymmetry f k) (hd : ExpDecay f) :
+    QuadraticGrowth (mellin f) :=
+  mellin_growth_of_norm_symmetry hk (fun t ht => by
+    rw [h t ht, norm_mul, Complex.norm_real, Real.norm_of_nonneg (rpow_nonneg ht.le _)]
+    simp) hd
 
 end Selberg

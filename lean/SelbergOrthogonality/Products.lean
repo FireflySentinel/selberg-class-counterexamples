@@ -1,12 +1,10 @@
 module
 
 public import SelbergOrthogonality.DivisorBound
-public import SelbergOrthogonality.PairTheorems
+public import SelbergOrthogonality.GlobalLog
 public import SelbergOrthogonality.Scale
 
 @[expose] public section
-
-/-! # Products in the Selberg class and complementary factors -/
 
 noncomputable section
 open Real Filter Finset
@@ -113,11 +111,5 @@ theorem SelbergClass.prod {ι : Type*} (s : Finset ι) {f : ι → Coeff}
   induction s using Finset.induction_on with
   | empty => rw [prod_empty]; exact SelbergClass.one
   | @insert i s hi ih => rw [prod_insert hi]; exact (hf i).mul ih
-
-theorem Selection.Decomposition.cofactor {a : Coeff} {m : ℕ} {f : Fin m → Coeff}
-    (h : Decomposition a f) (i : Fin m) :
-    ∃ b, SelbergClass b ∧ f i * b = a :=
-  ⟨_, SelbergClass.prod (univ.erase i) (fun j => (member_iff_selbergClass _).mp (h.1 j).1),
-    (mul_prod_erase _ f (mem_univ i)).trans h.2⟩
 
 end Selberg

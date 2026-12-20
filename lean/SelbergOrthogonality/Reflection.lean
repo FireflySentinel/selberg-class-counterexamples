@@ -1,11 +1,11 @@
 module
 
+public import SelbergDefinitions.Reflection
 public import SelbergOrthogonality.EulerProduct
 public import SelbergOrthogonality.GammaRatio
+public import SelbergOrthogonality.Line
 
 @[expose] public section
-
-/-! # Extending the functional equation across the poles of the gamma factors -/
 
 noncomputable section
 open Filter Finset
@@ -29,13 +29,8 @@ theorem reflect_differentiable {f : ℂ → ℂ} (h : Differentiable ℂ f) :
   simpa only [Function.comp_def,smul_eq_mul,map_mul,map_inv₀,map_sub,map_add,
     starRingEnd_self_apply,reflect,F] using hc
 
-def value (m : ℕ) (g : ℂ → ℂ) (s : ℂ) := g s / (s-1)^m
-
 namespace Archimedean
 variable (A : Archimedean)
-
-def reciprocal (s : ℂ) :=
-  (A.Q:ℂ)^(-s) * ∏ j, (Complex.Gamma (A.weight j * s + A.shift j))⁻¹
 
 def denominator (m : ℕ) (s : ℂ) := (s-1)^m * A.reciprocal s
 
@@ -119,14 +114,6 @@ theorem left_equation {s : ℂ} (hs : s.re < 0) :
   ring
 
 end Continuation
-def line (x t : ℝ) : ℂ := x + (t:ℂ)*Complex.I
-
-@[simp] theorem line_re (x t : ℝ) : (line x t).re = x := by simp [line]
-@[simp] theorem line_im (x t : ℝ) : (line x t).im = t := by simp [line]
-
-theorem line_reflect (x t : ℝ) : 1 - conj (line (-x) t) = line (1+x) t := by
-  apply Complex.ext <;> simp [sub_eq_add_neg]
-
 namespace Archimedean
 variable (A : Archimedean)
 

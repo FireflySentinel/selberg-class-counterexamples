@@ -6,8 +6,6 @@ public import Mathlib.Analysis.Normed.Group.Tannery
 
 @[expose] public section
 
-/-! # Two-sided growth far to the left and the intrinsic degree -/
-
 noncomputable section
 open Real Filter Finset
 open scoped Topology
@@ -99,7 +97,7 @@ theorem quotient_bounds :
       (Lower.prod univ (F := F) (a := fun j => A.span B j - 2) (fun j _ => hl j))
 
 end Archimedean
-/-- The bounded error in both exponents is independent of the line. -/
+
 def DegreeGrowth (f : ℂ → ℂ) (d : ℝ) : Prop :=
   ∃ E : ℝ, ∀ᶠ B : ℝ in atTop,
     Upper (fun t => f (line (-B) t)) (d * (B+1/2) + E) ∧

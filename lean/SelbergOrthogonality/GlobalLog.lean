@@ -1,11 +1,10 @@
 module
 
 public import SelbergOrthogonality.LogTaylor
+public import SelbergOrthogonality.Theta
 public import Mathlib.NumberTheory.LSeries.Injectivity
 
 @[expose] public section
-
-/-! # The logarithmic Euler series on Re s > 1 -/
 
 noncomputable section
 open Real Filter
@@ -161,26 +160,5 @@ theorem primitive_iff_selbergClass (a : Coeff) :
     Primitive a ↔ SelbergClass a ∧ a ≠ 1 ∧ ∀ b c, SelbergClass b → SelbergClass c →
       a = b*c → b = 1 ∨ c = 1 := by
   simp only [Primitive,member_iff_selbergClass]
-
-/-- The logarithm picked out by the Euler series tends uniformly to zero on the right. -/
-theorem logTerm_tendsto_zero {b : ℕ → ℕ → ℂ} (h : Summable (logTerm b 2)) :
-    Tendsto (fun s : ℂ => ∑' i, logTerm b s i) (comap Complex.re atTop) (𝓝 0) := by
-  have ht : Tendsto Complex.re (comap Complex.re atTop) atTop := tendsto_comap
-  have hi (i : Nat.Primes × ℕ) : Tendsto (fun s => logTerm b s i)
-      (comap Complex.re atTop) (𝓝 0) := by
-    obtain ⟨p,j⟩ := i
-    have hp : 1 < (p.val:ℝ) := Nat.one_lt_cast.mpr p.property.one_lt
-    have hz : Tendsto (fun s : ℂ => (p.val:ℂ)^(-s)) (comap Complex.re atTop) (𝓝 0) := by
-      rw [tendsto_zero_iff_norm_tendsto_zero]
-      simp_rw [prime_power_norm p.property,rpow_neg (Nat.cast_nonneg _)]
-      exact tendsto_inv_atTop_zero.comp ((tendsto_rpow_atTop_of_base_gt_one _ hp).comp ht)
-    simpa [logTerm] using (hz.pow (j+1)).const_mul (b p.val (j+1))
-  have hb : ∀ᶠ s : ℂ in comap Complex.re atTop, ∀ i, ‖logTerm b s i‖ ≤ ‖logTerm b 2 i‖ := by
-    filter_upwards [ht.eventually (eventually_ge_atTop 2)] with s hs i
-    simp only [logTerm,norm_mul,norm_pow,prime_power_norm i.1.property,Complex.re_ofNat]
-    exact mul_le_mul_of_nonneg_left (pow_le_pow_left₀ (by positivity)
-      (rpow_le_rpow_of_exponent_le (Nat.one_le_cast.mpr i.1.property.one_le)
-        (neg_le_neg hs)) _) (norm_nonneg _)
-  simpa using tendsto_tsum_of_dominated_convergence (g := fun _ => (0:ℂ)) h.norm hi hb
 
 end Selberg

@@ -4,8 +4,6 @@ public import SelbergOrthogonality.DegreeGrowth
 
 @[expose] public section
 
-/-! # The degree is determined by the Dirichlet coefficients and is additive -/
-
 noncomputable section
 open Filter
 namespace Selberg
@@ -14,17 +12,17 @@ theorem value_mul (m n : ℕ) (f g : ℂ → ℂ) (z : ℂ) :
     value (m+n) (fun s => f s*g s) z = value m f z * value n g z := by
   rw [value,value,value,pow_add,div_mul_div_comm]
 
-def HasDegree (a : Coeff) (d : ℝ) : Prop :=
+def GrowthDegree (a : Coeff) (d : ℝ) : Prop :=
   ∃ (m : ℕ) (g : ℂ → ℂ), Differentiable ℂ g ∧
     (∀ s : ℂ, 1 < s.re → LSeriesHasSum a s (value m g s)) ∧ DegreeGrowth (value m g) d
 
 open Classical in
-def degree (a : Coeff) := if h : ∃ d, HasDegree a d then h.choose else (0:ℝ)
+def degree (a : Coeff) := if h : ∃ d, GrowthDegree a d then h.choose else (0:ℝ)
 
-namespace HasDegree
+namespace GrowthDegree
 variable {a b : Coeff} {d e : ℝ}
 
-theorem unique (hd : HasDegree a d) (he : HasDegree a e) : d = e := by
+theorem unique (hd : GrowthDegree a d) (he : GrowthDegree a e) : d = e := by
   obtain ⟨m,f,hf,hs,hf'⟩ := hd
   obtain ⟨n,g,hg,ht,hg'⟩ := he
   have hh : (fun z : ℂ => f z * (z-1)^n) = fun z : ℂ => g z * (z-1)^m := by
@@ -44,7 +42,7 @@ theorem unique (hd : HasDegree a d) (he : HasDegree a e) : d = e := by
     linarith
   exact (div_eq_div_iff (pow_ne_zero m hz) (pow_ne_zero n hz)).mpr (congrFun hh _)
 
-theorem mul (hd : HasDegree a d) (he : HasDegree b e) : HasDegree (a*b) (d+e) := by
+theorem mul (hd : GrowthDegree a d) (he : GrowthDegree b e) : GrowthDegree (a*b) (d+e) := by
   obtain ⟨m,f,hf,hs,hf'⟩ := hd
   obtain ⟨n,g,hg,ht,hg'⟩ := he
   refine ⟨m+n,fun z => f z * g z,hf.mul hg,?_,?_⟩
@@ -55,18 +53,18 @@ theorem mul (hd : HasDegree a d) (he : HasDegree b e) : HasDegree (a*b) (d+e) :=
       funext (value_mul m n f g)]
     exact hf'.mul hg'
 
-theorem eq (hd : HasDegree a d) : degree a = d := by
+theorem eq (hd : GrowthDegree a d) : degree a = d := by
   unfold degree
-  rw [dite_eq_left (show ∃ e, HasDegree a e from ⟨_,hd⟩)]
-  exact HasDegree.unique (Exists.choose_spec _) hd
+  rw [dite_eq_left (show ∃ e, GrowthDegree a e from ⟨_,hd⟩)]
+  exact GrowthDegree.unique (Exists.choose_spec _) hd
 
-end HasDegree
+end GrowthDegree
 
 theorem Continuation.hasDegree {a : Coeff} {A : Archimedean} {m : ℕ} {g : ℂ → ℂ}
-    (h : Continuation a A m g) (ha : a 1 = 1) : HasDegree a A.degree :=
+    (h : Continuation a A m g) (ha : a 1 = 1) : GrowthDegree a A.degree :=
   ⟨m,g,h.entire,h.series,h.growth ha⟩
 
-theorem Member.hasDegree {a : Coeff} (ha : Member a) : HasDegree a (degree a) := by
+theorem Member.hasDegree {a : Coeff} (ha : Member a) : GrowthDegree a (degree a) := by
   obtain ⟨_,_,_,h⟩ := ha.analytic
   have hh := h.hasDegree ha.mult.map_one
   rw [hh.eq]

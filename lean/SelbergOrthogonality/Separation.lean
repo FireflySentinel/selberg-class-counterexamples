@@ -4,8 +4,6 @@ public import SelbergOrthogonality.Cutoff
 
 @[expose] public section
 
-/-! # Exponential suppression of all frequencies away from n -/
-
 noncomputable section
 open Real MeasureTheory
 namespace Selberg

@@ -5,8 +5,6 @@ public import Mathlib.Analysis.Complex.LocallyUniformLimit
 
 @[expose] public section
 
-/-! # Lower bounds from the local logarithms of a Dirichlet polynomial -/
-
 noncomputable section
 open Real Filter Finset Metric
 open scoped Topology

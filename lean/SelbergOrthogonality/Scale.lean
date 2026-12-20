@@ -4,8 +4,6 @@ public import SelbergOrthogonality.Strip
 
 @[expose] public section
 
-/-! # Finite order and the change of variables s = 1 + U z -/
-
 noncomputable section
 open Real
 namespace Selberg

@@ -4,8 +4,6 @@ public import SelbergOrthogonality.Scale
 
 @[expose] public section
 
-/-! # The kernel for extracting an individual coefficient -/
-
 noncomputable section
 open Real MeasureTheory
 namespace Selberg
