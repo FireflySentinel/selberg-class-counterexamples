@@ -1790,7 +1790,13 @@ Complex conjugation acts with eigenvalues $1,-1$, so the archimedean factor is $
 Indeed on any ramification group on which $\chi$ is nontrivial the invariant spaces of $\rho$ and $\rho\otimes\chi$, viewed in the same vector space, have zero intersection. On a group where $\chi$ is trivial they agree. The weighted sums of codimensions defining the local Artin conductors therefore give
 $|a_p(\rho\otimes\chi)-2a_p(\chi)|\le a_p(\rho)$.
 
-By the Artin functional equation, $J_\chi M_\chi$ has root number $v_\chi$ with $v_{\bar\chi}=\bar v_\chi$. Each $\rho\otimes\chi$ is nontrivial and irreducible. Here we use Artin holomorphy and the extended Riemann hypothesis for Dedekind zeta functions, proved by Alp\"oge and a coauthor~\cite{AC26} in Lean and checked by Sutherland~\cite{Sut26}. Applied to the factorization of the Dedekind zeta function of the compositum with $\Q(\zeta_{q_\chi})$, these results show that $J_\chi M_\chi$ is entire and has all its zeros on the critical line. Indeed the trivial character accounts for the simple pole at one, and the Dedekind zeta function has no zeros elsewhere on $\Real s=1$. These completions have order one, also directly by induction of a nontrivial character of $A_3$ giving $\rho$ and the Hecke functional equation over the quadratic subfield.
+By the Artin functional equation, $J_\chi M_\chi$ has root number $v_\chi$ with $v_{\bar\chi}=\bar v_\chi$. The representation $\rho$ is induced from a nontrivial character of $A_3$. Twisting the inducing character by the restriction of $\chi$ still gives a nontrivial character, since $\rho\otimes\chi$ is irreducible. Thus $J_\chi M_\chi$ is the completion of a nontrivial Hecke $L$-function over $\Q(\sqrt{-3})$ and is entire of order one.
+
+To locate its zeros put $N=3q_\chi$, $K=\Q(\zeta_N)$ and $E=K(\sqrt[3]{3})$. The maximal abelian subextension of the splitting field of $X^3-3$ is $\Q(\sqrt{-3})$, so $[E:K]=3$. Artin formalism gives
+\[
+ \zeta_E(s)=\zeta_K(s)\prod_{\xi\bmod N}M_{\xi^*}(s),
+\]
+where $\xi^*$ is the primitive character inducing $\xi$. Indeed the character of the regular representation of $\operatorname{Gal}(E/\Q)$ is $(1+\operatorname{tr}\rho)\sum_{\xi\bmod N}\xi$. The sum vanishes off $\operatorname{Gal}(E/K)$, and $\operatorname{tr}\rho=-1$ on the two nonidentity elements of this subgroup. The simple poles of $\zeta_E$ and $\zeta_K$ at one cancel. The Riemann hypothesis for Dedekind zeta functions~\cite{AS26} therefore places every zero of $J_\chi M_\chi$ in $\Real s>0$ on the critical line. The functional equation gives the assertion in the remaining half-plane.
 
 For \Cref{thm:rh} put $M_\chi=J_\chi=v_\chi=1$. In both cases let $m=d-\deg M_\chi$, take $\theta_0=7/30$, and use \Cref{prop:rh} with
 \begin{equation}\label{eq:auxGamma}
@@ -3318,15 +3324,15 @@ The construction and proof were discovered by OpenAI's GPT-6.3 Astra under the d
 \pdfbookmark[1]{References}{references}
 \begin{thebibliography}{Hum25}
 
-\bibitem[AC26]{AC26}
-L.~Alp\"oge and an anonymous coauthor, with Claude.
-\newblock Lean proofs of the Artin holomorphy conjecture, the Dedekind conjecture and the extended Riemann hypothesis (project-zeros).
-\newblock Lean source, 12 December 2026, \url{https://math.mit.edu/~drew/alpoge-anon-claude/source/index.html}; statements \url{https://alpo.ge/statements_only.tar.gz}.
-
 \bibitem[Alp26]{Alp}
 L.~Alp\"oge.
 \newblock The Riemann hypothesis and the generalized Riemann hypothesis for Dirichlet $L$-functions.
-\newblock Lean formalization, 2026, \url{https://github.com/leanprover-community/riemann-hypothesis}, release \texttt{original}, statement \texttt{DirichletLNonvanishingRightOfHalf}.
+\newblock Simplified by L.~Sernau et al., 2026. \href{https://github.com/lsernau/grh-lean/tree/main/grh-compact}{Lean source}, \texttt{grh-compact/src/Main.lean}.
+
+\bibitem[AS26]{AS26}
+L.~Alp\"oge et al.
+\newblock \emph{abc, Riemann, Vojta and related theorems, in Lean 4}.
+\newblock Simplified by L.~Sernau, 2026. \href{https://github.com/lsernau/abc-lean}{Lean source}, \texttt{src/Theorems/Bridge/CyclotomicZeta.lean}.
 
 \bibitem[BH95]{BH}
 E.~Bombieri and D.~A. Hejhal.
@@ -3527,11 +3533,6 @@ A.~Selberg.
 A.~Sourmelidis.
 \newblock \href{https://arxiv.org/abs/2605.03665}{Joint extreme values of $L$-functions on and off the critical line}.
 \newblock arXiv:2605.03665, 2026.
-
-\bibitem[Sut26]{Sut26}
-A.~V. Sutherland.
-\newblock \href{https://math.mit.edu/~drew/alpoge-anon-claude/project-zeros/index.html}{Verification of the Alp\"oge--Anonymous--Claude Lean proofs project-zeros}.
-\newblock MIT, 13 December 2026.
 
 \bibitem[T\'af25]{Taf25}
 C.~T\'afula.
