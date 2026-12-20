@@ -46,4 +46,4 @@ lake comparator --config comparator.json
 
 The 16 `sorry` warnings come from the statements in `SelbergChallenge.lean`. CI rejects `sorry` and `admit` in the proof library and its dependencies in this repository.
 
-The [vendored libraries](lean/vendor/) contain adapted portions of [abc-lean](https://github.com/lsernau/abc-lean) and [PrimeNumberTheoremAnd](https://github.com/AlexKontorovich/PrimeNumberTheoremAnd). Their source revisions and notices are recorded in [Arithmetic](lean/vendor/Arithmetic/NOTICE) and [PrimeNumberTheoremAnd](lean/vendor/PrimeNumberTheoremAnd/PrimeNumberTheoremAnd/NOTICE).
+The [vendored libraries](lean/vendor/) contain adapted portions of [abc-lean](https://github.com/lsernau/abc-lean) and [PrimeNumberTheoremAnd](https://github.com/AlexKontorovich/PrimeNumberTheoremAnd). Their source revisions and notices are recorded in [Arithmetic](lean/vendor/Arithmetic/NOTICE) and [PrimeNumberTheoremAnd](lean/vendor/PrimeNumberTheoremAnd/ATTRIBUTION.md).

@@ -1,6 +1,8 @@
-PrimeNumberTheoremAnd (https://github.com/AlexKontorovich/PrimeNumberTheoremAnd, revision a4fb6989b07e9c76b511807ae93e33e25b820e9b), licensed under the Apache License, Version 2.0 (see LICENSE in this directory).
+Prime Number Theorem and More
+https://github.com/AlexKontorovich/PrimeNumberTheoremAnd
+Upstream commit 127b50e33f6033e2147921167a117af96d9ba4ea
 
-The Lean files listed below are modified copies from that project. The changes include rewriting module headers, removing comments, blueprint annotations and unused declarations, dropping the LeanArchitect import, and adapting imports and proofs. Original copyright notices follow.
+The Lean files listed below are modified copies distributed under the Apache License, Version 2.0. See LICENSE for the license text and ATTRIBUTION.md for the changes. The following notices are from the corresponding upstream files.
 
 PrimeNumberTheoremAnd/Auxiliary.lean
   Copyright (c) 2024 Michael Stoll. All rights reserved.
@@ -202,14 +204,20 @@ PrimeNumberTheoremAnd/Mathlib/NumberTheory/Sieve/AuxResults.lean
   Copyright (c) 2023 Arend Mellendijk. All rights reserved.
   Released under Apache 2.0 license as described in the file LICENSE.
   Author: Arend Mellendijk
+
+  ! This file was ported from Lean 3 source module aux_results
 PrimeNumberTheoremAnd/Mathlib/NumberTheory/Sieve/Basic.lean
   Copyright (c) 2023 Arend Mellendijk. All rights reserved.
   Released under Apache 2.0 license as described in the file LICENSE.
   Author: Arend Mellendijk
+
+  ! This file was ported from Lean 3 source module sieve
 PrimeNumberTheoremAnd/Mathlib/NumberTheory/Sieve/Selberg.lean
   Copyright (c) 2023 Arend Mellendijk. All rights reserved.
   Released under Apache 2.0 license as described in the file LICENSE.
   Author: Arend Mellendijk
+
+  ! This file was ported from Lean 3 source module selberg
 PrimeNumberTheoremAnd/Mathlib/NumberTheory/Sieve/SelbergBounds.lean
   Copyright (c) 2023 Arend Mellendijk. All rights reserved.
   Released under Apache 2.0 license as described in the file LICENSE.
