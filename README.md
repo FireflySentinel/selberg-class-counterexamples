@@ -29,8 +29,6 @@ The [Comparator configuration](lean/comparator.json) lists all 16 theorems in th
 | [15.1](lean/SelbergChallenge.lean#L136) | An upper bound for the zero-density exponent | [`densityUpper_theorem`](lean/SelbergOrthogonality.lean#L165) |
 | [15.4](lean/SelbergChallenge.lean#L143) | Sharp zero-density exponents in every real degree above three | [`combined_theorem`](lean/SelbergOrthogonality.lean#L172) |
 
-Theorem 1.4 uses [irreducible admissible representations](lean/SelbergDefinitions/Statement/Representation.lean) on the adelic general linear group. The [construction](lean/SelbergOrthogonality/Induction/Theorems.lean) realizes the local parameters and proves [self-duality, temperedness, local genericity and regular algebraicity](lean/SelbergDefinitions/Statement/GenuineDefs.lean). The [definition of near equivalence](lean/SelbergDefinitions/Statement/Paper.lean) compares Satake multisets at almost all primes.
-
 ## Building and comparing the proofs
 
 On Linux x86-64, install elan, Zstandard and Bubblewrap. The [release cache](https://github.com/FireflySentinel/selberg-class-counterexamples/releases/tag/selberg-deps-lean4.35.0) supplies the compiled dependencies for Lean 4.35.0. From the repository root, run
