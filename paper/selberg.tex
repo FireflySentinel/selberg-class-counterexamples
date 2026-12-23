@@ -2405,12 +2405,12 @@ We use \eqref{eq:mainterm} with gamma factor $\pi^{-Ds}\Gamma(Ds)$, $h=D$ and $\
  \frac{Z_*(s)^{(D-1)/2}}{(2\cos(\pi(s-1/2)/2))^D}
  \frac{\exp\big(-A(\tfrac D2\log Z_*(s))\big)}{1+\tfrac12\log Z_*(s)} .
 \end{equation}
-This function is holomorphic and zero-free on the strip, real on the real axis, invariant under $s\mapsto1-s$ and positive on the critical line. We distinguish the two normalizations
+This function is holomorphic and zero-free on the strip, real on the real axis and invariant under $s\mapsto1-s$. On the critical line $Z_*(1/2+it)=25/4+t^2$ and $2\cos(i\pi t/2)=2\cosh(\pi t/2)$, so $\mathcal H_0(1/2+it)>0$. We distinguish the two normalizations
 \begin{equation}\label{j4:eq:models}
  M_{\rm rad}(s)=\frac{\pi^{Ds}\mathcal H_0(s)}{\Gamma(Ds)},\qquad
  M(s)=Q^{-s}M_{\rm rad}(s)=\frac{\mathcal H_0(s)}{C(s)} .
 \end{equation}
-For $s=\sigma+it$, $H=2+|t|$, Stirling's formula gives
+For $s=\sigma+it$ and $H=2+|t|$ we shall use
 \begin{align}
  |M(s)|&\asymp Q^{-\sigma}H^{D(1-\sigma)-1/2}
                    \frac{W(H^D)}{1+\log H}, \label{j4:eq:height}\\
@@ -2418,7 +2418,20 @@ For $s=\sigma+it$, $H=2+|t|$, Stirling's formula gives
  \left(\frac{M'}M\right)'(s)=\frac{iD}t+O(t^{-2})\quad(t\to+\infty).
  \label{j4:eq:derivative}
 \end{align}
-The first estimate holds for $|t|\ge1$ on the whole strip and for all $t$ on closed substrips of $\mathbb S$. Indeed $\tfrac12\log Z_*(s)=\log|t|+O(1/|t|)$, and the logarithmic derivatives of the weight in \eqref{j4:eq:Wfactor} are $O(1/|t|)$ and $O(1/|t|^2)$. The constant imaginary terms in the derivatives of the gamma and cosine factors cancel.
+Estimate \eqref{j4:eq:height} holds on the whole strip for $|t|\ge1$ and on closed substrips of $\mathbb S$ for all $t$. Write $L_*=\tfrac12\log Z_*(s)$ and $\phi=\pi(s-1/2)/2$. As $|t|\to\infty$, $L_*=\log|t|+O(|t|^{-1})$, so the last factor in \eqref{j4:eq:Wfactor} is asymptotic to $W(H^D)/(1+\log H)$. Stirling's formula and $2\cos\phi=\ee^{i\phi}+\ee^{-i\phi}$ give
+\[
+ \left|\frac{\pi^{Ds}}{\Gamma(Ds)}\right|\sim
+ \frac{\pi^{D\sigma}}{\sqrt{2\pi}}(D|t|)^{1/2-D\sigma}\ee^{\pi D|t|/2},
+ \qquad |2\cos\phi|^{-D}\sim\ee^{-\pi D|t|/2}.
+\]
+The exponentials cancel, and multiplying by $|Z_*(s)|^{(D-1)/2}\sim |t|^{D-1}$ gives the power $|t|^{D(1-\sigma)-1/2}$. For bounded $t$, \eqref{j4:eq:height} follows by compactness since $1/\Gamma(Ds)\ne0$ in the stated ranges.
+
+With $\psi=\Gamma'/\Gamma$, logarithmic differentiation gives
+\[
+ \frac{M'}M(s)=-\log Q+D\log\pi-D\psi(Ds)+\frac{\pi D}2\tan\phi
+ +L_*'\left(D-1-DA'(DL_*)-\frac1{1+L_*}\right).
+\]
+As $t\to+\infty$, $\psi(Ds)=\log(Dt)+i\pi/2+O(t^{-1})$ and $\tan\phi=i+O(\ee^{-\pi t})$, so the imaginary constants cancel. Since $L_*^{(j)}\ll t^{-j}$ for $j=1,2$ and $A',A''$ are bounded on $\Real v\ge\tfrac D2\log5$, the term in $L_*'$ is $O(t^{-1})$ with derivative $O(t^{-2})$. As $\sec^2\phi=O(\ee^{-\pi t})$, the only term of order $t^{-1}$ in $(M'/M)'$ comes from $-D^2\psi'(Ds)=-D/s+O(t^{-2})=iD/t+O(t^{-2})$.
 
 The translates
 \[
@@ -2538,6 +2551,7 @@ Let $w$ be completely multiplicative with $w(p)=W(p)$. For the prime sequence $\
        \nw{\nu}=\sup_{n\ge1}|\nu(\{n\})|/w(n).
 \]
 
+\Needspace{5\baselineskip}
 \begin{lemma}\label{j4:lem:inner}
 For sufficiently large $Q$ and $\nw\bb\le Q^{-e/2}$, equation \eqref{j4:eq:f} has a unique solution $f\in\cF$, and
 \[
@@ -2724,12 +2738,21 @@ Take $x$ near $\sigma_R$ and $x'=x$ or $1-x$. By \eqref{j4:eq:expand} and \eqref
  \|E_{P,u}(x'\pm i(t+h))\|_2
  \ll_Q (\log P)\left(1+\frac{P\log R}{U}\right)^{1/2}P^{\rho(u)/2-x'} .
 \end{equation}
-For $s=x+i(t+h)$ we apply \eqref{j4:eq:blocknorm} to $E_{P,u}(s)$ and $E_{P,u}(1-s)$, multiplying the latter bound by $|X(s)|\ll_Q R^{d(1/2-x)}$. For $N^2\le P\le R^{c_1/u}$ the exponents of $R$ in these two bounds, apart from logarithms, are affine in $\log P/\log R$. At $x=\sigma_R$ their values at the lower endpoint are at most $v(1/2-\sigma_R)$ and $(d-v)(1/2-\sigma_R)$, up to $o(1)$. At the upper endpoint they are at most
+For $N^2\le P\le R^{c_1/u}$ put $w=\log P/\log R$ and $s=x+i(t+h)$. Since $N^2\asymp U/\log R$ and $|X(s)|\ll_Q R^{d(1/2-x)}$, the exponents of $R$ in the bounds from \eqref{j4:eq:blocknorm} for $E_{P,u}(s)$ and $X(s)E_{P,u}(1-s)$ are, apart from logarithms,
 \[
- v\left(\frac{c_1^2}d-\frac12\right),\qquad
- -\frac d2+\frac v2+c_1^2\left(\frac32-\frac{2v}d\right),
+ w\left(\frac{1+\rho(u)}2-x\right)-\frac v2,\qquad
+ w\left(\frac{1+\rho(u)}2-(1-x)\right)-\frac v2+d\left(\frac12-x\right).
 \]
-respectively, since $1/2\le\rho(u)=c_1u\le1$. By \eqref{j6:eq:margins} both limits are negative. The second expression is less than $-v/6$. This persists on $|x-\sigma_R|\le 3r$ for small fixed $r$, so these blocks contribute $o(1)$ in total. The tail beyond the cutoff is $o(1)$ by \eqref{j4:eq:Etail}.
+Both are affine in $w$. At $x=\sigma_R=1-v/d$ the lower endpoint $w=v+o(1)$ gives upper bounds $v(1/2-\sigma_R)+o(1)$ and $(d-v)(1/2-\sigma_R)+o(1)$ since $\rho(u)\le1$. At $w=c_1/u$ we have $w\rho(u)=c_1^2$ and $c_1^2\le w\le2c_1^2$ since $1/2\le c_1u\le1$. The exponents there satisfy
+\[
+ \begin{aligned}
+ \frac{c_1^2}2-\frac v2-w\left(\frac12-\frac vd\right)
+ &\le v\left(\frac{c_1^2}d-\frac12\right),\\
+ -\frac d2+\frac v2+\frac{c_1^2}2+w\left(\frac12-\frac vd\right)
+ &\le -\frac d2+\frac v2+c_1^2\left(\frac32-\frac{2v}d\right).
+ \end{aligned}
+\]
+By \eqref{j6:eq:margins}, replacing $c_1^2$ by $d/3$ strictly increases both right sides to $-v/6$. Since $v$ has a positive limit, all four bounds stay uniformly negative for $|x-\sigma_R|\le3r$ with $r>0$ small. These blocks contribute $o(1)$ in total, as does the tail by \eqref{j4:eq:Etail}.
 
 For $P<N^2$ the contribution to $X(s)E(1-s)$ is $O_Q(R^{(d-v)(1/2-x)+o(1)})$. In $E(s)$ the integrals in \eqref{j4:eq:expand} contribute $O_Q(U^{-1/2}(N^2)^{1-x})=o(1)$ by Plancherel. On the initial interval the weighted density is integrable in $\log n$, so its transform tends uniformly to zero by the Riemann--Lebesgue lemma and compactness in $L^1$ as $x$ varies. By \Cref{j4:lem:strip} the discrete part of $E(s)$ up to $N^2$ is $\sum_{n\le N^2}a(n)n^{-s}$. The terms with $N<n\le N^2$ contribute $O_Q(N^{1/2-x})$ by summing \eqref{eq:heightLS}. This proves the approximation uniformly on the indicated vertical lines. The sub-mean inequality on discs gives \eqref{eq:heightapprox}.
 
@@ -2740,6 +2763,7 @@ Write $P_N(s)=\sum_{n\le N}a(n)n^{-s}$ and $D_N(s)=\sum_{n\le N}\mu(n)a(n)n^{-s}
 for small $\eta>0$. By Cauchy--Schwarz, $\|H(s_t)D_N(s_t)-1\|_1=o(1)$. Except where $|D_N(s_t)|>K/2$ or $|H(s_t)D_N(s_t)-1|>1/2$, we have $|H(s_t)|\ge1/K$. These bounds give \eqref{eq:typicalH}.
 \end{proof}
 
+\Needspace{9\baselineskip}
 \subsection{Simple zeros in the two ranges of heights}
 
 \begin{proof}[Proof of \Cref{prop:twocounts}]
@@ -2757,7 +2781,18 @@ outside sets of probability $o(1)$. Indeed, exponential decay of the translates 
 \]
 in both cases, using separation in (ii). This is $o(|A_t|)$ since $U|A_t|=R$ in (i) and $R^{(1+\gamma)/2+o(1)}$ in (ii). In (i) the analogous average for $Z_0$ in \eqref{j6:eq:Z0} is $o(1)$ by $a_{Rj}U_{Rj}\le R\ee^{-\sqrt{\log R}}$ and $m\le\sqrt{\log R}$ at each of the boundedly many comparable scales. In (ii) isolation places every other centre at distance at least $(\log R)^2$, and $a_{Rj}\to\infty$. This proves \eqref{eq:multnear}.
 
-Let $\ell_R=D\log R$ and $SM(s_t)A_t=\ee^{\mu_t}\xi_t$ with $|\xi_t|=1$. The power $R^{(v-1)/2}$ in \eqref{j4:eq:height} cancels against $|A_t|=R^{(1-v)/2+o(1)}$, so $\mu_t=o(\ell_R)$ uniformly. Throughout the disc $M'/M=-\ell_R+O_Q(1)$ by \eqref{j4:eq:derivative}. At the heights satisfying \eqref{eq:typicalH} and \eqref{eq:multnear}, the displacement $(\mu_t+z)/\ell_R$ is $o(1)$ for bounded $z$. Since $p_t(s_t)\asymp1$ and $p_t'$ is bounded there, \eqref{j4:eq:final} gives
+Let $\ell_R=D\log R$ and write $SM(s_t)A_t=\ee^{\mu_t}\xi_t$ with $\mu_t\in\R$ and $|\xi_t|=1$. Since $D(1-\sigma_R)=v/2$, the power $R^{(v-1)/2}$ in \eqref{j4:eq:height} cancels against $|A_t|=R^{(1-v)/2+o(1)}$. Hence $\mu_t=o(\ell_R)$ uniformly.
+
+Suppose that \eqref{eq:typicalH} and \eqref{eq:multnear} hold at $t$. For bounded $z$ put $\delta=(\mu_t+z)/\ell_R=o(1)$. Along the segment from $s_t$ to $s_t+\delta$ we have $M'/M=-\ell_R+O_Q(1)$ by \eqref{j4:eq:derivative}, $p_t'=O(1)$ and $|H'|\le K$. Integrating these estimates and using $p_t(s_t)\asymp1$, we obtain
+\[
+ \begin{aligned}
+ SM(s_t+\delta)&=SM(s_t)\exp\big(-\ell_R\delta+O_Q(|\delta|)\big)
+                =SM(s_t)\ee^{-\mu_t-z}(1+o(1)),\\
+ B(s_t+\delta)&=A_t(1+o(1)),\\
+ H(s_t+\delta)&=H(s_t)+O(K|\delta|)=H(s_t)+o(1).
+ \end{aligned}
+\]
+Substitution in \eqref{j4:eq:final} gives
 \begin{equation}\label{j4:eq:localmodel}
  F\left(s_t+\frac{\mu_t+z}{\ell_R}\right)=H(s_t)+\xi_t\ee^{-z}+o(1)
 \end{equation}
