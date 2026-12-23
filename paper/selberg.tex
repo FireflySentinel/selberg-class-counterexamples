@@ -9,7 +9,7 @@
 \usepackage{cite}
 \usepackage{needspace}
 \usepackage{enumitem}
-\usepackage{thm-restate}
+\usepackage{thmtools}
 \usepackage[hidelinks,pdfencoding=auto,psdextra]{hyperref}
 \usepackage[nameinlink,noabbrev]{cleveref}
 
@@ -21,8 +21,6 @@
 \newtheorem{question}[theorem]{Question}
 \theoremstyle{definition}
 \newtheorem{definition}[theorem]{Definition}
-\newtheorem{example}[theorem]{Example}
-\newtheorem{remark}[theorem]{Remark}
 \theoremstyle{plain}
 
 \def\theHtheorem{\theHsection.\arabic{theorem}}
@@ -32,7 +30,6 @@
 \let\theHconjecture\theHtheorem
 \let\theHquestion\theHtheorem
 \let\theHdefinition\theHtheorem
-\let\theHexample\theHtheorem
 
 \crefname{theorem}{Theorem}{Theorems}
 \crefname{lemma}{Lemma}{Lemmas}
@@ -41,7 +38,6 @@
 \crefname{conjecture}{Conjecture}{Conjectures}
 \crefname{question}{Question}{Questions}
 \crefname{definition}{Definition}{Definitions}
-\crefname{example}{Example}{Examples}
 \crefname{section}{Section}{Sections}
 \Crefname{theorem}{Theorem}{Theorems}
 \Crefname{lemma}{Lemma}{Lemmas}
@@ -50,7 +46,6 @@
 \Crefname{conjecture}{Conjecture}{Conjectures}
 \Crefname{question}{Question}{Questions}
 \Crefname{definition}{Definition}{Definitions}
-\Crefname{example}{Example}{Examples}
 \Crefname{section}{Section}{Sections}
 
 \newcommand{\Ch}{\mathfrak C}
@@ -63,7 +58,6 @@
 \newcommand{\Xs}{\mathfrak X}
 \newcommand{\1}{\mathbf 1}
 \newcommand{\eps}{\varepsilon}
-\newcommand{\Var}{\operatorname{Var}}
 \newcommand{\R}{\mathbb R}
 \newcommand{\pair}[3][x]{\langle #2,#3\rangle_{#1}}
 \newcommand{\norm}[1]{\lVert #1\rVert}
@@ -76,15 +70,9 @@
 \providecommand{\Q}{\mathbb Q}
 \providecommand{\ee}{\mathrm e}
 \providecommand{\op}{\operatorname}
-\providecommand{\abs}[1]{\lvert#1\rvert}
-\providecommand{\conj}[1]{\overline{#1}}
 \providecommand{\co}[1]{\overline{#1}}
 \providecommand{\cA}{\mathfrak A}
-\providecommand{\cB}{\mathcal B}
-\providecommand{\cD}{\mathcal D}
-\providecommand{\cE}{\mathcal E}
 \providecommand{\cF}{\mathcal F}
-\providecommand{\cH}{\mathcal H}
 \providecommand{\cI}{\mathcal I}
 \providecommand{\cJ}{\mathcal J}
 \providecommand{\cK}{\mathcal K}
@@ -93,41 +81,13 @@
 \providecommand{\cP}{\mathcal P}
 \providecommand{\cR}{\mathcal R}
 \providecommand{\cT}{\mathcal T}
-\providecommand{\cU}{\mathcal U}
-\providecommand{\cC}{\mathcal C}
-\providecommand{\cN}{\mathcal N}
-\providecommand{\cO}{\mathcal O}
-\providecommand{\cQ}{\mathcal Q}
-\providecommand{\cX}{\mathcal X}
-\providecommand{\cY}{\mathcal Y}
 \providecommand{\GR}{\Gamma_{\R}}
 \providecommand{\SU}{\mathrm{SU}}
 \providecommand{\Tr}{\operatorname{tr}}
-\providecommand{\E}{\mathbb E}
 \providecommand{\Res}{\operatorname*{Res}}
-\providecommand{\normm}[1]{\lVert#1\rVert_{\mathfrak M}}
-\providecommand{\normp}[1]{\lVert#1\rVert_*}
-\providecommand{\normx}[1]{\lVert#1\rVert_{\mathfrak E}}
-\providecommand{\pmain}{\mathfrak m}
-\providecommand{\pr}{\mathcal D}
-\providecommand{\we}{\mathfrak w}
-\providecommand{\dens}{\mathfrak D}
-\providecommand{\HG}{[-1,1]^{\N}}
-\providecommand{\ii}{\mathrm i}
 \providecommand{\GC}{\Gamma_{\C}}
-\providecommand{\La}{\mathcal L}
-\providecommand{\parx}{\mathcal X}
-\providecommand{\gr}{\operatorname{Gal}}
-\providecommand{\dw}{\frac{\dd w}{2\pi\ii}}
-\providecommand{\ta}{\tau}
-\providecommand{\rd}{\operatorname{Re}}
-\providecommand{\lC}{\ell_{\C}}
-\providecommand{\vp}{\varphi}
-\providecommand{\N}{\mathbb N}
-\providecommand{\Q}{\mathbb Q}
 \providecommand{\Th}{\Theta}
 \providecommand{\scrit}{\sigma_*}
-\providecommand{\Mrad}{M_0}
 \providecommand{\Dr}{\Pi}
 \providecommand{\OmD}{\dd\Omega}
 \providecommand{\bb}{\mathbf b}
@@ -136,19 +96,12 @@
 \providecommand{\np}[1]{\lVert#1\rVert_{\cP}}
 \providecommand{\nx}[1]{\lVert#1\rVert_{\cF}}
 \providecommand{\ord}{\operatorname{ord}}
-\providecommand{\jnn}[1]{\norm{#1}_{\cM}}
-\providecommand{\jnp}[1]{\norm{#1}_{\cP}}
-\providecommand{\jnx}[1]{\norm{#1}_{\mathfrak F}}
-\providecommand{\jny}[1]{\norm{#1}_{\cY}}
-\providecommand{\intx}{\int_0^\infty}
-\providecommand{\wht}{\widehat\omega}
-\providecommand{\be}{\mathbf e}
 \renewcommand{\Re}{\operatorname{Re}}
 \renewcommand{\Im}{\operatorname{Im}}
 
 \hypersetup{pdftitle={The Riemann hypothesis, the orthogonality conjectures and the degree conjecture fail in the Selberg class},
   pdfauthor={Qiyuan Gu and Jonas Iskander},
-  pdfsubject={Prime coefficients of Dirichlet series in the Selberg class}}
+  pdfsubject={Prime sums, functional equations and zeros of Dirichlet series in the Selberg class}}
 \title{The Riemann hypothesis, the orthogonality conjectures\\and the degree conjecture fail in the Selberg class}
 \author{Qiyuan Gu\thanks{University of Chicago, Chicago, IL, USA.\@ Email: \texttt{phoenix1203@uchicago.edu}.}
 \and Jonas Iskander\thanks{University of Cambridge, Cambridge, UK.\@ Email: \texttt{jli27@cam.ac.uk}.}}
@@ -158,22 +111,34 @@
 \maketitle
 
 \begin{abstract}
-For every integer $d\ge5$ we determine the possible main terms of the matrix of prime sums for primitive functions of degree $d$ in the Selberg class with $d$ distinct unimodular parameters at each prime. One pair violates Selberg's conjectures A and B, the Riemann hypothesis, the Lindel\"of hypothesis and the density hypothesis.
+We determine the possible main terms of the matrix of prime sums for primitive functions of any integer degree $d\ge5$ in the Selberg class with $d$ distinct unimodular parameters at every prime. In particular, two such functions can have diagonal sums $\tfrac12\log\log x+O(1)$ and mixed sum $-\tfrac12\log\log x+O(1)$. The same functions violate the Riemann hypothesis, the Lindel\"of hypothesis and the density hypothesis.
 
-In every integer degree $d\ge11$ there are two primitive functions with mixed and diagonal sums $\log\log x+O(1)$. Every primitive Dirichlet character gives two distinct primitive twists satisfying the Riemann hypothesis. We also disprove Piatetski-Shapiro's converse conjecture for every integer $d\ge9$.
+In every integer degree $d\ge11$ we construct two distinct primitive functions for which all three sums are $\log\log x+O(1)$. After twisting by any primitive Dirichlet character the functions remain distinct and primitive, satisfy the Riemann hypothesis and have the same main terms. We also disprove Piatetski-Shapiro's converse conjecture for every integer $d\ge9$.
 
 For every real $d>3$ we construct a primitive function of degree $d$ whose completion has no zeros on the critical line. Its zero-density exponent is $\min\{1,d(1-\sigma)\}$ simultaneously for all $1/2\le\sigma<1$, even if only simple zeros are counted.
 \end{abstract}
 
 \section{Introduction}
 
-For primitive Dirichlet characters $\chi,\chi'$, Mertens' theorem~\cite{Mer} gives $\sum_{p\le x}\chi(p)\overline{\chi'(p)}/p=\log\log x+O(1)$ when $\chi=\chi'$. Otherwise $\chi\overline{\chi'}$ is nonprincipal, and the prime number theorem in arithmetic progressions~\cite{Dav} with its classical error term gives a bounded sum by partial summation. In his 1989 Amalfi lecture, Selberg~\cite{Sel} conjectured the same relations for primitive members of the Selberg class $\Sel$ (\Cref{sec:products}).
+In his 1989 Amalfi lecture Selberg~\cite{Sel} proposed a class $\Sel$ of Dirichlet series defined by analytic continuation, a functional equation, the Ramanujan bound and an Euler product. His conjectures on the coefficients at primes would give a way to recover the factorization of a function in $\Sel$ from these coefficients alone. For the axioms see \Cref{sec:products}, and for the development of the theory see Perelli's surveys~\cite{Per1,Per2}.
+
+For primitive Dirichlet characters $\chi,\chi'$ the model is the orthogonality relation
+\[
+ \sum_{p\le x}\frac{\chi(p)\overline{\chi'(p)}}p
+  =\begin{cases}
+    \log\log x+O(1)&\text{if }\chi=\chi',\\
+    O(1)&\text{if }\chi\ne\chi'.
+   \end{cases}
+\]
+The first estimate is Mertens' theorem~\cite{Mer}. The second follows by partial summation from the prime number theorem in arithmetic progressions~\cite{Dav}, since $\chi\overline{\chi'}$ is nonprincipal.
 
 A function $P\in\Sel$ is \emph{primitive} if $P\ne1$ and every factorization $P=GH$ in $\Sel$ has $G=1$ or $H=1$. For $F,G\in\Sel$ with Dirichlet coefficients $a_F(n),a_G(n)$, put
 \[
  \pair{F}{G}=\sum_{p\le x}\frac{a_F(p)\overline{a_G(p)}}p.
 \]
 We call this the \emph{diagonal sum} if $F=G$ and the \emph{mixed sum} otherwise. We use Murty's formulation~\cite{Mur} of Selberg's conjectures.
+
+\Needspace{10\baselineskip}
 
 \begin{conjecture}[Selberg, Conjecture~A]\label{conj:diag}
 For every $F\in\Sel$ with $F\ne1$ there is a positive integer $n_F$ such that $\pair FF=n_F\log\log x+O(1)$.
@@ -187,7 +152,9 @@ For primitive $F,G\in\Sel$ we have
 \end{enumerate}
 \end{conjecture}
 
-How large can the mixed sum be if both diagonal sums have the predicted size? In every integer degree $d\ge11$ we can choose two pairs of distinct primitive entire functions. Within each pair all three sums are $\log\log x+O(1)$. Each function in the first pair has infinitely many zeros in $1/2<\Real s<1$. For the second pair all zeros of both completions lie on the critical line, and this remains true after every primitive Dirichlet twist.
+Under \Cref{conj:mixed}, the mixed sum of $F$ with a primitive $P$ would have leading coefficient equal to the multiplicity of $P$ in $F$. Murty~\cite[Propositions~2.4--2.5 and Theorem~3.1]{Mur} deduced unique factorization in $\Sel$ and Artin's holomorphy conjecture from these relations. Bombieri and Hejhal~\cite[Section~3]{BH} used a quantitative form of orthogonality to study the zeros of linear combinations of Euler products.
+
+We disprove both conjectures. Even when the diagonal sums have the predicted main term, the mixed sum of two distinct primitive functions can be as large as either diagonal sum. This can happen both for functions with infinitely many zeros to the right of the critical line and for functions satisfying the Riemann hypothesis after every primitive Dirichlet twist.
 
 \subsection{Prime sums}
 
@@ -199,7 +166,7 @@ We first determine all possible matrices of leading coefficients under a restric
 \end{equation}
 Thus the local degree equals the global degree at every prime, as for the standard $L$-function of an unramified tempered representation.
 
-If $F_1,\ldots,F_N$ have Euler products \eqref{eq:unit}, then $w_p=(a_{F_j}(p))_{j=1}^N$ has entries of modulus at most $d$. After division by $\sum_{p\le x}1/p$, the matrix of prime sums is a convex combination of the matrices $w_pw_p^*$. We show that every point of the convex hull below occurs as a limit, with bounded error in the unnormalised sums.
+For $F_1,\ldots,F_N$ with Euler products \eqref{eq:unit}, the column $w_p=(a_{F_j}(p))_{j=1}^N$ has entries of modulus at most $d$. Dividing the matrix of prime sums by $\sum_{p\le x}1/p$ gives a convex combination of the matrices $w_pw_p^*$. Every point of the resulting convex hull occurs as a limit, with bounded error in the unnormalised sums.
 
 \Needspace{9\baselineskip}
 \begin{theorem}\label{thm:range}
@@ -216,19 +183,17 @@ One may take all $F_j$ entire with the same functional equation. For functions w
 
 In particular, for $N=2$ the matrix
 \[
- \mathbf M=\frac12\begin{pmatrix}1&-1\\-1&1\end{pmatrix}=ww^*,\qquad w=\frac1{\sqrt2}(1,-1),
+ \mathbf M=\frac12\begin{pmatrix}1&-1\\-1&1\end{pmatrix}=ww^*,\qquad w=\frac1{\sqrt2}(1,-1)^{\mathsf T},
 \]
 lies in $\mathcal C_{d,2}$. It gives two distinct primitive functions with real coefficients and the same functional equation whose diagonal sums are $\frac12\log\log x+O(1)$ and whose mixed sum is $-\frac12\log\log x+O(1)$, which contradicts \Cref{conj:diag} and both parts of \Cref{conj:mixed}.
 
-The coefficient $1/2$ on the diagonal also rules out automorphy (\Cref{cor:nonauto}). The same pair can violate the Riemann hypothesis, the density hypothesis and the Lindel\"of hypothesis (\Cref{thm:density,cor:lindelof}).
+Neither function is automorphic (\Cref{cor:nonauto}). We can choose the pair so that each function has infinitely many zeros in $1/2<\Real s<1$, disproving the generalized Riemann hypothesis for the Selberg class. The same pair violates the density hypothesis and the Lindel\"of hypothesis (\Cref{thm:density,cor:lindelof}).
 
-Taking $w=(1,1)$ gives the first pair in the introduction (\Cref{sec:main,sec:zeros}). Without the local restriction \eqref{eq:unit}, the diagonal sums can grow as fast as $\log x$ (\Cref{thm:large}). Even with strictly positive coefficients, the mixed sum can be $\log\log x+O(1)$ (\Cref{j8:sec:proofs}).
+Taking $w=(1,1)^{\mathsf T}$ gives two distinct primitive functions for which all three sums are $\log\log x+O(1)$, again with infinitely many zeros off the critical line. Without the local restriction \eqref{eq:unit}, the diagonal sums can grow as fast as $\log x$ (\Cref{thm:large}). Even with strictly positive coefficients, the mixed sum can be $\log\log x+O(1)$ (\Cref{j8:sec:proofs}).
 
 \subsection{Orthogonality under the Riemann hypothesis}
 
-Murty~\cite[Theorem~3.1]{Mur} deduced Artin's holomorphy conjecture from the orthogonality relations. Bombieri and Hejhal~\cite[Section~3]{BH} use a quantitative form of orthogonality in their study of the zeros of linear combinations of Euler products.
-
-The Riemann hypothesis for $F\in\Sel$ asserts that its zeros in $0<\Real s<1$ lie on $\Real s=1/2$. It implies $\pair FF\ll_F\log\log x$ by \Cref{thm:rhdiag}. The second pair shows that the mixed sum can still attain the same order of magnitude after every twist.
+The Riemann hypothesis for $F\in\Sel$ asserts that its zeros in $0<\Real s<1$ lie on $\Real s=1/2$. It puts a restriction on the diagonal sum, namely $\pair FF\ll_F\log\log x$ (\Cref{thm:rhdiag}). Our next theorem shows that two distinct primitive functions can attain this order of magnitude in their mixed sum even when the hypothesis holds for every twist.
 
 Let $\Ch$ be the set of primitive Dirichlet characters, including the trivial character $\chi_0$ of conductor one. Write $F_\chi$ for the twist with coefficients $a_F(n)\chi(n)$. We specify the archimedean parameters indexed by $L$ and the functional equation in \eqref{eq:twdata} and \eqref{eq:twfe} of \Cref{sec:twists}.
 
@@ -242,11 +207,13 @@ Let $F_\pm$ be their finite standard $L$-functions. For each $\chi\in\Ch$, the f
 \]
 \end{theorem}
 
-In every integer degree $d\ge9$ the diagonal sum can instead be bounded for every twist, with all the twists still primitive and satisfying the Riemann hypothesis (\Cref{thm:rh}). In these degrees we also obtain counterexamples to Piatetski-Shapiro's converse conjecture (\Cref{cor:ps}). Neither $\Sel$ nor its submonoid satisfying the Riemann hypothesis has a prime element (\Cref{thm:noprime}).
+In every integer degree $d\ge9$ the diagonal sum can instead be bounded for every twist, with all the twists still primitive and satisfying the Riemann hypothesis (\Cref{thm:rh}). In these degrees we also obtain counterexamples to Piatetski-Shapiro's converse conjecture (\Cref{cor:ps}). In fact neither $\Sel$ nor its submonoid satisfying the Riemann hypothesis has a prime element. Already in degree seven a function satisfying the Riemann hypothesis has two different factorizations into primitive functions (\Cref{thm:noprime,thm:ufd}).
 
 \subsection{Degree and zeros}
 
-The degree conjecture asserts that $d_F$ is a nonnegative integer for every $F\in\Sel$. For every real $d>3$ we construct a primitive entire function of degree $d$ whose completion has no zeros on the critical line (\Cref{thm:combined}). For $d>4$ we can hold the completion factor $(Q\pi^{-d/2})^s\Gamma(ds/2)$ fixed. For the same sufficiently large $Q$, \Cref{thm:rhdegree} gives another function whose completion has only simple zeros, all on the critical line.
+The degree conjecture asserts that $d_F$ is a nonnegative integer for every $F\in\Sel$. Conrey and Ghosh~\cite[Theorem~3.1]{CG} proved that $d_F\ge1$ unless $F=1$. Kaczorowski and Perelli proved that a function of degree one is either $\zeta(s)$ or a vertical translate of a primitive nonprincipal Dirichlet $L$-function~\cite[Theorem~3]{KP99}. They also excluded degrees strictly between one and two~\cite{KP11}.
+
+For every real $d>3$ we construct a primitive entire function of degree $d$ whose completion has no zeros on the critical line (\Cref{thm:combined}). For $d>4$ we can hold the completion factor $(Q\pi^{-d/2})^s\Gamma(ds/2)$ fixed. For each sufficiently large real $Q$, \Cref{thm:rhdegree} gives a second function with this factor whose completion has only simple zeros, all on the critical line. In particular, the Riemann hypothesis does not force the degree to be an integer.
 
 Let $N_F(\sigma,T)$ count, with multiplicity, the zeros of $F$ with $\Real s\ge\sigma$ and $T\le\Imag s\le2T$. Every $F\in\Sel$ of degree $d\ge3$ satisfies
 \[
@@ -255,16 +222,18 @@ Let $N_F(\sigma,T)$ count, with multiplicity, the zeros of $F$ with $\Real s\ge\
 \]
 by \Cref{thm:densityupper}. The single function of \Cref{thm:combined} attains this exponent for every $1/2\le\sigma<1$, even when we count only simple zeros.
 
-\subsection{Outline of the proof}\label{sec:outline}
+\subsection{The construction and outline of the proof}\label{sec:outline}
 
-An Euler product determines the coefficients at composite integers from the local factors, whereas the functional equation relates coefficients at every scale. Our first construction allows small changes of the local factors. We replace $p^{-s}$ by $\epsilon_pp^{-s}$ with $\epsilon_p=\pm1$ and, for $p\ge L$, vary the factor to add $c_p$ to its linear coefficient. \Cref{def:local} gives the bounds required of these families.
+Prescribing the prime coefficients in \eqref{eq:unit} leaves little freedom to impose a functional equation. Prescribing their products $a_{F_j}(p)\overline{a_{F_l}(p)}$ leaves a common sign at every prime. Moreover, any change in these products that is absolutely summable against $1/p$ preserves \eqref{eq:range}. We use the signs to obtain cancellation in short sums and the small changes to impose the functional equation.
+
+More precisely, the sign $\epsilon_p$ replaces $p^{-s}$ by $\epsilon_pp^{-s}$ in each initial Euler factor. At $p\ge L$ we then vary each factor separately, adding $c_p$ to its linear coefficient. The bounds on the resulting coefficients at prime powers are given in \Cref{def:local}.
 
 \Needspace{9\baselineskip}
 \begin{theorem}\label{thm:main}
 Fix an integer $d\ge5$ and $\theta=1/(800d(d-1))$. For any finite collection of systems of local data as in \Cref{def:local} and every sufficiently large integer $L$, there are signs $\epsilon_p$ common to all the systems and, for each system, corrections $|c_p|\le p^{-\theta}(\log p)^{-3}$ such that the Euler product \eqref{eq:Fdef} defines a primitive entire function $F\in\Sel$ of degree $d$ satisfying \eqref{eq:twfe} for $\chi=\chi_0$. Its completion is entire of finite order and bounded in vertical strips. For real data the coefficients of $F$ are real.
 \end{theorem}
 
-The common signs disappear from the prime sums. They give the cancellation needed to recover a test function from sums over primes in \Cref{sec:reflection}. We then choose the corrections so that the functional equation holds while a large mean value on the critical line forces primitivity (\Cref{sec:manyfixed}). For positive coefficients, subtracting the contributions of poles from two coefficient measures takes the place of the sign changes (\Cref{j8:sec:setting,j8:sec:recovery}).
+The functional equation becomes a family of identities indexed by test functions. Each correction at a prime changes the coefficients at all its multiples. In \Cref{sec:reflection} we invert the contribution linear in the corrections by recovering a test function from its sums over these multiples. A fixed point argument then accounts for the composite terms. We impose one further condition on an oscillatory sum, forcing a first moment on the critical line too large for any product of two nonconstant members of $\Sel$ (\Cref{sec:manyfixed}). For positive coefficients, subtracting the contributions of poles from two coefficient measures takes the place of the sign changes (\Cref{j8:sec:setting,j8:sec:recovery}).
 
 To put all zeros on the critical line, we add two reflected functions whose moduli agree only there. A common Artin factor supplies the main term in the mixed sum. Small changes of the prime coefficients move neighbouring zeros in opposite directions, which lets us rule out factorizations by the explicit formula (\Cref{sec:rh,sec:artin,sec:rhprimitive}).
 
@@ -274,13 +243,11 @@ For real $d>3$ we interpolate a radial density at the primes in the variable $n^
 The public repository \url{https://github.com/FireflySentinel/selberg-class-counterexamples} contains a Lean formalization of the proof.
 \par\endgroup
 
-\section{Preliminaries}\label{sec:products}
+\section{The Selberg class and Dirichlet twists}\label{sec:products}
 
-The theory of the Selberg class was developed by Conrey and Ghosh~\cite{CG} and by Kaczorowski and Perelli. See Perelli's surveys~\cite{Per1,Per2}.
+\subsection{Degree, zeros and Euler factors}
 
-\subsection{The Selberg class}
-
-We recall the axioms of the Selberg class in the form of Booker~\cite[Definition~1.1]{Boo}. A Dirichlet series $F(s)=\sum_{n\ge1}a_F(n)n^{-s}$ in the Selberg class converges absolutely for $\Real s>1$, has $a_F(1)=1$ and satisfies $a_F(n)\ll_\eta n^\eta$ for every $\eta>0$. For some integer $m_F\ge0$, $(s-1)^{m_F}F(s)$ extends to an entire function of finite order. The completed function and its functional equation are
+We recall the axioms of the Selberg class in the form of Booker~\cite[Definition~1.1]{Boo}. A Dirichlet series $F(s)=\sum_{n\ge1}a_F(n)n^{-s}$ in the Selberg class converges absolutely for $\Real s>1$, has $a_F(1)=1$ and satisfies $a_F(n)\ll_\eta n^\eta$ for every $\eta>0$. The function $(s-1)^{m_F}F(s)$ extends to an entire function of finite order for some integer $m_F\ge0$, which we take to be minimal. The completed function and its functional equation are
 \begin{equation}\label{eq:fe}
  \Lambda_F(s)=Q_F^s F(s)\prod_{j=1}^{r_F}\Gamma(\lambda_j s+\mu'_j),
  \qquad
@@ -292,30 +259,30 @@ where $Q_F,\lambda_j>0$, $\Real\mu'_j\ge0$ and $|w_F|=1$. The degree is $d_F=2\s
   \qquad b_F(p^l)\ll p^{lc_0}
   \qquad(\Real s>1),
 \]
-where the logarithm tends to zero as $\Real s\to+\infty$. The degree is determined by $F$, since by \eqref{eq:fe} and Stirling's formula $|F(1-\sigma+it)|/|F(\sigma+it)|\asymp |t|^{d_F(\sigma-1/2)}$ as $|t|\to\infty$ for fixed $\sigma>1$, and it is additive under multiplication. In this notation the conductor of Kaczorowski and Perelli~\cite{KP99} is $q_F=(2\pi)^{d_F}Q_F^2\prod_j\lambda_j^{2\lambda_j}$.
+where the logarithm tends to zero as $\Real s\to+\infty$. The degree is intrinsic to $F$ and additive under multiplication~\cite[Proposition~2.2]{Mur}. In this notation the conductor of Kaczorowski and Perelli~\cite{KP99} is $q_F=(2\pi)^{d_F}Q_F^2\prod_j\lambda_j^{2\lambda_j}$.
 
 A function $F\in\Sel$ has a \emph{polynomial Euler product} if for every prime $p$ its Euler factor is $\prod_{j=1}^{\partial_p}(1-\alpha_{j,p}p^{-s})^{-1}$ for some $\partial_p\ge0$ and complex $\alpha_{j,p}$~\cite[Section~2]{KPpoly}.
 
-Every $F\in\Sel$ has polynomial growth in vertical strips at large heights. Indeed $F$ is bounded on $\Real s\ge2$, the functional equation and Stirling's formula give a polynomial bound on $\Real s=-1$, and the Phragm\'en--Lindel\"of principle applies to $(s-1)^{m_F}F(s)$, which is entire of finite order. At large heights the zeros of $F$ lie in $0\le\Real s\le1$ and are symmetric about $\Real s=1/2$. As for the Riemann zeta function~\cite[Chapter~IX]{Tit}, the argument principle, with the variation of the argument on horizontal segments bounded by Jensen's formula, gives for $t_0\asymp T$ and $1\le U\le T$
+The functional equation and the Phragm\'en--Lindel\"of principle give polynomial growth in every fixed vertical strip at large heights. There the zeros of $F$ lie in $0\le\Real s\le1$ and are symmetric about $\Real s=1/2$. Taking differences in Selberg's zero-counting formula~\cite[Proposition~2.2]{Mur} gives, for $t_0\asymp T$ and $1\le U\le T$,
 \begin{equation}\label{eq:rvm}
  \#\{\rho:F(\rho)=0,\ t_0\le\Imag\rho\le t_0+U\}=\frac{d_F}{2\pi}U\log T+O_F(U+\log T),
 \end{equation}
-with multiplicity. Littlewood's lemma~\cite[\S9.9]{Tit}, with the same bound for the horizontal sides, gives for $1/2\le u<x\le1$ heights $T_1\in[T-1,T]$ and $T_2\in[2T,2T+1]$ with
+with multiplicity. Littlewood's lemma~\cite[\S9.9]{Tit}, with the horizontal contributions bounded by $O_F(\log T)$, gives for $1/2\le u<x\le1$ heights $T_1\in[T-1,T]$ and $T_2\in[2T,2T+1]$ with
 \begin{equation}\label{eq:little}
  2\pi(x-u)N_F(x,T)\le\int_{T_1}^{T_2}\log|F(u+it)|\dd t+O_F(\log T).
 \end{equation}
 
-The local factors in \eqref{eq:unit} give
+For a polynomial Euler product of bounded local degree, the condition $|\alpha_{j,p}|\le1$ gives the Ramanujan bound~\cite[\S2.2]{Taf25}. In particular, for \eqref{eq:unit} we have $c_0=0$ and
 \begin{equation}\label{eq:localbound}
  |a_F(p^l)|\le\binom{l+d-1}{d-1},\qquad
  b_F(p^l)=\frac1l\sum_{j=1}^d\alpha_{p,j}^{\,l}\quad(l\ge1).
 \end{equation}
-In particular the logarithmic bound holds with $c_0=0$, and the Ramanujan bound follows by multiplicativity, since the binomial coefficient is at most $p^{l\eta}$ for every $l$ once $p$ is large, and is $O_{d,\eta}(p^{l\eta})$ at the finitely many smaller primes. We shall use Mertens' formula~\cite{Mer} with a constant $B_1$
+We shall use Mertens' formula~\cite{Mer} with a constant $B_1$
 \begin{equation}\label{eq:mertens}
  \sum_{p\le x}\frac1p=\log\log x+B_1+o(1).
 \end{equation}
 
-\subsection{Dirichlet twists}\label{sec:twists}
+\subsection{Functional equations of twists}\label{sec:twists}
 
 For $\chi\in\Ch$ let $q_\chi$ be its conductor and $\mathfrak g(\chi)=\sum_{a\bmod q_\chi}\chi(a)\ee^{2\pi i a/q_\chi}$ its Gauss sum. We put $\GR(s)=\pi^{-s/2}\Gamma(s/2)$ and $\GC(s)=2(2\pi)^{-s}\Gamma(s)$. For integers $d=2g+\delta$ with $\delta\in\{0,1\}$ and $L\ge1$, set $k_j=2L+2j+\delta$, $\mu_j=(k_j-1)/2$ for $1\le j\le g$. Write $\chi(-1)=(-1)^{\mathfrak p_\chi}$ and $e_\chi\equiv g+\mathfrak p_\chi\bmod2$, with $\mathfrak p_\chi,e_\chi\in\{0,1\}$. The local representations of \Cref{sec:localrep} give
 \begin{equation}\label{eq:twdata}
@@ -328,6 +295,32 @@ With these conventions the standard functional equation for the twist is
  \Lambda_\chi(s)=q_\chi^{ds/2}G_\chi(s)F_\chi(s)
              =w_\chi\overline{\Lambda_\chi(1-\bar s)} .
 \end{equation}
+
+\section{Prime sums and automorphy}\label{sec:primesums}
+
+\subsection{Prescribing the products of prime coefficients}
+
+For a column vector $t(p)=(t_1(p),\ldots,t_N(p))^{\mathsf T}$ we first prescribe the entries of $t(p)t(p)^*$ up to an error summable against $1/p$. We prove the following theorem in \Cref{sec:main} and deduce \Cref{thm:range} from it here.
+
+\Needspace{8\baselineskip}
+\begin{theorem}\label{thm:prescription}
+We fix integers $d\ge5$ and $N\ge1$, and let $t_1,\ldots,t_N$ be complex functions on the primes with $|t_j(p)|\le d$. There are pairwise distinct primitive entire functions $F_1,\ldots,F_N\in\Sel$ of degree $d$ with Euler products \eqref{eq:unit} and the same functional equation such that
+\begin{equation}\label{eq:prescription}
+ \sum_p\frac{\big|a_{F_j}(p)\overline{a_{F_l}(p)}-t_j(p)\overline{t_l(p)}\big|}{p}<\infty
+ \qquad(1\le j,l\le N).
+\end{equation}
+If the $t_j$ are real, the $F_j$ have real coefficients.
+\end{theorem}
+
+\begin{proof}[Proof of \Cref{thm:range}]
+By \eqref{eq:mertens}, the convex combinations described before the statement converge to $\mathbf M$, proving necessity. Conversely, compactness and Carath\'eodory's theorem give
+\[
+ \mathbf M=\sum_{j=1}^m\alpha_j w_jw_j^*,\qquad
+ m\le N^2+1,\qquad \alpha_j>0,\quad\sum_j\alpha_j=1,\quad
+ \|w_j\|_\infty\le d .
+\]
+By Niederreiter's lemma~\cite[Lemma~1, (3)]{Nie}, there is a sequence $(i_n)$ in $\{1,\ldots,m\}$ in which the number of occurrences of $j$ among the first $n$ terms differs from $n\alpha_j$ by at most $m-1$. Thus $\sum_{h\le n}(w_{i_h}w_{i_h}^*-\mathbf M)=O_{d,N}(1)$. If $p_n$ is the $n$th prime, partial summation gives convergence of $\sum_n(w_{i_n}w_{i_n}^*-\mathbf M)/p_n$. Applying \Cref{thm:prescription} with $t(p_n)=w_{i_n}$ now gives \eqref{eq:range} by \eqref{eq:mertens}. The same argument applies to real vectors.
+\end{proof}
 
 \subsection{Automorphic representations}
 
@@ -345,65 +338,13 @@ then $c$ equals that pole order.
 \begin{proof}
 Outside a finite set, the parameters of an automorphic representation are the union of the parameters of unitary cuspidal representations $\sigma_i$ multiplied by $p^{-s_i}$, $s_i\in\C$. Indeed, in the cuspidal support decomposition of the $K_\infty$-finite automorphic forms~\cite[Theorems~4.20 and 4.33]{GZ}, a vector with nonzero image in the irreducible quotient involves only finitely many summands. Filtering its cyclic module by those summands puts the subquotient in a single support. This summand is generated by derivatives of Eisenstein series after removal of poles. At a spherical place, differentiating the Hecke eigenvalue identity shows that subtraction of the eigenvalue lowers the derivative order. Taking compact invariants is exact, so the spherical subquotient has the same eigencharacter as the normalized induction. This gives the asserted union, with any overall norm power included in the $s_i$.
 
-Each block has parameters of modulus one. Taking the absolute value of its determinant gives $p^{-\deg(\sigma_i)\Real s_i}=1$, so we may absorb the shifts into the unitary cuspidal representations. The incomplete convolution is now a product of incomplete cuspidal Rankin--Selberg functions. By M{\oe}glin and Waldspurger~\cite[II.2, (1)--(3), and Appendix, p.~667]{MW}, each completed factor is meromorphic and has no zero at one, and the factor for $\sigma\times\widetilde{\sigma'}$ has a simple pole at one exactly when $\sigma\simeq\sigma'$. Deleting the archimedean and exceptional local factors does not change the order. Indeed the local components are unitary generic, so their inducing exponents from tempered blocks lie strictly between $-1/2$ and $1/2$~\cite[Section~15, after Proposition~15.3]{BR}. Each local pair factor is therefore regular and nonzero at one. If $\nu_j(\sigma)$ is the multiplicity of $\sigma$ in the $j$th system, the pole order is $\sum_\sigma \nu_1(\sigma)\nu_2(\sigma)$.
+Each block has parameters of modulus one, so its determinant has modulus $p^{-\deg(\sigma_i)\Real s_i}=1$. Absorbing the imaginary shifts gives two isobaric sums of unitary cuspidal representations. By the Rankin--Selberg product and pole formulas~\cite[\S\S3.2--3.4]{HT}, with the incomplete factors as in~\cite[p.~12]{Mur}, $\mathcal R_{12}$ is meromorphic with pole order
+\begin{equation}\label{eq:pole-order}
+ \sum_\pi \nu_1(\pi)\nu_2(\pi)
+\end{equation}
+at one, where $\nu_j(\pi)$ is the multiplicity of the cuspidal constituent $\pi$ in the $j$th sum. Any further changes at finitely many primes with unimodular parameters preserve this order.
 
 By partial summation, $\log\mathcal R_{12}(s)=c\log\frac1{s-1}+O(1)$ as $s\downarrow1$, since the higher prime powers contribute $O(1)$. Comparing with the Laurent expansion gives the claim.
-\end{proof}
-
-\subsection{Primes in short intervals}
-
-Uniformly for $y^{57/100}\le z\le y^{99/100}$, by part~(i) of \Cref{lem:shortprimes} below and partial summation,
-\begin{equation}\label{eq:primes}
- \pi(y+z)-\pi(y)\sim\frac z{\log y}.
-\end{equation}
-For Dirichlet polynomials we use the mean value theorem of Montgomery and Vaughan~\cite{MV74}: for $t_0\in\R$ and $U>0$,
-\begin{equation}\label{eq:mvt}
- \int_{t_0}^{t_0+U}\Big|\sum_{n\le N}c_nn^{-it}\Big|^2\dd t=\sum_{n\le N}|c_n|^2(U+O(n)).
-\end{equation}
-For an interval $I$ we put
-\[
- \Delta(I)=\sum_{n\in I}\Lambda(n)-|I|,
-\]
-where $\Lambda$ is the von Mangoldt function.
-
-\begin{lemma}\label{lem:shortprimes}
-\begin{enumerate}[label=\textup{(\roman*)}]
-\item $\Delta((x,x+h])\ll\sqrt x\log^2x$ for $x\ge2$ and $0\le h\le x$.
-\item $\int_X^{2X}|\Delta((x,x+h])|^2\dd x\ll Xh\log^2X$ for $X\ge2$ and $1\le h\le X$.
-\item If an interval in $[X,3X]$ is tiled by intervals $I$ of a common length $h\in[1,X]$, then $\sum_I\sup_{J\subset I}|\Delta(J)|^2\ll X\log^4X$, where $J$ runs over the subintervals of $I$.
-\end{enumerate}
-The same bounds hold with $[X,2X]$ and $[X,3X]$ replaced by $[c_1X,c_2X]$ for fixed $0<c_1<c_2$.
-\end{lemma}
-
-\begin{proof}
-The Riemann hypothesis for $\zeta$~\cite{Alp} gives (i) by the explicit formula~\cite{Dav} and (ii) by Selberg's theorem~\cite{Sel43}.
-
-For~(iii), we take a grid of length $h$ with offset uniform in $[0,h]$, and its binary subdivisions down to length one. By~(ii), the expected sum of $|\Delta|^2$ over the cells of each level is $O(X\log^2X)$. Every subinterval of an interval $I$ of the tiling is, up to two end pieces of length at most two, the union of at most four cells from each level, contained in the at most two grid intervals meeting $I$. The Cauchy--Schwarz inequality over the $O(\log X)$ levels and averaging over the offset give~(iii). Other fixed ranges are covered by a bounded number of dyadic ones.
-\end{proof}
-
-\section{From prime coefficients to prime sums}\label{sec:primesums}
-
-For \Cref{thm:range} it suffices to realize a given matrix $t(p)t(p)^*$ at each prime, with an error in each entry absolutely summable against $1/p$. This leaves us free to multiply all coefficients at $p$ by a common sign. The following result makes the reduction precise. We prove it in \Cref{sec:main}.
-
-\Needspace{8\baselineskip}
-\begin{theorem}\label{thm:prescription}
-We fix integers $d\ge5$ and $N\ge1$, and let $t_1,\ldots,t_N$ be complex functions on the primes with $|t_j(p)|\le d$. There are pairwise distinct primitive entire functions $F_1,\ldots,F_N\in\Sel$ of degree $d$ with Euler products \eqref{eq:unit} and the same functional equation such that
-\begin{equation}\label{eq:prescription}
- \sum_p\frac{\big|a_{F_j}(p)\overline{a_{F_l}(p)}-t_j(p)\overline{t_l(p)}\big|}{p}<\infty
- \qquad(1\le j,l\le N).
-\end{equation}
-If the $t_j$ are real, the $F_j$ have real coefficients.
-\end{theorem}
-
-\begin{proof}[Proof of \Cref{thm:range}]
-For necessity put $w_p=(a_{F_j}(p))_{j=1}^N$. By \eqref{eq:unit}, each entry has modulus at most $d$. Hence
-\[
- \left(\sum_{p\le x}\frac1p\right)^{-1}
- \sum_{p\le x}\frac{w_pw_p^*}p\in\mathcal C_{d,N}.
-\]
-By \eqref{eq:mertens} and \eqref{eq:range} its limit is $\mathbf M$, which belongs to the same closed convex set.
-
-For sufficiency we choose one vector $y_n$ for the $n$th prime $p_n$. We give the Hermitian matrices the real inner product $\langle\mathbf A,\mathbf B\rangle=\operatorname{tr}(\mathbf A\mathbf B)$ and let $\mathbf E_0=0$. We choose $y_n$ in the closed polydisc $|y_j|\le d$ with $\langle\mathbf E_{n-1},y_ny_n^*-\mathbf M\rangle\le0$, and put $\mathbf E_n=\mathbf E_{n-1}+y_ny_n^*-\mathbf M$. Such a vector exists, since the minimum of the linear functional $\langle\mathbf E_{n-1},\cdot\rangle$ over the matrices $yy^*$ with $|y_j|\le d$ is also its minimum over $\mathcal C_{d,N}$, which contains $\mathbf M$. Squaring the norm gives $\norm{\mathbf E_n}^2\le\norm{\mathbf E_{n-1}}^2+O_{d,N}(1)$, so $\norm{\mathbf E_n}\ll\sqrt n$. Partial summation gives convergence of $\sum_n(\mathbf E_n-\mathbf E_{n-1})/p_n$, since $\sqrt n/p_n\to0$ and $\sum_n\sqrt n\,(1/p_n-1/p_{n+1})<\infty$ by a second partial summation and $p_n\ge n$. We apply \Cref{thm:prescription} with $t_j(p_n)=(y_n)_j$, and \eqref{eq:prescription} and \eqref{eq:mertens} give \eqref{eq:range}. The proof with real vectors is identical.
 \end{proof}
 
 Kaczorowski and Perelli~\cite[Introduction]{KP11} describe the expectation that the members of $\Sel$ of integral degree $d$ are precisely the automorphic $L$-functions of degree $d$.
@@ -476,7 +417,7 @@ The $d$ roots of $P_z^\epsilon$ are distinct and unimodular. They are real analy
 \end{lemma}
 
 \begin{proof}
-From $|1-zT|^2-|T-\bar z|^2=(1-|z|^2)(1-|T|^2)$ we get $|T^{d-1}(T-\bar z)|<|1-zT|$ for $|T|<1$, and $T^d\overline{P_z^\epsilon(1/\bar T)}=\epsilon P_z^\epsilon(T)$, so all roots lie on $|T|=1$. On the circle the argument of $T^{d-1}(T-\bar z)/(1-zT)$ is strictly increasing with total change $2\pi d$, so the $d$ roots are distinct, and they are real analytic in $z$ with derivatives bounded on compact subsets of $|z|<1$. Since $-\log P_z^\epsilon(T)=-\log(1-zT)-\log\big(1+\epsilon T^{d-1}(T-\bar z)/(1-zT)\big)$ and the second logarithm starts in degree $d-1$, the power sums are $z^k$ for $k\le d-2$. Comparing leading coefficients gives $\prod_j(-\alpha_j)=\epsilon$, and the remaining identities are immediate.
+The roots are the preimages of $-\epsilon$ under the degree-$d$ Blaschke product $T^{d-1}(T-\bar z)/(1-zT)$. Hence they are distinct and unimodular~\cite[Corollary~7.6]{GMR}. Simplicity and the implicit function theorem give the asserted real analytic dependence and derivative bounds. Since $-\log P_z^\epsilon(T)=-\log(1-zT)-\log\big(1+\epsilon T^{d-1}(T-\bar z)/(1-zT)\big)$ and the second logarithm starts in degree $d-1$, the power sums are $z^k$ for $k\le d-2$. Comparing leading coefficients gives $\prod_j(-\alpha_j)=\epsilon$, and the remaining identities are immediate.
 \end{proof}
 
 For $1/2\le|z|<d$ we write $\hat z=z/|z|$ and
@@ -562,7 +503,7 @@ In fact $\sum_p p^{-\sigma-iv}$ stays bounded as $\sigma\downarrow1$ for every f
 
 It is expected that every $F\in\Sel$ has a polynomial Euler product~\cite[Section~1]{KPpolyI}, and Kaczorowski and Perelli proved this for functions of degree two under suitable hypotheses on their twists by Dirichlet characters~\cite{KPpolyI,KPpoly}.
 
-Kaczorowski and Perelli~\cite[p.~257]{KP03} formulated the \emph{normality conjecture}. It asserts that for each $F\in\Sel$ of degree $d_F>0$ we have
+Kaczorowski and Perelli~\cite{KP03} formulated the \emph{normality conjecture}. It asserts that for each $F\in\Sel$ of degree $d_F>0$ we have
 \[
  \sum_{p\le x}\frac{|a_F(p)|^2}p=n_F\log\log x+o(\log\log x)
 \]
@@ -615,11 +556,10 @@ Splitting the integral at $|t|=L$ gives
  |Rf(x)|\ll L^{1-\ell}x^{-\varpi}\norm f .
 \end{equation}
 
-Let $g_0$ be the inverse Mellin transform of $G$. It is the multiplicative convolution of $2x^{\mu_j}e^{-2\pi x}$ for $1\le j\le g$ and, in odd degree, $2x^{e_{\chi_0}}e^{-\pi x^2}$. Moving the line of integration to $\Real s=\eps$ gives $g_0(x)\ll_{L,\eps}x^{-\eps}$ near zero. For $x\ge1$ we have
+Let $g_0$ be the inverse Mellin transform of $G$. Moving the line of integration to $\Real s=\eps$ gives $g_0(x)\ll_{L,\eps}x^{-\eps}$ near zero. Since $\GC(s)=\GR(s)\GR(s+1)$, the product $G$ consists of $d$ shifted real gamma factors. The asymptotic expansion of their inverse Mellin transform~\cite[(17)--(18)]{Dok}, with $2/d=1/h$, gives
 \begin{equation}\label{eq:g0}
-  g_0(x)\ll_L \exp(-c_d x^{1/h}).
+  g_0(x)\ll_L \exp(-c_d x^{1/h})\qquad(x\ge1).
 \end{equation}
-Indeed, the variables in the convolution have product $x$. The weighted arithmetic-geometric mean inequality, with weight $1$ on each linear exponent and $1/2$ on the quadratic exponent, gives the required exponential from half of each factor's decay. The remaining factors are bounded and all but at most one are integrable for $\dd x/x$.
 
 For $y>0$ put $\Psi_y(x)=g_0(xy)$. Since $\int_0^\infty u^{-s}g_0(uy)\dd u=y^{s-1}G(1-s)$, cancellation of $G(1-s)$ gives $R\Psi_y=wy^{-1}\Psi_{1/y}$. The two tests
 \begin{equation}\label{eq:twotests}
@@ -725,6 +665,29 @@ Since $g_0=\Phi_G$, part~(ii) shows that the real linear functional $\Vcal(f)=\R
 
 \subsection{Interpolation at the primes}\label{sec:characters}
 
+Shorter intervals give smaller interpolation errors, but once their length falls below the square root of the scale, the pointwise prime number theorem no longer guarantees enough nodes. We therefore subdivide only where all the smaller intervals contain enough primes. To bound the total length left at each scale we need a maximal form of Selberg's mean-square estimate.
+
+For an interval $I$ we put
+\[
+ E_\Lambda(I)=\sum_{n\in I}\Lambda(n)-|I|,
+\]
+where $\Lambda$ is the von Mangoldt function.
+
+\begin{lemma}\label{lem:shortprimes}
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item $E_\Lambda((x,x+h])\ll\sqrt x\log^2x$ for $x\ge2$ and $0\le h\le x$.
+\item $\int_X^{2X}|E_\Lambda((x,x+h])|^2\dd x\ll Xh\log^2X$ for $X\ge2$ and $1\le h\le X$.
+\item If an interval in $[X,3X]$ is tiled by intervals $I$ of a common length $h\in[1,X]$, then $\sum_I\sup_{J\subset I}|E_\Lambda(J)|^2\ll X\log^4X$, where $J$ runs over the subintervals of $I$.
+\end{enumerate}
+The same bounds hold with $[X,2X]$ and $[X,3X]$ replaced by $[c_1X,c_2X]$ for fixed $0<c_1<c_2$.
+\end{lemma}
+
+\begin{proof}
+The Riemann hypothesis for $\zeta$~\cite{Alp} gives (i) by the explicit formula~\cite{Dav} and (ii) by Selberg's theorem~\cite{Sel43}.
+
+For (iii) we use the dyadic maximal inequality of Lewko and Lewko~\cite[Lemma~16 and the estimate following (7)]{LL}. In each $I$ choose a subinterval approaching the supremum. A grid of spacing $h$ with uniform offset in $[0,h]$ splits each chosen subinterval into at most two pieces. Subdividing down to spacing in $[1,2)$ gives at most four cells of each size in the dyadic decomposition of a chosen subinterval. The two end pieces of length at most two contribute $O(X\log^2X)$ in total to the sum of squares. By (ii) the expected sum of $|E_\Lambda|^2$ over the cells at each level contained in the tiled region is $O(X\log^2X)$. The maximal inequality costs the square of the number of levels, giving (iii). A bounded number of dyadic ranges suffices for fixed $c_1,c_2$.
+\end{proof}
+
 \begin{definition}\label{def:admissible}
 Let $k\ge2$ be a fixed integer, and fix levels $u_0<u_1<\cdots<u_M<1$ with $u_0<1/2$. For large $P$ and each level $u$, the \emph{pieces of level $u$} are the $2^{\lfloor u\log_2P\rfloor}$ intervals of common length $H_u\asymp P^{1-u}$ into which $[P,2P)$ is divided. Divide each piece $I$ into $k$ equal subintervals and let $J_r(I)$ be the middle third of the $r$th, $1\le r\le k$. We call $I$ \emph{admissible} if every $J_r(I)$ contains at least $c|I|/\log P$ primes, for a fixed small $c=c_k>0$. The \emph{retained} pieces are obtained by successive subdivision. We start at level $u_0$. A piece of level $u_i$, $i<M$, is subdivided into pieces of level $u_{i+1}$ if they are all admissible, and retained otherwise. All pieces reached at level $u_M$ are retained.
 \end{definition}
@@ -736,7 +699,7 @@ For $i<M$ the retained pieces of level $u_i$ have total length $O(P^{2u_{i+1}-u_
 \end{lemma}
 
 \begin{proof}
-Let $u=u_i$ and $u'=u_{i+1}$. Every piece retained at level $u$ contains its own inadmissible piece $I'$ of level $u'$. A subinterval $J'=J_r(I')$ with fewer than $cH_{u'}/\log P$ primes has $\sum_{n\in J'}\Lambda(n)\le2cH_{u'}+o(H_{u'})$, since prime powers contribute $O((1+H_{u'}/\sqrt P)\log^2P)$, and so $|\Delta(J')|\gg H_{u'}$ once $c<1/(12k)$. By \Cref{lem:shortprimes}(iii) for the tiling by pieces of level $u'$ there are $O(P\log^4P/H_{u'}^2)$ such $I'$, and the retained pieces of level $u$ have total length $O(H_uP\log^4P/H_{u'}^2)=O(P^{2u'-u}\log^4P)$.
+Let $u=u_i$ and $u'=u_{i+1}$. Every piece retained at level $u$ contains its own inadmissible piece $I'$ of level $u'$. A subinterval $J'=J_r(I')$ with fewer than $cH_{u'}/\log P$ primes has $\sum_{n\in J'}\Lambda(n)\le2cH_{u'}+o(H_{u'})$, since prime powers contribute $O((1+H_{u'}/\sqrt P)\log^2P)$, and so $|E_\Lambda(J')|\gg H_{u'}$ once $c<1/(12k)$. By \Cref{lem:shortprimes}(iii) for the tiling by pieces of level $u'$ there are $O(P\log^4P/H_{u'}^2)$ such $I'$, and the retained pieces of level $u$ have total length $O(H_uP\log^4P/H_{u'}^2)=O(P^{2u'-u}\log^4P)$.
 \end{proof}
 
 For \Cref{thm:main} we take $k=2$ and the levels $\mathcal U=\{0.49+0.03i:0\le i\le7\}$ in each range $[P,2P)$, $P=2^aL$ with $a\ge0$ an integer. \Cref{lem:ulevels} then gives
@@ -744,11 +707,18 @@ For \Cref{thm:main} we take $k=2$ and the levels $\mathcal U=\{0.49+0.03i:0\le i
  \sum_{I\text{ retained at level }u}|I|\ll P^{\lambda_u},\qquad\text{where }\lambda_u=u+0.07\ (u<0.70),\quad\lambda_{0.70}=1 .
 \end{equation}
 
-Write $I=[X,X+H)$ for a retained piece, $v_x=(x-X)/H$ and
+We use least squares to recover a polynomial from its values at primes. For an interval $I$, a finite set of nodes $\mathcal P_I\subset I$ and a real coordinate $t_x$ on $I$, put $\mathbf v(t)=(1,t,\ldots,t^{J-1})^{\mathsf T}$ and $B_I=\sum_{p\in\mathcal P_I}\mathbf v(t_p)\mathbf v(t_p)^{\mathsf T}$. If at least $J$ of the $t_p$ are distinct, the equal-weight least squares formula~\cite[(11) and Theorem~3.2]{LRRY} gives, for every polynomial $P_1$ of degree less than $J$,
+\begin{equation}\label{eq:ls}
+ \omega_p(x)=\mathbf v(t_p)^{\mathsf T}B_I^{-1}\mathbf v(t_x),\qquad
+ \sum_{p\in\mathcal P_I}\omega_p(x)P_1(t_p)=P_1(t_x).
+\end{equation}
+The choice of intervals allows uniform bounds for these weights.
+
+On a retained piece $I=[X,X+H)$ we use all primes in $I$ and the coordinate $v_x=(x-X)/H$. The normalized Gram matrix is
 \[
  \mathsf M_I=\frac{\log X}{H}\left(\sum_{p\in I}v_p^{r+r'}\right)_{0\le r,r'<J}.
 \]
-We use $J=2$ here. The entries are bounded by the Brun--Titchmarsh inequality, since $H\gg X^{0.30}$. The determinant $(\log X/H)^2\sum_{p<p'}(v_p-v_{p'})^2$ is bounded below by considering the pairs of primes from different $J_r(I)$. Thus
+Here $J=2$. The entries are bounded by the Brun--Titchmarsh inequality~\cite{MV73}, since $H\gg X^{0.30}$. The determinant $(\log X/H)^2\sum_{p<p'}(v_p-v_{p'})^2$ is bounded below by considering the pairs of primes from different $J_r(I)$. Thus
 \begin{equation}\label{eq:Minverse}
  \norm{\mathsf M_I^{-1}}_{\ell^\infty\to\ell^\infty}\ll1 .
 \end{equation}
@@ -757,7 +727,7 @@ For a function $g$ on the primes we put
  z_{Ir}(g)=\sum_{p\in I}v_p^rg(p),\qquad
  (\Dcal z)(x)=\frac{\log X}{H}\sum_{r<J}v_x^r(\mathsf M_I^{-1}z_I)_r\qquad(x\in I).
 \end{equation}
-We set $\Dcal z=0$ below $L$. On $I$, $\Dcal z(g)$ reproduces polynomials in $v_x$ of degree less than $J$ and
+We set $\Dcal z=0$ below $L$. On $I$, $\Dcal z(g)(x)=\sum_{p\in I}\omega_p(x)g(p)$ by \eqref{eq:ls}. From \eqref{eq:Minverse} and the upper bound on the number of primes we obtain
 \begin{equation}\label{eq:Dinfty}
  \sup_{x\in I}|\Dcal z(g)(x)|\ll\sup_{p\in I}|g(p)|.
 \end{equation}
@@ -812,7 +782,7 @@ Indeed Taylor's formula gives the quadratic bound using the two moments of $\kap
 The grid sizes are independent of $k'$, and there are $O(P)$ pieces $I$ in $[P,2P)$. Taking $k'$ large and then $C_1$ large, the sum of the probabilities over all indices and the finite collection of systems is less than one. Summation over $t_0$ by \eqref{eq:betasum} proves both kernel estimates.
 \end{proof}
 
-We fix such signs for the rest of the proof of \Cref{thm:main}.
+For the rest of the proof of \Cref{thm:main} we fix signs as in \Cref{lem:twsigns}.
 
 \subsection{Recovery from moments}\label{sec:manyrecovery}
 
@@ -912,6 +882,13 @@ Write $B_{\mathbf u}$ for the coefficients of the quotient of the corrected prod
 \]
 The contribution from primes is linear in the corrections by \eqref{eq:duality}. To solve for the corrections we need a smaller bound for the contribution from composite integers, even on the shortest intervals of the partition.
 
+We shall use Shiu's theorem in the following form~\cite[Lemma~3.2]{MR}. For any multiplicative function $0\le f\le1$ and any interval $I\subset[X,2X]$ of length $Y\ge X^\eta$, with $\eta>0$ fixed,
+\begin{equation}\label{eq:shiu}
+ \sum_{n\in I} f(n)\ll_\eta \frac{Y}{\log X}
+               \exp\left(\sum_{p\le2X}\frac{f(p)}p\right).
+\end{equation}
+Multiplying a weight by $n^\lambda$ before applying \eqref{eq:shiu} gains a factor $X^{-\lambda}$ in the original sum. We use this both here and in \Cref{j4:sec:equations}.
+
 \begin{lemma}\label{lem:squarefree}
 Let $r\ge2$ and $C\ge1$, and let $w$ be a nonnegative multiplicative function supported on squarefree integers all of whose prime factors $p$ satisfy $\log p\ge2C^{1/r}$, with $w(p)\le C(\log p)^{-r}$. Then $w(v)\le C(\log v)^{-r}$ for $v>1$, and for every interval $I\subset[X,2X]$ of length $Y\ge X^{0.29}$
 \[
@@ -921,7 +898,11 @@ Let $r\ge2$ and $C\ge1$, and let $w$ be a nonnegative multiplicative function su
 \end{lemma}
 
 \begin{proof}
-For $v>1$ the numbers $(\log p)/C^{1/r}$, $p\mid v$, are at least $2$, so their product is at least their sum $(\log v)/C^{1/r}$. This is the first assertion. Let $u\in I$ with $w(u)>0$. If $u$ has a prime factor $p\ge X^{0.99}$, we write $u=mp$ with $m\le2X^{0.01}$. For fixed $m$, $p$ lies in an interval of length $Y/m\ge X^{0.27}$, which contains $O(Y/(m\log X))$ primes by the Brun--Titchmarsh inequality, each with $w(p)\ll(\log X)^{-r}$. Since $\sum_mw(m)/m\ll1$ and $m=1$ only for prime $u$, these $u$ satisfy both bounds. Otherwise all prime factors of $u$ are below $X^{0.99}$, and multiplying them until the product first exceeds $X^{1/500}$ writes $u=u_1u_2$ with $u_1,u_2\ge X^{1/500}$. Then $w(u)\ll(\log X)^{-2r}$ by the first assertion, and these $u$ contribute $O(Y(\log X)^{-2r})$.
+For $w(v)>0$ and $v>1$, the numbers $(\log p)/C^{1/r}$ for $p\mid v$ are at least two, so their product dominates their sum. This gives the pointwise bound.
+
+For large $X$ put $A=\log(2X)$ and $\lambda=(r\log A-\log C)/A$. We apply \eqref{eq:shiu} to $f(n)=w(n)n^\lambda$ on integers with all prime factors at most $2X$, and zero otherwise. For $t=\log p$ in $[2C^{1/r},A]$, the convex function $\log C-r\log t+\lambda t$ is nonpositive at both endpoints, so $f\le1$. When $2t\le A$, monotonicity of $(\log A)/A$ gives $\lambda t\le(r/2)\log(2t)$, whence $f(p)\ll_{C,r}t^{-r/2}$. The primes above $\sqrt{2X}$ have bounded reciprocal sum. Thus $\sum_{p\le2X}f(p)/p\ll_{C,r}1$ and $X^{-\lambda}\asymp_{C,r}(\log X)^{-r}$, proving the first interval bound.
+
+For a composite $u=mp$ with $p\ge X^{0.99}$ prime we have $1<m\le2X^{0.01}$. For fixed $m$ the Brun--Titchmarsh inequality~\cite{MV73} gives $O(Y/(m\log X))$ possible $p$, each of weight $O_{C,r}((\log X)^{-r})$. Every remaining composite of positive weight splits into two coprime factors at least $X^{1/500}$, by multiplying its prime factors until this threshold is reached. The pointwise bound gives $w(u)\ll_{C,r}(\log X)^{-2r}$, as required.
 \end{proof}
 
 \subsection{The composite coefficients}
@@ -954,7 +935,14 @@ Let $x\asymp X$ and $Y\asymp X^{0.30}$. The number of $n\in[x,x+Y)$ divisible by
 \end{lemma}
 
 \begin{proof}
-The values $X^{1/1500}<m\le X^{0.29}$ contribute $O(YX^{-1/1500}+X^{0.29})$ multiples of $m^2$. If $m\ge X^{0.355}$, then $n=rm^2$ with $r\ll X^{0.29}$, and each $r$ allows $1+O(Y/\sqrt{rX})$ values of $m$, in total $O(X^{0.29}+YX^{-0.355})$. For $m\asymp M$ with $X^{0.29}<M<X^{0.355}$ the interval contains at most one multiple of $m^2$, and then $\|x/m^2\|\ll X^{-0.28}$, so that $|R_1^{-1}\sum_{a<R_1}e(ax/m^2)|\gg1$ for $R_1=\lfloor X^{0.1}\rfloor$. Expanding the square of this average and applying van der Corput's second derivative estimate~\cite{Tit} to $t\mapsto h'x/t^2$ bounds the number of such $m\asymp M$ by $O(M/R_1+\sqrt{R_1X}/M+M^2/\sqrt X)=O(X^{0.26})$, and the $O(\log X)$ dyadic values of $M$ contribute $O(X^{0.26}\log X)$ in total.
+The values $X^{1/1500}<m\le X^{0.29}$ contribute $O(YX^{-1/1500}+X^{0.29})$ multiples of $m^2$. If $m\ge X^{0.355}$, then $n=rm^2$ with $r\ll X^{0.29}$, and each $r$ allows at most $1+O(Y/\sqrt{rX})$ values of $m$, in total $O(X^{0.29}+YX^{-0.355})$.
+
+In a dyadic block $M<m\le2M$ with $X^{0.29}\ll M\ll X^{0.355}$, each $m$ contributes at most once and must satisfy $\|x/m^2\|<Y/M^2$. We apply the fractional part estimate of Filaseta and Trifonov~\cite[Theorem~6]{FT} to $f(u)=x/u^2$ with $r=3$, $N=M$, $T=x/M^2$ and $\delta=Y/M^2$. Here $|f^{(j)}(u)|\asymp TM^{-j}$ for $1\le j\le3$, and the condition on $\delta$ follows from $Y=o(\min\{X/M,M^4/X+X/M^2\})$. Consequently
+\[
+ \#\{M<m\le2M:\|x/m^2\|<Y/M^2\}
+ \ll (XM)^{1/6}+Y/M+(XY)^{1/4}M^{-1/2}\ll X^{0.226}.
+\]
+Summing over the $O(\log X)$ blocks proves the claim.
 \end{proof}
 
 \begin{lemma}\label{lem:ucomposite}
@@ -1020,12 +1008,12 @@ For real data the operators $\Dcal,R,E,U,\mathcal J,\mathcal K$ commute with com
 
 \subsection{The functional equation and an oscillatory test}\label{sec:manyfinish}
 
-When $Rf=-f$, \Cref{prop:twrecover,prop:manyerror} give $\mathcal Kz=f$ and $Sf-\Dcal z=Ef$ on the support of $r_{\mathbf u}$. Thus \eqref{eq:twmaster} reduces to $\Real\sum_n a(n)f(n)=\Vcal(f)$. For the two tests in \eqref{eq:twotests} the right side vanishes. The two resulting identities are the real and imaginary parts of
+When $Rf=-f$, \Cref{prop:twrecover,prop:manyerror} give $\mathcal Kz=f$ and $Sf-\Dcal z=Ef$ on the support of $r_{\mathbf u}$. Thus \eqref{eq:twmaster} reduces to $\Real\sum_n a(n)f(n)=\Vcal(f)$. For the tests in \eqref{eq:twotests} the right side vanishes, giving \eqref{eq:tests0}. These two identities are the real and imaginary parts of
 \[
  \Theta(y)=w y^{-1}\overline{\Theta(1/y)},\qquad
  \Theta(y)=\sum_{n\ge1}a(n)g_0(ny).
 \]
-By \eqref{eq:g0} and $a(n)\ll_\eps n^\eps$, $\Theta(y)\ll_L\exp(-c'_L y^{1/h})$ for $y\ge1$, and the symmetry gives the decay at zero. Its Mellin transform is entire and bounded in vertical strips, and the gamma integrals at the two ends give the bound $\exp(O_L((1+R_0)\log(2+R_0)))$ on $|s|\le R_0$. For $\Real s>1$ termwise integration gives $G(s)F(s)$. The substitution $y\mapsto1/y$ proves \eqref{eq:basefe}, and division by $G$ leaves an entire function of finite order. The Ramanujan bound and the logarithmic coefficient bound follow from \eqref{eq:localcoef}. Thus $F\in\Sel$ has degree $d$.
+The theta transformation with the conjugate series~\cite[(3)--(6), (9) and Remark~2.5]{Dok} now gives the entire continuation of $G(s)F(s)$ and \eqref{eq:basefe}. Indeed, \eqref{eq:g0} and $a(n)\ll_\eps n^\eps$ give $\Theta(y)\ll_L\exp(-c'_L y^{1/h})$ for $y\ge1$. The split Mellin integral is therefore bounded in vertical strips and at most $\exp(O_L((1+R_0)\log(2+R_0)))$ on $|s|\le R_0$. Since $1/G$ is entire of finite order and \eqref{eq:localcoef} gives both coefficient bounds, $F\in\Sel$ has degree $d$.
 
 To prove primitivity we use \eqref{eq:twmaster} a second time, taking the phase from \eqref{eq:vphase}. We put
 \[
@@ -1046,6 +1034,7 @@ For $x\ge L$ we have $f(x)-\mathcal Jz(x)=\sum_m b(m)(\Delta Sf)(mx)$, and both 
 \begin{equation}\label{eq:signed}
  \Real\sum_{n\ge1}a(n)f(n)=\frac{c_L}2Z^{1-\tau}\int_1^2\psi(y)y^{-\tau}\dd y+o(Z^{1-\tau}).
 \end{equation}
+
 \subsection{Primitivity and zeros off the critical line}\label{sec:zeros}
 
 The Lindelöf hypothesis for $\Sel$ asserts that $F(1/2+it)\ll_{F,\eps}(2+|t|)^\eps$ for every $F\in\Sel$. For entire $F$ it follows from the Riemann hypothesis for $F$ by the argument of~\cite[\S14.2]{Tit}.
@@ -1053,31 +1042,35 @@ The Lindelöf hypothesis for $\Sel$ asserts that $F(1/2+it)\ll_{F,\eps}(2+|t|)^\
 Fix one of the functions $F$ constructed above. The asymptotic formula \eqref{eq:signed} forces a large mean value on vertical lines. The following mean value bounds, valid in all of $\Sel$, show how this excludes a factorization into nonunits.
 
 \begin{lemma}\label{lem:rd-moments}
-Let $L\in\Sel$ have degree $d_L$, let $1/2\le\sigma\le1$ and $\eps>0$.
+Let $H\in\Sel$ have degree $d_H$. For $1/2\le\sigma\le1$ and $\eps>0$ the following bounds hold.
 \begin{enumerate}[label=\textup{(\roman*)}]
-\item $\int_T^{2T}|L(\sigma+it)|^2\dd t\ll_{L,\sigma,\eps}T^{\max(1,d_L(1-\sigma))+\eps}$.
-\item If $\sum_n|a_L(n)|n^{-\alpha}<\infty$ for some $0<\alpha\le1$, then $\int_T^{2T}|L(1/2+it)|^2\dd t\ll_{L,\eps}T^{\max(1,d_L\alpha/2)+\eps}$.
-\item If $d_L\ge3$ and $L=L_1L_2$ with nonunits $L_1,L_2\in\Sel$, then
+\item $\int_T^{2T}|H(\sigma+it)|^2\dd t\ll_{H,\sigma,\eps}T^{\max(1,d_H(1-\sigma))+\eps}$.
+\item If the Dirichlet series of $H$ converges absolutely at $\alpha\in(0,1]$, then
+\[
+ \int_T^{2T}|H(1/2+it)|^2\dd t\ll_{H,\eps}T^{\max(1,d_H\alpha/2)+\eps}.
+\]
+\item If $d_H\ge3$ and $H=H_1H_2$ with nonunits $H_1,H_2\in\Sel$, then
 \begin{equation}\label{eq:productmean}
- \int_T^{2T}|L(1/2+it)|\dd t\ll_{L_1,L_2,\eps}T^{(d_L+1)/4+\eps}.
+ \int_T^{2T}|H(1/2+it)|\dd t\ll_{H_1,H_2,\eps}T^{(d_H+1)/4+\eps}.
 \end{equation}
 \end{enumerate}
 \end{lemma}
 
 \begin{proof}
-Let $L_0(s)=(s-1)^jL(s)$ be entire, $s_t=\sigma+it$ with $t\in[T,2T]$, and $W(x)=\int_\R L_0(s_t+iv)e^{-v^2+ixv}\dd v$. Shifting $iv$ to $\mp1+iv$ for $x\gtrless0$ gives $W(x)\ll T^Ce^{-|x|}$, and Fourier inversion recovers $L_0(s_t)$ from $(2\pi)^{-1}\int W$, with error $O(1)$ after truncation to $|x|\le C'\log T$.
-
-We now restrict the integral for $W(x)$ to $|v|\le T/2$. In all subsequent shifts $s=s_t+u+iv$ with $|u|\le B_0$ for a large fixed $B_0$. Since $t+v\ge T/2$, the gamma quotient in $L(s)=X(s)\overline{L(1-\bar s)}$ is regular for large $T$ even on $\Real s=1$, with $|X(s)|\asymp T^{d_L(1/2-\Real s)}$ by Stirling's formula.
-
-Let $N=\lceil T^{d_L/2+\zeta_0}\rceil$ with small $\zeta_0>0$ and $P_N(s)=\sum_{n\le N}a_L(n)n^{-s}$. For $x\le(d_L/2)\log T$ we shift to $u=B_0$ and replace $L(s)$ by $P_N(s)$ at cost $O(T^je^{B_0x}N^{2-\sigma-B_0})=O(T^j)$. For larger $x$ we shift to $u=-B_0$ and replace $L(s)$ by $X(s)\overline{P_N(1-\bar s)}$ at cost $O(T^{j+d_LB_0}e^{-B_0x}N^{1+\sigma-B_0})=O(T^j)$. Gaussian decay and polynomial growth give $O(e^{-cT^2})$ for the tails and the horizontal integrals in both directions. Shifting back to $u=0$ gives
+The case $H=1$ is immediate. For $d_H>0$, suppose that
+$\sum_{n\le x}|a_H(n)|^2\ll_\eta x^{\beta+\eta}$ for every $\eta>0$, with $0<\beta\le1$. The mean-square theorem of Potter~\cite[Theorem~3, p.~476]{Pot} gives
 \[
- |L(s_t)|\ll\log(2T)\Big(1+\int_{-T/2}^{T/2}e^{-v^2}\big(|P_N(s_{t+v})|+T^{d_L(1/2-\sigma)}|P_N(1-\bar s_{t+v})|\big)\dd v\Big).
+ \int_{1\le |t|\le T}|H(b+it)|^2\dd t\ll_{H,b}T
+ \qquad\left(b>b_0:=\max\left\{\frac12,\frac{1+\beta}2-\frac1{d_H}\right\}\right).
 \]
-By \eqref{eq:mvt} the two mean squares in $t$ are, uniformly for $|v|\le T/2$,
+In Potter's notation we take the series $H(s)$ and $\overline{H(\bar s)}$ with $l_n=k_n=n$ and $l=a=1$. Writing \eqref{eq:fe} as $H(s)=X_H(s)\overline{H(1-\bar s)}$, Stirling's formula gives $|X_H(\sigma+it)|\asymp_{H,\sigma}|t|^{d_H(1/2-\sigma)}$, so $c=d_H$. The omission of small heights allows for a pole at one.
+
+For $b_0<b<1$ the functional equation gives the mean-square exponent $1+d_H(2b-1)$ on $\Real s=1-b$. Convexity of the mean-square exponent~\cite[pp.~467--468]{Pot} gives at most $1+d_H(b-\sigma)$ for $1/2\le\sigma\le b$. Letting $b$ decrease to $b_0$ and using Potter's bound directly to the right of $b_0$ yields
 \[
- \ll\sum_{n\le N}|a_L(n)|^2(T+n)n^{-2\sigma}\qquad\text{and}\qquad\ll T^{d_L(1-2\sigma)}\sum_{n\le N}|a_L(n)|^2(T+n)n^{2\sigma-2}.
+ \int_T^{2T}|H(\sigma+it)|^2\dd t
+ \ll_{H,\sigma,\eps} T^{\max\{1,d_H((1+\beta)/2-\sigma)\}+\eps}.
 \]
-With the Ramanujan bound these are $O(T^{\max(1,d_L(1-\sigma))+\eps})$ for small $\zeta_0$, and under the hypothesis of (ii), at $\sigma=1/2$, $\sum_{n\le N}|a_L(n)|^2\ll N^{\alpha+\eps}$ makes them $O(T^{1+\eps}+T^{d_L\alpha/2+\eps})$; the Cauchy--Schwarz inequality gives (i) and (ii). For (iii), $d_{L_1}+d_{L_2}=d_L$ with $d_{L_i}\ge1$~\cite[Theorem~3.1]{CG}, so $\max(1,d_{L_1}/2)+\max(1,d_{L_2}/2)\le(d_L+1)/2$ when $d_L\ge3$, and the Cauchy--Schwarz inequality applied to (i) for the two factors gives \eqref{eq:productmean}.
+The Ramanujan bound allows $\beta=1$ in (i) and, under the absolute convergence assumption in (ii), $\beta=\alpha$. For (iii) the degrees $d_i=d_{H_i}$ are at least one~\cite[Theorem~3.1]{CG} and sum to $d_H\ge3$. Thus $\sum_{i=1}^2\max\{1,d_i/2\}\le(d_H+1)/2$, and Cauchy--Schwarz applied to (i) gives \eqref{eq:productmean}.
 \end{proof}
 
 \begin{proposition}\label{prop:meanbig}
@@ -1120,13 +1113,11 @@ Let $1/2\le b<1-1/d-\tau$ and $\eps>0$. For all large $T$ there are $\gg_{F,b,\e
 \end{proposition}
 
 \begin{proof}
-Fix $b<\sigma<1-1/d-\tau$, so that $\kappa=\kappa(\sigma)>1$, and $0<\lambda<\kappa-1$. On $I=[11T/10,19T/10]$ put $\mathcal E_+=\{t\in I:|F(\sigma+it)|\ge T^\lambda\}$. By the positive sign of \Cref{prop:meanbig}, the integral of $|F(\sigma+it)|$ over $\mathcal E_+$ is $\gg T^\kappa$, since the complement contributes $O(T^{1+\lambda})$. As $d(1-\sigma)>1$, \Cref{lem:rd-moments}(i) and Cauchy--Schwarz give $|\mathcal E_+|\gg T^{2\kappa-d(1-\sigma)-\eps}=T^{1-d\tau-\eps}$.
+Fix $b<\sigma<1-1/d-\tau$, so that $\kappa=\kappa(\sigma)>1$, and $0<\lambda<\kappa-1$. On $I=[11T/10,19T/10]$ put $\mathcal E_+=\{t\in I:|F(\sigma+it)|\ge T^\lambda\}$. By \Cref{prop:meanbig} at positive heights, the integral of $|F(\sigma+it)|$ over $\mathcal E_+$ is $\gg T^\kappa$, since the complement contributes $O(T^{1+\lambda})$. As $d(1-\sigma)>1$, \Cref{lem:rd-moments}(i) and Cauchy--Schwarz give $|\mathcal E_+|\gg T^{2\kappa-d(1-\sigma)-\eps}=T^{1-d\tau-\eps}$.
 
-Fix $2-\sigma<r_1<r_2<r_3<r_4<2-b$ with $r_1+r_3<4$. For $t\in\mathcal E_+$ and $c=2+it$ let $m$ be the number of zeros $\rho$ of $F$ in $|s-c|\le r_3$ and $H(s)=F(s)\prod_\rho4/(s-\rho)$. Jensen's formula gives $m\ll\log T$ and the maximum principle gives $|H|\le T^C$ on $|s-c|\le r_4$. The Borel--Carath\'eodory inequality, with $|\log H(c)|\ll m+1$, gives $|\log H|\ll\log T$ on $|s-c|\le r_2$. On $|s-c|=1/2$ we have $|\log H|\ll m+1$ by absolute convergence and the distance from the zeros. Hadamard's three circles theorem with $\omega=\log(2r_1)/\log(2r_2)$ then gives
-\[
- \lambda\log T\le\log|F(\sigma+it)|\le\log|H(\sigma+it)|\ll(m+1)^{1-\omega}(\log T)^\omega,
-\]
-where the middle inequality follows from $|\sigma+it-\rho|<4$. Hence $m\gg\log T$, and these zeros satisfy $\Real\rho\ge2-r_3>b$ and $|\Imag\rho-t|<2$. The intervals of radius $4$ about the points of a maximal $4$-separated subset of $\mathcal E_+$ cover $\mathcal E_+$, so the subset has at least $|\mathcal E_+|/8$ points. The open intervals of radius $2$ about them are disjoint and lie in $(T,2T)$ for large $T$.
+Take $2-\sigma<r<2-b$ and put $\delta=\sigma-2+r$. Littlewood's lemma in the form of Smith~\cite[Lemma~6]{Smi} applies with centre $2+it$ and radius $r$. Indeed $F$ and $1/F$ are bounded on $\Real s\ge2$, and on $\Real s=-1$ the functional equation gives $|F(-1+it)|\asymp_F |t|^{3d/2}$ at large heights. If the disc contains fewer than $\gamma\log t$ zeros, the lemma gives $\log|F(\sigma+it)|\ll_{F,\delta}\gamma\log t$. For sufficiently small fixed $\gamma>0$ this excludes $t\in\mathcal E_+$. Thus for every $t\in\mathcal E_+$ there are $\gg_{F,b}\log T$ zeros with $\Real\rho>b$ and $|\Imag\rho-t|<2$.
+
+The intervals of radius $4$ about the points of a maximal $4$-separated subset of $\mathcal E_+$ cover $\mathcal E_+$, so the subset has at least $|\mathcal E_+|/8$ points. The open intervals of radius $2$ about them are disjoint and lie in $(T,2T)$ for large $T$.
 \end{proof}
 
 \begin{proof}[Proof of \Cref{thm:density}]
@@ -1186,17 +1177,21 @@ For every sufficiently small $a>0$ there is a primitive $F\in\Sel$ with a double
 In \Cref{j8:thm:additional} take $\eta=N_\cA=R_0=1$, $e=d$ and $\cA=\{a\}$ with $0<a\le\delta/2$. For $k\ge2$ we have $T_p=k-p^{-a}\ge1$ at every $p\ne\ell$, which gives both positivity assertions. The choices $k=2$ and $k=0$ give the two functions with the same $d$ and $Q$.
 \end{proof}
 
-If $F\in\Sel$ satisfies \eqref{j8:eq:nearfe} with $Q\ge2$, has real coefficients and a pole of order $k\ge1$ at $1$, and at each prime $a_F(p)\ge0$ and the local factor has degree at most $d$ with parameters of modulus at most one, the logarithmic derivative of the Hadamard product at $1+t$ (cf.~Ramakrishnan and Wang~\cite[Lemma~1.7]{RW03} for real zeros) gives, for sufficiently small $u=u_{d,k}>0$ and $t=u/\log Q$, counting zeros $\rho$ of $F$ with multiplicity,
+Positivity restricts the number of zeros that can approach $1$ in this way. Suppose that $F\in\Sel$ has real coefficients, satisfies \eqref{j8:eq:nearfe} with $Q\ge2$ and has a pole of order $k\ge1$ at $1$. Assume that $a_F(p)\ge0$ and that each local factor has degree at most $d$ with parameters of modulus at most one. For $0<u<1$ and $t=u/\log Q$, the logarithmic derivative formula~\cite[(2.6), (3.1)--(3.2)]{Taf25} for the zeros of the completion, counted with multiplicity, gives
 \[
- \#\{\rho:|\rho-1|\le u^2/\log Q\}
- \le(1+u)^2\!\!\sum_{0<\Real\rho\le1}\Real\frac{t}{1+t-\rho}
- \le(1+u)^2\big(k+u+O_{d,k}(t)\big)<k+1,
+ \sum_{\rho}\Real\frac{t}{1+t-\rho}
+ = k+u+t\Real\frac{F'}F(1+t)+O_{d,k}(t)
+ \le k+u+O_{d,k}(t).
 \]
-as the prime terms of $F'/F$ are nonpositive and the higher powers contribute $O_d(1)$.
+The prime terms of $F'/F$ are nonpositive, and the higher powers contribute $O_d(1)$. Every summand on the left is nonnegative and is at least $(1+u)^{-2}$ if $|\rho-1|\le ut$. Thus for $u=u_{d,k}>0$ sufficiently small, the disc $|\rho-1|\le u^2/\log Q$ contains at most $k$ zeros, including nonreal zeros.
 
 For example, taking $\eta=R_0=1$, $N_\cA=2$, $k=e=3$ and $\cA=\{i,-i\}$ gives $T_p=3-2\cos(\log p)\ge1$, hence a primitive function with a triple pole at $1$, simple zeros at $1\pm i$ and both positivity properties.
 
-Kaczorowski and Perelli~\cite[pp.~255--256]{KP03} note that the prime number theorem is expected in the form $\sum_{n\le x}b_F(n)\log n=m_Fx+o(x)$ for every $F\in\Sel$, where $\log F(s)=\sum_nb_F(n)n^{-s}$ and $m_F$ is the order of the pole of $F$ at $1$, and they prove that this is equivalent to $F(1+it)\ne0$ for all real $t$~\cite[Theorem~1]{KP03}. The same construction places a zero at $1$ itself.
+For $F\in\Sel$ we extend $b_F(n)$ by zero off the prime powers. Kaczorowski and Perelli~\cite{KP03} proved that the prime number theorem
+\[
+ \sum_{n\le x}b_F(n)\log n=m_Fx+o(x)
+\]
+is equivalent to nonvanishing on $\Real s=1$. The construction can place a zero at $1$ itself.
 
 \begin{theorem}\label{thm:one}
 There is a primitive entire $F\in\Sel$ with a simple zero at $1$ and no other zeros in $\Real s\ge1$, for which
@@ -1206,13 +1201,8 @@ There is a primitive entire $F\in\Sel$ with a simple zero at $1$ and no other ze
 \end{theorem}
 
 \begin{proof}[Proof of \Cref{thm:one}]
-With $k=0$, $N_\cA=R_0=1$ and $\cA=\{0\}$ in \Cref{j8:thm:additional}, we obtain an entire function with a simple zero at $1$ and no other zeros in $\Real s>1-\delta$. Taking $\eta=1$ and $e=d$ gives the stated local factors. The asymptotic holds for every $0<\eta\le1$ and both $e=0$ and $e=d$. Indeed $b_F(p)=a_F(p)=-1+c_p$ with $|c_p|\le p^{-\delta}$ for $p\ne\ell$, and $|b_F(p^j)|\le d/j$ at all primes. The prime number theorem gives
-\[
- \sum_{n\le x}b_F(n)\log n=-\sum_{p\le x}\log p+O\Big(\sum_{p\le x}p^{-\delta}\log p+\sqrt x\log^2x\Big)=-x+o(x).\qedhere
-\]
+With $k=0$, $N_\cA=R_0=1$ and $\cA=\{0\}$ in \Cref{j8:thm:additional}, we obtain a primitive entire function with a simple zero at $1$ and no other zeros in $\Real s>1-\delta$. Taking $\eta=1$ and $e=d$ gives the stated local factors. For every allowed $\eta$ and either choice of $e$, the product $F\zeta$ belongs to $\Sel$ and is holomorphic and nonzero on $\Real s=1$. The theorem of Kaczorowski and Perelli gives $\sum_{n\le x}b_{F\zeta}(n)\log n=o(x)$. Since $b_{F\zeta}=b_F+b_\zeta$, subtracting the prime number theorem for $\zeta$ proves the assertion.
 \end{proof}
-
-Thus both nonvanishing on $\Real s=1$ and the prime number theorem fail in $\Sel$.
 
 \subsection{Local factors with a prescribed trace}\label{j8:sec:initial}
 
@@ -1237,17 +1227,15 @@ For the difference we put the ratios over a common denominator and majorize its 
 
 If \(k\ge1\) and \(T_p\ge Q^{-\delta}/4\) for all \(p\ne\ell\), we use the first construction at every \(p\ne\ell\) with \(t=T_p\) and \(\xi=\min(1/4,T_p)\). It permits all changes in \eqref{j8:eq:trace} for large \(Q\), since \(Q^{-\delta}\mathsf L(p)^{-6}\le Q^{-\delta}/16\) for \(p\ge Q^{0.35}\). Otherwise we use the second construction, which permits them for large \(Q\). At \(\ell\) we take the factor \((1-\ell^{-s})^{-e}\). In the first case the positive power sums and \(e\ge1\) give strict positivity of every prime-power coefficient of \(\log F\), and then of every Dirichlet coefficient of \(F\) by exponentiation.
 
-\subsection{The starting product and its inverse}
+\subsection{Dirichlet inversion in the presence of poles}\label{j8:sec:intervals}
 
-We use \(b=0\) and let \(A(n)\) be the resulting coefficients and \(B(n)\) their Dirichlet inverse, with Dirichlet series \(A(s)\) and \(B(s)=1/A(s)\). For \(\Real s>1\) we factor
+The recovery of \(f\) in \Cref{sec:manyrecovery} used cancellation in both a series and its Dirichlet inverse. With positive coefficients we must first subtract the contributions from their poles. The inverse has poles at the prescribed zeros, so both summation formulas change.
+
+At \(b=0\) the local factors give coefficients \(A(n)\) with Dirichlet inverse \(B(n)\). For the corresponding series \(A(s)\) and \(B(s)=1/A(s)\) we have on \(\Real s>1\)
 \begin{equation}\label{j8:eq:factor}
  A(s)=\frac{\zeta(s)^k}{\prod_{z\in\cA}\zeta(s+z)}\,D(s).
 \end{equation}
-We interpret $\zeta(s)^0$ as the constant $1$, including at $s=1$. At \(p\ne\ell\) the coefficient of \(p^{-s}\) in the local factor of \(D\) is \(T_p-k+\sum_zp^{-z}=0\), and all local factors involved are products of at most \(J_0=d+k+N_\cA\) factors \(1-\alpha p^{-s}\) or their inverses with \(|\alpha|\le1\), as \(\Real z\ge0\). Hence \(D\) and \(1/D\) converge absolutely and are bounded on \(\Real s\ge1/2+\eps\), uniformly in \(\cA\), for every \(\eps>0\). The coefficients of all these series are bounded by the divisor function \(\tau_{J_0}\); in particular they are \(O_\eps(n^\eps)\), and the sum of their absolute values weighted by \(1/n\) up to \(X\) is \(O(\mathsf L(X)^{J_0})\).
-
-\subsection{Subtracting the contributions of the poles}\label{j8:sec:intervals}
-
-In \Cref{sec:manyrecovery} we recovered $f$ by Dirichlet inversion. Now poles of $A$ and $B$ contribute to the two summation formulas. After removing these terms we will have $S_BS_Af=f$ on the test functions needed for the functional equation.
+At \(p\ne\ell\) the coefficient of \(p^{-s}\) in the local factor of \(D\) is \(T_p-k+\sum_zp^{-z}=0\), and all local factors involved are products of at most \(J_0=d+k+N_\cA\) factors \(1-\alpha p^{-s}\) or their inverses with \(|\alpha|\le1\), as \(\Real z\ge0\). Hence \(D\) and \(1/D\) converge absolutely and are bounded on \(\Real s\ge1/2+\eps\), uniformly in \(\cA\), for every \(\eps>0\). The divisor bound \(\tau_{J_0}(n)\) for the coefficients of all these series gives \(O_\eps(n^\eps)\) pointwise and \(O(\mathsf L(X)^{J_0})\) for the sum of their absolute values weighted by \(1/n\) up to \(X\).
 
 We regard \(A(n)\) and \(B(n)\) as discrete measures \(A\) and \(B\) on \((0,\infty)\). For \(C\in\{A,B\}\) let \(\varrho_C(x)=\sum_\rho\Res_{s=\rho}C(s)x^{s-1}\), summed over the poles \(\rho\) of \(C(s)\) with \(\Real\rho>4/5\), and
 \[
@@ -1285,7 +1273,18 @@ Let \(U_C(m)=C^\circ((0,m])\). Then \(U_C(m)\ll m^{0.8}\) for \(m\ge1\) by \Cref
 \[
  S_Cf(x)=-\int_0^\infty U_C(m)\,(x\partial_xf)(mx)\frac{\dd m}m ,
 \]
-the boundary terms vanishing by these bounds. Splitting at \(m=1\) and \(m=1/x\) gives the two bounds for \(S_Af\), and the same argument with \(x\partial_xf\) in place of \(f\) gives those for \(x\partial_xS_Af\). For \(4/5<\sigma=\Real s<1-\delta\) we have \(\int_0^\infty|U_C(m)|m^{-\sigma-1}\dd m<\infty\), so Fubini's theorem and \(\widetilde{x\partial_xf}(s)=-s\widetilde f(s)\) give \(\widetilde{S_Cf}(s)=\mathcal C(s)\widetilde f(s)\) with \(\mathcal C(s)=s\int_0^\infty U_C(m)m^{-s-1}\dd m\). We split this integral at \(m=1\). The part over \((1,\infty)\) converges for \(\Real s>4/5\), and for \(\Real s>1\) it equals \(C(s)-\int_0^1\varrho_C-\int_1^\infty\varrho_C(u)u^{-s}\dd u\). The part over \((0,1)\) equals \(\int_0^1\varrho_C-\int_0^1\varrho_C(u)u^{-s}\dd u\) for \(\Real s<1-\delta\). For each term \(u^{\rho-1}(\log u)^j\) of \(\varrho_C\) the integrals over \((1,\infty)\) and \((0,1)\) of \(u^{\rho-1-s}(\log u)^j\) are analytic continuations of each other up to sign, both being \(\pm\partial_\rho^j(s-\rho)^{-1}\). Hence \(\mathcal C(s)=C(s)\) on \(4/5<\Real s<1-\delta\), which is \eqref{j8:eq:multiplier}.
+the boundary terms vanishing by these bounds. Splitting at \(m=1\) and \(m=1/x\) gives the two bounds for \(S_Af\), and the same argument with \(x\partial_xf\) in place of \(f\) gives those for \(x\partial_xS_Af\). For \(4/5<\sigma=\Real s<1-\delta\) we have \(\int_0^\infty|U_C(m)|m^{-\sigma-1}\dd m<\infty\), so Fubini's theorem and \(\widetilde{x\partial_xf}(s)=-s\widetilde f(s)\) give \(\widetilde{S_Cf}(s)=\mathcal C(s)\widetilde f(s)\) with \(\mathcal C(s)=s\int_0^\infty U_C(m)m^{-s-1}\dd m\). For a pole at one this is the Mellin transform with the polar contribution removed~\cite[Lemma~3.1 and (3.1)--(3.5)]{DFMR}. To include the shifted poles of \(B\), write
+\[
+ P_C(s)=s\sum_\rho\Res_{z=\rho}\frac{C(z)}{z(s-z)} .
+\]
+Integrating the residue terms in \(U_C\) gives
+\[
+ \begin{aligned}
+ s\int_1^\infty U_C(m)m^{-s-1}\dd m&=C(s)-P_C(s) &&(\Real s>1),\\
+ s\int_0^1 U_C(m)m^{-s-1}\dd m&=P_C(s) &&(\Real s<1-\delta).
+ \end{aligned}
+\]
+The first integral is holomorphic for \(\Real s>4/5\) by \Cref{j8:lem:signed}. Thus \(\mathcal C(s)=C(s)\) in the common strip, proving \eqref{j8:eq:multiplier}.
 
 For the second application, put $g=S_Af$ and fix $4/5<\sigma<1-\delta$. We need only the weighted integrability of $g$ and $x\partial_xg$ and the vanishing of the boundary terms. Taking $0<\eps<1-\sigma$ in the bounds above gives
 \[
@@ -1328,7 +1327,7 @@ with \(\mathcal H\) and \(M\) as in \eqref{eq:mainterm}.
 
 \subsection{Interpolation and recovery}
 
-We partition \([L,\infty)\) into consecutive intervals \(I=[X,X+H)\) with \(H=X^{0.88}\), and put \(v_x=(x-X)/H\). Since \(H\ge X^{23/40}\), partial summation in \eqref{eq:primes} shows that the Gram matrices of \Cref{sec:characters} with \(J=40\) tend uniformly to the positive definite Hilbert matrix \((1/(r+r'+1))_{r,r'<J}\), giving \eqref{eq:Minverse}. We use the moments \(z_{Ir}(g)=\sum_{p\in I}v_p^rg(p)\), the reproducing operator \(\Dcal\) of \eqref{eq:recovermom}, real coordinates \(u_{Ir}\) and the corrections \(c_p=\sum_{r<J}u_{Ir}v_p^r\) for \(p\in I\), so that \(\sum_{p\in I}c_pg(p)=\sum_ru_{Ir}z_{Ir}(g)\) and
+We partition \([L,\infty)\) into consecutive intervals \(I=[X,X+H)\) with \(H=X^{0.88}\). By partial summation and \Cref{lem:shortprimes}(i), the normalized Gram matrices of \Cref{sec:characters} for \(J=40\) tend uniformly to the positive definite Hilbert matrix \((1/(r+r'+1))_{0\le r,r'<J}\). Thus \eqref{eq:Minverse} holds. With the moments and corrections of \eqref{eq:recovermom} and \eqref{eq:duality} in real coordinates we have
 \begin{equation}\label{j8:eq:Dbound}
  \sup_{x\in I}|\Dcal z(g)(x)|\ll\sup_{p\in I}|g(p)|,\qquad \sup_{x\in I}|\Dcal e(x)|\ll\frac{\log X}H
 \end{equation}
@@ -1419,13 +1418,15 @@ Let \(\Theta_F(y)=\sum_na(n)\Phi(ny/Q)\) and \(\Pi(y)=\int_0^\infty\varrho_F(x)\
 \begin{equation}\label{j8:eq:thetasym}
  \Theta_F(y)-\Pi(y)=y^{-1}\big(\Theta_F(1/y)-\Pi(1/y)\big).
 \end{equation}
-The coefficients of \(F\) are bounded by \(\tau_d(n)\) and its logarithmic coefficients at \(p^j\) have modulus at most \(d/j\). For \(\Real s>1\) the completion \(\Lambda(s)=Q^sG(s)F(s)\) is the Mellin integral of \(\Theta_F\), and \(\Theta_F(y)\ll_Q\exp(-c_Qy^{2/d})\) for \(y\ge1\). The function \(\Pi(y)\) is \(y^{-1}\) times a polynomial of degree at most \(k-1\) in \(\log y\), zero if \(k=0\). Splitting at one and using \eqref{j8:eq:thetasym} gives
+Write \(P_1(s)\) for the principal part of \(\Lambda(s)=Q^sG(s)F(s)\) at \(1\). Then \(\Pi(y)\) is \(y^{-1}\) times a polynomial of degree at most \(k-1\) in \(\log y\), zero if \(k=0\). The Mellin formula for \eqref{j8:eq:thetasym}, with the polar terms included~\cite[(6) and (9)]{Dok}, gives
 \begin{equation}\label{j8:eq:split}
- \Lambda(s)
- =\int_1^\infty\big(y^s\Theta_F(y)+y^{1-s}\Theta_F(y)\big)\frac{\dd y}y
- +\int_0^1 y^s\Pi(y)\frac{\dd y}y-\int_1^\infty y^{1-s}\Pi(y)\frac{\dd y}y .
+ \begin{aligned}
+ \Lambda(s)&=\int_1^\infty\big(y^s+y^{1-s}\big)\Theta_F(y)\frac{\dd y}y+P_1(s)+P_1(1-s)\\
+           &=\int_0^\infty y^s\big(\Theta_F(y)-\Pi(y)\big)\frac{\dd y}y
+                  \qquad(0<\Real s<1).
+ \end{aligned}
 \end{equation}
-The last two terms are rational functions, continued from \(\Real s>1\), with poles of order at most \(k\) at \(1\) and \(0\). For \(0<\Real s<1\) the second integral, interpreted by continuation, is \(-\int_1^\infty y^s\Pi(y)\dd y/y\), so \(\Lambda\) is there the Mellin transform of \(\Theta_F-\Pi\), which has the required symmetry; this proves \eqref{j8:eq:nearfe}. The split integral is entire, of order one by comparison with a gamma integral, and at zero the pole of \(G\) has order \(d>k\). These facts and the local bounds give all Selberg axioms, and \(F\) and \(\Lambda\) are entire if \(k=0\).
+The first line gives \eqref{j8:eq:nearfe} by symmetry. The bound \(\Theta_F(y)\ll_Q\exp(-c_Qy^{2/d})\) for \(y\ge1\) gives an entire integral of order at most one. At zero the pole of \(G\) has order \(d>k\). Together with \(|a(n)|\le\tau_d(n)\) and \(|b_F(p^j)|\le d/j\), this proves \(F\in\Sel\). Both \(F\) and \(\Lambda\) are entire if \(k=0\).
 
 On \(\Real s>1\) we have \(F(s)=A(s)\prod_{p\ge L}C_p(c_p,p^{-s})\). Since \(|c_p|\le p^{-\theta}(\log p)^{-3}\), the linear terms converge absolutely for \(\Real s>1-\theta\), and by \eqref{j8:eq:ratio} the terms of degree at least two converge absolutely for \(\Real s>1/2\). Hence $F/A$ is holomorphic and zero-free on $\Real s>1-\theta$. In the smaller half-plane $\Real s>1-\delta$, \eqref{j8:eq:factor}, boundedness of $D^{\pm1}$ and the Riemann hypothesis for $\zeta$~\cite{Alp} show that the zeros of $A$ are exactly the simple zeros $s_z$. Its only possible pole is at $1$, of order $k$ when $k\ge1$. For $k=0$ it is holomorphic there, with a simple zero if $0\in\cA$. The same statements hold for $F$. Since \(\theta=31.25\delta\) and \(c_p=0\) for \(p<L=Q^{0.35}\), the bound for \(c_p\) gives \eqref{j8:eq:trace} for large \(Q\).
 
@@ -1567,21 +1568,21 @@ With $N=\lceil\ee^{32m}\rceil$ the tail is $\ll_F8^m\sum_{n>N}(\log n)n^{-21/16}
 \[
  V:=\sum_{p\le N}|c_p|^2\ \ge\ \frac{L^2}4\sum_{L<\log p\le2L}\frac{|a_F(p)|^2}{p}.
 \]
+For Dirichlet polynomials we use the mean value theorem of Montgomery and Vaughan~\cite{MV74}. For $t_0\in\R$ and $U>0$,
+\begin{equation}\label{eq:mvt}
+ \int_{t_0}^{t_0+U}\Big|\sum_{n\le N}c_nn^{-it}\Big|^2\dd t=\sum_{n\le N}|c_n|^2(U+O(n)).
+\end{equation}
+
 Writing $\mathbb E$ for the average over $[T,2T]$, we have by \eqref{eq:mvt}
 \[
  \mathbb E|J|^2\ll\sum_{p,\,j\ge2}\frac{|b_F(p^j)|^2j^2\log^2p}{p^j}\ll_F1.
 \]
 Indeed, the bound with $c_0$ suffices for large $j$, and for each fixed $j$ the Ramanujan bound gives $b_F(p^j)\ll_{F,j,\eps}p^\eps$ by expansion of the local logarithm.
 
-For $X=\Real P$, unique factorization gives
-\[
- |\mathbb E X|=o(\sqrt V),\qquad
- \mathbb E X^2=(1/2+o(1))V,\qquad \mathbb E X^4\ll V^2.
-\]
-In the fourth moment the constant terms pair two primes with the same two primes in either order. In each moment of order $r\le4$ the remaining frequencies have modulus at least $N^{-4}$, so their total contribution is $\ll(N^4/T)(NV)^{r/2}=o(V^{r/2})$. For $V>0$, H\"older's inequality gives $\mathbb E|X|\ge(\mathbb E X^2)^{3/2}/(\mathbb E X^4)^{1/2}$, hence $\mathbb E X_+\gg\sqrt V$. The contribution of $E$ is $o(\sqrt V)$ by Cauchy--Schwarz. Elsewhere $X_+\ll_F\log T+|J|$, so $\sqrt V\ll_F\log T\ll L$. Summation over dyadic $L$ up to $\log x$ gives the result.
-\end{proof}
+Termwise integration and $\sum_{p\le N}|c_p|\le\sqrt{NV}$ give $|\mathbb E P|\ll\sqrt{NV}/T$ and $|\mathbb E P^2|\ll NV/T$. Hence for $X=\Real P$ we have $|\mathbb E X|=o(\sqrt V)$ and $\mathbb E X^2=(1/2+o(1))V$ by \eqref{eq:mvt}. Since $N^2\le T/\log T$, the fourth moment bound of Soundararajan~\cite[Lemma~3]{Sou09} with $a(p)=\sqrt p\,c_p$ gives $\mathbb E X^4\le\mathbb E|P|^4\ll V^2$.
 
-Under the Riemann hypothesis the diagonal sum is therefore $O_F(\log\log x)$. Can the mixed sum still be as large as both diagonal sums when the same hypothesis is imposed on every primitive Dirichlet twist?
+For $V>0$, H\"older's inequality gives $\mathbb E|X|\ge(\mathbb E X^2)^{3/2}/(\mathbb E X^4)^{1/2}$, hence $\mathbb E X_+\gg\sqrt V$. The contribution of $E$ is $o(\sqrt V)$ by Cauchy--Schwarz. Elsewhere $X_+\ll_F\log T+|J|$, so $\sqrt V\ll_F\log T\ll L$. Summation over dyadic $L$ up to $\log x$ gives the result.
+\end{proof}
 
 \section{A construction by reflection}\label{sec:rh}
 
@@ -1627,15 +1628,24 @@ where $C$ depends only on $\theta_0$. For $\Real z\ge\theta_0/2$ the bound holds
 The idea is to look for $\Lambda_\chi$ near the critical line in the form $(B_\chi(z)+\omega_\chi B_{\bar\chi}(-z))\exp C_\chi(z)$ with $C_\chi(z)=C_{\bar\chi}(-z)$ and $B_\chi$ a perturbation of $\mathcal G_\chi(1/2+z)$. The functional equation is then automatic, and by \ref{G3} the two terms in the bracket have equal modulus only on the line, where the zeros are therefore located. The Euler product enters through the following kernel.
 
 \begin{lemma}\label{lem:rh-kernel}
-For $\chi,\nu\in\Xs$,
+For $\chi,\nu\in\Xs$ the function defined on $\Real u>1$ by
 \[
  H_{\chi\nu}(u)=\sum_p\frac{\chi(p)\bar\nu(p)\log p}{p^u}-\frac{\1_{\chi=\nu}}{u-1}
 \]
-is holomorphic on $\Real u>1/2$, and $|H_{\chi\nu}(u)|+|H'_{\chi\nu}(u)|\le C_H\log(q_\chi q_\nu(2+|\Imag u|))$ for $\Real u\ge1-2\theta_0$, with $C_H$ depending only on $\theta_0$.
+extends holomorphically to $\Real u>1/2$, and $|H_{\chi\nu}(u)|+|H'_{\chi\nu}(u)|\le C_H\log(q_\chi q_\nu(2+|\Imag u|))$ for $\Real u\ge1-2\theta_0$, with $C_H$ depending only on $\theta_0$.
 \end{lemma}
 
 \begin{proof}
-Up to an error $O_{\theta_0}(1+\log(q_\chi q_\nu))$ on $\Real u\ge1-2\theta_0$, with the same bound on its derivative, from higher prime powers and primes dividing $q_\chi q_\nu$, $H_{\chi\nu}$ equals $-J'/J$ for $J(u)=(u-1)^{\1_{\chi=\nu}}L(u,\xi)$, where $\xi$ is the primitive character inducing $\chi\bar\nu$. By the generalized Riemann hypothesis~\cite{Alp}, $J$ has no zeros in $\Real u>1/2$, so $\log J$ is holomorphic on the disc of radius $3/2-\delta_0$ about $2+it$, with real part bounded above by $O(\log(q_\chi q_\nu(2+|t|)))$. At the centre we choose the branch given by the Euler product and the principal logarithm of $u-1$, with the same bound for its modulus. The Borel--Carath\'eodory inequality and Cauchy's estimates on two smaller discs of radii above $3/2-2\delta_0$ bound $(\log J)'$ and $(\log J)''$ by $O_{\theta_0}(\log(q_\chi q_\nu(2+|t|)))$ for $1-2\theta_0\le\Real u\le2$; for $\Real u>2$ use absolute convergence.
+Let $\xi$ be the primitive character inducing $\chi\bar\nu$ and put $J(u)=(u-1)^{\1_{\chi=\nu}}L(u,\xi)$. The difference $H_{\chi\nu}+J'/J$ consists of higher prime powers and terms at primes dividing $q_\chi q_\nu$. It is holomorphic on $\Real u>1/2$, and both it and its derivative are $O_{\theta_0}(1+\log(q_\chi q_\nu))$ on $\Real u\ge1-2\theta_0$.
+
+By the generalized Riemann hypothesis~\cite{Alp}, $J$ is zero-free on $\Real u>1/2$. For $u=\sigma+it$ with $1-2\theta_0\le\sigma\le2$, the partial fraction expansion of $J'/J$ and the unit interval zero count~\cite[\S\S12, 15--16]{Dav} give
+\[
+ \left|\frac{J'}J(u)\right|+
+ \left|\left(\frac{J'}J\right)'(u)\right|
+ \ll_{\theta_0}1+\sum_\rho\frac1{1+(t-\Imag\rho)^2}
+ \ll_{\theta_0}\log(q_\xi(2+|t|)).
+\]
+Indeed, subtracting the expansion at $2+it$ bounds the contribution of each nontrivial zero by the displayed summand, as does differentiation of its partial fraction. The gamma terms have bounded differences and derivatives by Stirling's formula. Absolute convergence suffices for $\sigma\ge2$.
 \end{proof}
 
 \subsection{Proof of \texorpdfstring{\Cref{prop:rh}}{Proposition \ref*{prop:rh}}}
@@ -1718,7 +1728,11 @@ Their restricted tensor product $\Pi$ has trivial central character. Indeed, $\p
 
 We check that \eqref{eq:twdata} gives the standard local factors of $\Pi\otimes\chi$. We use the normalizations of Humphries~\cite[Sections~2.1, 2.2 and 2.4]{Hum}, with Fourier kernel $e^{-2\pi ixy}$ over $\R$. Twisting by the sign character preserves each two-dimensional block at infinity. The one-dimensional block, when present, becomes $\operatorname{sgn}^{e_\chi}$. This gives $G_\chi$ and the power of $i$ in $w_\chi$. At $p\nmid q_\chi$ the factor is $\prod_l(1-\alpha_{p,l}\chi(p)p^{-s})^{-1}$.
 
-We write $\chi=\prod_{p\mid q_\chi}\chi_{(p)}$ with $\chi_{(p)}$ primitive modulo $p^{\mathfrak f_p}$, $p^{\mathfrak f_p}\parallel q_\chi$. The local id\`ele class character $\chi_p$ restricts to $\bar\chi_{(p)}$ on the units, and $\chi_p(p)=\prod_{r\mid q_\chi,\,r\ne p}\chi_{(r)}(p)$ by triviality on $\mathbb Q^\times$. For any unramified character $\alpha$, the twist $\alpha\chi_p$ has local factor one, conductor exponent $\mathfrak f_p$ and root number $(\alpha(p)\chi_p(p))^{\mathfrak f_p}p^{-\mathfrak f_p/2}\mathfrak g(\chi_{(p)})$. Indeed, the Fourier transform of $\1_{\mathbb Z_p^\times}\chi_{(p)}$ is supported on $p^{-\mathfrak f_p}\mathbb Z_p^\times$ and there takes the value $p^{-\mathfrak f_p}\bar\chi_{(p)}(u)\mathfrak g(\chi_{(p)})$ at $p^{-\mathfrak f_p}u$. Substitution in the one-dimensional local functional equation gives the formula. On multiplying, the $\alpha_{p,l}$ cancel and the Chinese remainder theorem gives
+We write $\chi=\prod_{p\mid q_\chi}\chi_{(p)}$ with $\chi_{(p)}$ primitive modulo $p^{\mathfrak f_p}$, $p^{\mathfrak f_p}\parallel q_\chi$. The local id\`ele class character $\chi_p$ restricts to $\bar\chi_{(p)}$ on the units, and $\chi_p(p)=\prod_{r\mid q_\chi,\,r\ne p}\chi_{(r)}(p)$ by triviality on $\mathbb Q^\times$. For an unramified character $\alpha$, the twist $\alpha\chi_p$ has local factor one and conductor exponent $\mathfrak f_p$. Tate's local constant formula~\cite[(2.3)]{MM} with $c=p^{\mathfrak f_p}$ gives the root number
+\[
+ (\alpha(p)\chi_p(p))^{\mathfrak f_p}p^{-\mathfrak f_p/2}\mathfrak g(\chi_{(p)}).
+\]
+On multiplying, the $\alpha_{p,l}$ cancel and the Chinese remainder theorem gives
 \[
  \prod_{p\mid q_\chi}\chi_p(p)^{\mathfrak f_p}\mathfrak g(\chi_{(p)})
    =\prod_{p\mid q_\chi}\chi_{(p)}(q_\chi/p^{\mathfrak f_p})\mathfrak g(\chi_{(p)})
@@ -1738,7 +1752,7 @@ Let $d\ge5$, and for real $|t|\le1/2$ let $s_k(t)$ be the $k$th power sum of the
 By \Cref{lem:Pz} the reciprocal roots are unimodular and distinct, form a conjugation invariant multiset since $P^*_t$ has real coefficients, and have bounded derivatives in $t$, so that $s_k'(t)=k\sum_j\alpha_j^{k-1}\alpha_j'$ gives the Lipschitz bound. By \Cref{lem:Pz}, $s_k(t)=t^k$ for $k\le d-2$, which includes $k\le3$.
 \end{proof}
 
-\begin{lemma}\label{lem:rh-twdata}\label{lem:rh-real}
+\begin{lemma}\label{lem:rh-twdata}
 Let $\psi=\Gamma'/\Gamma$.
 \begin{enumerate}[label=\textup{(\alph*)}]
 \item Let $d=2g+\delta\ge5$ be an integer, $\delta\in\{0,1\}$, $\theta_0=7/30$, $0<r_0\le1/100$, and $\Xs=\{\chi_0\}$, or $\Xs=\Ch$ if $d\ge9$. For an integer $L$ let $\mathcal G_\chi(s)=q_\chi^{ds/2}G_\chi(s)$ and $\omega_\chi=w_\chi$, with $G_\chi,w_\chi$ as in \eqref{eq:twdata}, and $\ell_\chi(t)=\log(q_\chi(L+|t|))$. Then for large $L$ there are $E_\chi$ with \ref{G1}--\ref{G4}, $\ell_0=\log L$ and $\eta\ll_dL^{1-b}\log^2L$, where $b=(d-2r_0)\theta_0$ is $>1$, and $>2$ if $d\ge9$.
@@ -1783,14 +1797,11 @@ For \Cref{thm:twists} let $\rho$ be the two-dimensional standard representation 
 \]
 where $N_\chi$ is the Artin conductor. The polynomial is Eisenstein at $3$ with discriminant $-3^5$. Only $3$ ramifies, and its inertia group is all of $S_3$, since both the cubic field and the quadratic subfield $\Q(\sqrt{-3})$ are totally ramified there. Thus the restriction of $\rho$ to inertia at $3$ remains irreducible, even after tensoring with a character, and the local factor at $3$ is always one. At other primes the usual unramified twist or the local factor one at primes dividing $q_\chi$ gives exactly the coefficient twist of $M_{\chi_0}$.
 
-Complex conjugation acts with eigenvalues $1,-1$, so the archimedean factor is $\GR(s)\GR(s+1)=\GC(s)$ for either parity. Also
+We have $\rho=\operatorname{Ind}_{A_3}^{S_3}\lambda$ for a nontrivial character $\lambda$ of $A_3$. The two conjugate characters $\lambda$ and $\lambda^{-1}$ remain distinct after twisting by the restriction of $\chi$ to $\Q(\sqrt{-3})$. Quadratic automorphic induction over $\Q(\sqrt{-3})$ therefore realizes $M_\chi$ as the $L$-function of a unitary cuspidal representation of $\GL_2(\mathbb A_{\Q})$~\cite[\S4]{Hum19}. In particular $M_\chi\in\Sel$ has degree two, and its completion $J_\chi M_\chi$ is entire of order one with root number $v_\chi$ satisfying $v_{\bar\chi}=\bar v_\chi$. Complex conjugation has eigenvalues $1,-1$ for either parity of $\chi$, giving the factor $\GR(s)\GR(s+1)=\GC(s)$. The conductor satisfies
 \begin{equation}\label{eq:artconductor}
  N_\chi\asymp q_\chi^2 .
 \end{equation}
-Indeed on any ramification group on which $\chi$ is nontrivial the invariant spaces of $\rho$ and $\rho\otimes\chi$, viewed in the same vector space, have zero intersection. On a group where $\chi$ is trivial they agree. The weighted sums of codimensions defining the local Artin conductors therefore give
-$|a_p(\rho\otimes\chi)-2a_p(\chi)|\le a_p(\rho)$.
-
-By the Artin functional equation, $J_\chi M_\chi$ has root number $v_\chi$ with $v_{\bar\chi}=\bar v_\chi$. The representation $\rho$ is induced from a nontrivial character of $A_3$. Twisting the inducing character by the restriction of $\chi$ still gives a nontrivial character, since $\rho\otimes\chi$ is irreducible. Thus $J_\chi M_\chi$ is the completion of a nontrivial Hecke $L$-function over $\Q(\sqrt{-3})$ and is entire of order one.
+Indeed, the twisted conductor exponent is $2a_p(\chi)$ whenever $a_p(\chi)>a_p(\rho)$~\cite[(2)--(3)]{Cor19}. The only ramified prime of $\rho$ is $3$, where the remaining exponents are bounded by the same conductor estimate.
 
 To locate its zeros put $N=3q_\chi$, $K=\Q(\zeta_N)$ and $E=K(\sqrt[3]{3})$. The maximal abelian subextension of the splitting field of $X^3-3$ is $\Q(\sqrt{-3})$, so $[E:K]=3$. Artin formalism gives
 \[
@@ -1845,13 +1856,13 @@ The Euler products on the right half-plane show that these are the coefficient t
 
 \subsection{The main terms of the prime sums}\label{sec:artinsums}
 
-When $M_\chi=1$, \eqref{eq:rhprod} gives $\sum_p|a_{F_\chi}(p)|^2/p<\infty$. In the Artin case $\rho\otimes\rho=\mathbf1\oplus\operatorname{sgn}\oplus\rho$. Consequently
+When $M_\chi=1$, \eqref{eq:rhprod} gives $\sum_p|a_{F_\chi}(p)|^2/p<\infty$. In the Artin case $b_{p,1}$ for $p\ne3$ is the real trace of Frobenius in the irreducible representation $\rho$. The Chebotarev calculation in the proof of Murty's Theorem~3.1~\cite[p.~6]{Mur} gives
 \begin{equation}\label{eq:artprime}
  \sum_{p\le x}b_{p,1}^2/p=\log\log x+O(1).
 \end{equation}
-Indeed the Artin product for the tensor square has a simple pole at one, and its logarithm at $s=1+1/\log x$ differs from $\sum_p b_{p,1}^2p^{-s}$ by $O(1)$, including the local term at $3$. Replacing this sum by the one in \eqref{eq:artprime} costs $O(1)$ by partial summation and the Chebyshev bound for primes. For any two solutions $F_i,F_j$ the products $a_{F_i}(p)\overline{a_{F_j}(p)}$ differ from $b_{p,1}^2$ by $O_d((\log p)p^{-4/15})$ by \eqref{eq:rhprod}. This error is summable against $1/p$, and a common twist only removes primes dividing its conductor. Hence $\pair{F_{i,\chi}}{F_{j,\chi}}=\log\log x+O_\chi(1)$, including when $i=j$.
+For any two solutions $F_i,F_j$ the products $a_{F_i}(p)\overline{a_{F_j}(p)}$ differ from $b_{p,1}^2$ by $O_d((\log p)p^{-4/15})$ by \eqref{eq:rhprod}. This error is summable against $1/p$, and a common twist only removes primes dividing its conductor. Thus \eqref{eq:artprime} gives $\pair{F_{i,\chi}}{F_{j,\chi}}=\log\log x+O_\chi(1)$ for all $i,j$.
 
-The common Artin representation accounts for the entire main term. Yet $M_\chi$ cannot divide $F_\chi$ in $\Sel$. It vanishes at both $-1$ and $-2$, whereas $G_\chi$ has poles at no more than one of these points and the left side of \eqref{eq:rhprod} is nonzero at both. We must still exclude every other factorization, simultaneously for all the twists.
+Although the common Artin representation accounts for the entire main term, $M_\chi$ cannot divide $F_\chi$ in $\Sel$. The factor $\GC(s)$ forces $M_\chi$ to vanish at both $-1$ and $-2$, whereas $G_\chi$ is regular at one or both points and the left side of \eqref{eq:rhprod} is nonzero at both.
 
 \section{Primitivity of the twists}\label{sec:rhprimitive}
 
@@ -1941,77 +1952,35 @@ We call the zeros of $\Lambda_{A,\chi}$ the \emph{moving zeros}. Give the parame
 
 Fix a twist and parameters with the avoidance property just proved. Suppose that $F_\chi=H_1H_2$ in $\Sel$ with both factors nonconstant. The zeros of $F_\chi$ in $\Real s<0$ are precisely the poles of $G_\chi$ by \eqref{eq:rhprod}, and all are real. Hence the shifts in the gamma factors of either $H_i$ are real. There are only countably many possible lists of slopes and shifts, since two consecutive negative poles of any gamma factor determine both of its parameters and must belong to this fixed countable set. The completions of the $H_i$ have all their zeros and poles on the critical line or at $0,1$. Indeed in the open strip the gamma factors are regular, and on $\Real s=1$ away from $1$ both factors are holomorphic and their product is nonzero. The functional equation gives the rest.
 
-At large absolute heights the moving zeros are simple and disjoint from the zeros of $M_\chi$, so each belongs to just one $H_i$. We shall show that each factor must vanish at a moving zero in every interval of length $\sqrt T$ contained in $[T,2T]$ for all sufficiently large $T$. This follows from \eqref{eq:rvm} if $\deg H_i>\deg M_\chi$, in particular when $M_\chi=1$. In the Artin case, by the degree gap~\cite{CG,KP11}, it remains to handle degrees one and two.
+At large absolute heights the moving zeros are simple and disjoint from the zeros of $M_\chi$, so each belongs to exactly one factor. To move a zero of $H_1$ independently of its neighbours we need consecutive moving zeros belonging to different factors.
 
-\begin{lemma}\label{lem:artdegreeone}
-In the Artin case neither factor has degree one.
+\begin{lemma}\label{lem:moving-factors}
+For each $H\in\{H_1,H_2\}$ and all sufficiently large $Y$, there is a moving zero of $H$ with ordinate $\gamma$ satisfying $|\gamma-Y|\ll_{H,\chi}\log\log Y$.
 \end{lemma}
 
 \begin{proof}
-A degree-one factor is $H(s)=L(s,\psi)$ for a primitive character $\psi$ by~\cite[Theorem~3]{KP99}. The shift is zero since the negative zeros are real. Since $H$ and $\Lambda_{A,\chi}$ have no common zeros at large absolute heights, all but finitely many nontrivial zeros of $H$ occur with at least their multiplicities in $M_\chi$. Thus $C=M_\chi/H$ has a completion
-\[
- \mathcal C(s)=R^{s/2}\GR(s+e)C(s),\qquad
- R=N_\chi/q_\psi,\quad e=1-\mathfrak p_\psi ,
-\]
-satisfying the functional equation with some root number $v$ and having only finitely many poles, all on the critical line. We show that these poles are removable.
+We first show that $\deg H\ge\deg M_\chi$. This is automatic when $M_\chi=1$. In the Artin case the only possible smaller degree is one~\cite{CG,KP11}. The degree-one classification~\cite[Theorem~3]{KP99} would give $H(s)=L(s,\psi)$ for a primitive Dirichlet character $\psi$, since the negative zeros are real and hence the shift is zero. By our choice of parameters the moving zeros avoid the zeros of $H$ at all sufficiently large absolute heights. Thus \eqref{eq:rhprod} places every such zero of $H$, with its multiplicity, among the zeros of $M_\chi$. The quotient of the completed $L$-functions of $M_\chi$ and $L(s,\psi)$ would have only finitely many poles. This contradicts Booker's theorem~\cite[Corollary~1.9]{Boo} for the inequivalent unitary cuspidal representations of degrees two and one.
 
-Write $a_C(n)$ for the Dirichlet coefficients of $C$ and form the tempered distribution
+Also $H\ne M_\chi$. Indeed $H$ is nonconstant, and in the Artin case $M_\chi$ vanishes at both $-1$ and $-2$ whereas $F_\chi$ vanishes at most at one of them. The distinct-zero theorem of Srinivas~\cite[p.~202]{Sri} now gives a zero $\rho$ with $|\Imag\rho-Y|\ll_{H,\chi}\log\log Y$ and
 \[
- V=\sum_{n\in\Z\setminus\{0\}}\operatorname{sgn}(n)^e a_C(|n|)\delta_{n/\sqrt R}.
+ \ord_\rho F_\chi\ge\ord_\rho H>\ord_\rho M_\chi .
 \]
-For $g_y(x)=(yx)^e\ee^{-\pi y^2x^2}$, $y>0$, Mellin inversion and the Fourier transform with kernel $\ee^{-2\pi ix\xi}$ give
-\[
- V(g_y)=\frac1{2\pi i}\int_{(2)}\mathcal C(s)y^{-s}\dd s,\qquad
- \widehat g_y=(-i)^ey^{-1}g_{1/y}.
-\]
-Moving the line to $-1$ in $(-i)^ey^{-1}V(g_{1/y})$ and using the functional equation gives
-\[
- (\widehat V-(-i)^ev\overline V)(g_y)
-      =\sum_\rho y^{\rho-1}P_\rho(\log y)
-\]
-with a nonzero polynomial of degree one less than the order of each pole $\rho$. The shift is justified since the quotient with its poles removed has finite order by Hadamard factorization, and $C$ after clearing poles has polynomial growth in this strip by the functional equation and Phragm\'en--Lindel\"of.
-
-Each summand is the pairing of $g_y$ with a locally integrable function $\operatorname{sgn}(x)^e|x|^{-\rho}Q_\rho(\log|x|)$, since the change of variable $x\mapsto x/y$ gives a triangular transformation of polynomials with nonzero diagonal entries $\pm\GR(1-\rho+e)$. The identity holds as an equality of distributions. Indeed the derivatives of $g_y$ in $y$ at $1$ span the Gaussian times all polynomials of parity $e$, a dense subspace of the Schwartz functions of that parity by the Hermite expansion. The distribution $\widehat V$ has period $\sqrt R$. Translation by this period and subtraction leave a locally integrable function equal to a discrete measure. Both vanish, so the sum of the ordinary functions is periodic. It tends to zero at positive infinity and hence vanishes. Independence of the exponential polynomials in $\log x$ on $x>0$ excludes every pole.
-
-Thus $C$ belongs to $\Sel$ and has degree one. Its Euler and coefficient bounds follow from the two Artin parameters and the reciprocal of a degree-one Euler factor. The degree-one classification again gives an unshifted Dirichlet $L$-function, since the gamma poles are real. Twisting $M_\chi=HC$ by $\bar\psi$ away from finitely many primes now gives a pole at one on the right, from $\zeta(s)$ and a Dirichlet $L$-function nonzero or polar there. On the left the twisted Artin representation is still nontrivial and irreducible. Omitting finitely many factors has no effect at one, a contradiction.
+By \eqref{eq:rhprod} the excess multiplicity comes from $\Lambda_{A,\chi}$.
 \end{proof}
 
-We record the explicit formula in the normalization used below. Write $G_H$ for the full completion factor in \eqref{eq:fe}, including $Q_H^s$. For $H=H_i$ or $M_\chi$ and a real Schwartz function $f$ with smooth compactly supported Fourier transform $\widehat f(\xi)=\int_\R f(t)\ee^{-it\xi}\dd t$, we have
+We label the moving zeros by $1$ for $H_1$ and $0$ for $H_2$. Applying \Cref{lem:moving-factors} at the midpoint of each interval of length $\sqrt T$ in $[T,2T]$ gives both labels there for all sufficiently large $T$. Taking alternate intervals yields $M=\lceil(\log T)^2\rceil$ pairs of consecutive moving zeros with different labels, the first ordinates of the pairs separated by at least $T^{1/3}$.
+
+\subsection{Excluding the factorizations}
+
+We use the explicit formula for $H=H_1$ with $G_H$ denoting its full completion factor, including $Q_H^s$. For real Schwartz $f$ with smooth compactly supported Fourier transform $\widehat f(\xi)=\int_\R f(t)\ee^{-it\xi}\dd t$, Booker's formula~\cite[Definition~1.3 (A4) and Example~1.4(1)]{Boo} with $g=\widehat f/(2\pi)$ gives
 \begin{equation}\label{eq:factor-explicit}
  \begin{aligned}
- 2\pi\sum_{\rho}\ord_\rho\Lambda_H\,f((\rho-1/2)/i)
+ 2\pi\sum_\rho\ord_\rho\Lambda_H\,f((\rho-1/2)/i)
    &=2\int_\R f(t)\Real\frac{G_H'}{G_H}(1/2+it)\dd t\\
    &\quad-2\Real\sum_{p,k\ge1}k(\log p)b_H(p^k)p^{-k/2}\widehat f(k\log p).
  \end{aligned}
 \end{equation}
-The sum on the left includes $0,1$ with signed orders. Indeed we integrate the logarithmic derivative of $\Lambda_H$ against $f((s-1/2)/i)$ on $\Real s=2$, shift to $-1$ and reflect by the functional equation. Horizontal integrals tend to zero along heights avoiding the ordinates by $\gg(\log |t|)^{-2}$, by \eqref{eq:rvm}, finite order and the rapid decay of $f$ in fixed horizontal strips. Moving the gamma term to the critical line and integrating the absolutely convergent Dirichlet series on the right gives \eqref{eq:factor-explicit}.
-
-\begin{lemma}\label{lem:artdegreetwo}
-In the Artin case, if $H$ is one of the factors and has degree two, every interval of length $\sqrt T$ in $[T,2T]$ contains the ordinate of a moving zero of $H$ for all sufficiently large $T$.
-\end{lemma}
-
-\begin{proof}
-Otherwise along a sequence $T\to\infty$ there are such intervals, with centres $Y$, in which the zeros of $H$ are contained with multiplicity in the zeros of $M_\chi$. Fix an integer $k\ge1$, a finite set $S$ of primes and phases $\beta_p$. Let $\psi\ge0$ be a Schwartz function of integral one with smooth compactly supported Fourier transform, obtained for instance by squaring a real band-limited Schwartz function and normalizing. In \eqref{eq:factor-explicit} take
-\[
- f(t)=W^{-1}\psi((t-Y)/W)
-             \prod_{p\in S}\big(1+\cos(kt\log p+\beta_p)\big),
- \qquad W=T^{1/4}.
-\]
-For fixed $S,k$, the contribution of ordinates outside the interval is $o(1)$ by \eqref{eq:rvm} and rapid decay, as is that of $0,1$. Subtracting the formula for $H$ from that for $M_\chi$, the left side is at least $-o(1)$.
-
-For large $T$, $\widehat f(0)=1$ and the only prime power frequencies in its support are $k\log p$ for $p\in S$, with $\widehat f(k\log p)=\ee^{i\beta_p}/2$. This follows by unique factorization, since the support consists of intervals of width $O(1/W)$ about finitely many frequencies. The gamma difference tends to a constant independent of $S,k$ and the phases, since the degrees agree and the $\log T$ terms cancel by Stirling's formula. Choosing the phases to make each prime contribution nonpositive gives
-\[
- \sum_{p\in S} k(\log p)|b_{M_\chi}(p^k)-b_H(p^k)|p^{-k/2}
-          \le C_{M_\chi,H}.
-\]
-For each fixed $k$ we may exhaust the primes, and the sum over all sufficiently large $k$ converges absolutely by the Euler product axiom with $c_0<1/2$. The Dirichlet series for $M_\chi'/M_\chi-H'/H$ thus converges absolutely and uniformly on $\Real s\ge1/2$. In particular the difference stays bounded as we approach any point of the critical line from the right. Its residue there, the difference of the two orders of vanishing, is zero. Hence the critical zeros agree with multiplicity.
-
-The left side of the subtracted formula is now $o(1)$ for every choice of phases. Taking $S=\{p\}$ and varying $\beta_p$ forces $b_{M_\chi}(p^k)=b_H(p^k)$ for every $p,k$. Hence $H=M_\chi$, contradicting the negative zeros in \eqref{eq:rhprod}.
-\end{proof}
-
-Give the moving zeros a label $1$ when assigned to $H_1$ and $0$ when assigned to $H_2$. By the two lemmas and \eqref{eq:rvm}, each interval of length $\sqrt T$ in $[T,2T]$ contains both labels for all sufficiently large $T$. In particular there are $M=\lceil(\log T)^2\rceil$ changes of label between consecutive moving zeros, with the first zeros of the pairs separated by at least $T^{1/3}$, by taking alternate intervals of length $\sqrt T$.
-
-\subsection{Excluding the factorizations}
+The sum includes the signed orders at $0,1$.
 
 Fix the list of gamma slopes and shifts of $H_1$ and its completed orders at $0,1$. We must allow the scale $Q_{H_1}$ to be arbitrary. For a real odd Schwartz function $f$ with $f'(0)=1$ and $\widehat f$ supported in a compact subinterval of $(-\log2,\log2)$, put
 \[
@@ -2060,7 +2029,7 @@ Take $M_\chi=1$ in \eqref{eq:rhprod} and choose parameters giving simultaneous p
 \begin{proof}[Proof of \Cref{thm:twists}]
 In the Artin case the calculation in \Cref{sec:artinsums} gives the asserted matrix for any two solutions. We choose three solutions successively with the same $L$. At each step we require simultaneous primitivity and add the ordinates of the earlier moving zeros to the countable sets to be avoided at large heights. Both conditions hold almost surely. For each $\chi$ the three functions are pairwise distinct, since each new completion has arbitrarily high moving zeros disjoint from the previous zeros and the fixed Artin zeros. 
 
-The parameters of each solution give a representation by \Cref{sec:localrep}. At most one of the three is nearly equivalent to an automorphic representation. Indeed the pole order formula in the proof of \Cref{lem:aut} and the diagonal coefficient one would force each automorphic system to consist of a single unitary cuspidal constituent. The mixed coefficient one would force any two such constituents to be isomorphic. The two systems would then agree outside finitely many primes. A common primitive character with conductor divisible by all these primes would make the two twists identical, a contradiction. The remaining two solutions have all the desired properties.
+The parameters of each solution give a representation by \Cref{sec:localrep}. At most one of the three is nearly equivalent to an automorphic representation. Indeed the pole order formula \eqref{eq:pole-order} and the diagonal coefficient one would force each automorphic system to consist of a single unitary cuspidal constituent. The mixed coefficient one would force any two such constituents to be isomorphic. The two systems would then agree outside finitely many primes. A common primitive character with conductor divisible by all these primes would make the two twists identical, a contradiction. The remaining two solutions have all the desired properties.
 \end{proof}
 
 \section{Character twists and the converse conjecture}\label{sec:powers}
@@ -2094,7 +2063,7 @@ For small real $e_1,\ldots,e_m$, with $e_0=1$, put
  P_{\mathbf e}(X)=\sum_{i=0}^m(-1)^ie_i X^i+
                          \sum_{i=0}^m(-1)^{d-i}e_i X^{d-i}.
 \]
-In even degree the middle coefficient is zero. At $\mathbf e=0$ the roots are simple and unimodular. Since conjugate inversion preserves the roots, each root remains on the unit circle by uniqueness of its continuation. Let $V$ be diagonal with the reciprocal roots as entries, so $P_{\mathbf e}(X)=\det(1-XV)$ and $\det V=1$. The trace $t_j$ of $r_j(V)$ is $e_j$ for $\wedge^j$, and is
+In even degree the middle coefficient is zero. The first sum $A(X)$ has no zeros in the closed unit disc for small $\mathbf e$. Since the coefficients are real, $X^d A(1/X)/A(X)$ is a finite Blaschke product of degree $d$. Its preimages of $(-1)^{d+1}$ are the $d$ simple unimodular roots of $P_{\mathbf e}$~\cite[Corollary~7.6]{GMR}. Let $V$ be diagonal with the reciprocal roots as entries, so $P_{\mathbf e}(X)=\det(1-XV)$ and $\det V=1$. The trace $t_j$ of $r_j(V)$ is $e_j$ for $\wedge^j$, and is
 \[
  [X^j]P_{\mathbf e}(X)^{-1}=(-1)^{j+1}e_j+
                           \text{a polynomial in }e_1,\ldots,e_{j-1}
@@ -2157,18 +2126,18 @@ In fact the estimate, including the factor from a difference quotient, is
 \]
 This tends to zero for fixed $\chi,t$. The same estimate for intermediate $x$ permits shifting the contour separately for each character.
 
-If $M\le P^{1/4}$ we move to $x=0.04$. For complex $c_\chi$ supported on the given block,
+For $M\le P^{1/2}$ we move to $x=0.04$. The dual form of the multiplicative large sieve~\cite[\S27]{Dav} with conductor bound $2M$ gives, for complex $c_\chi$ supported on this block of primitive characters,
 \[
  \sum_{P\le n<2P}\left|\sum_\chi c_\chi\bar\chi(n)\right|^2
-        \ll(P+M^4)\sum_\chi|c_\chi|^2 .
+        \ll(P+M^2)\sum_\chi|c_\chi|^2 .
 \]
-The Gram matrix has diagonal entries $O(P)$ and off-diagonal entries $O(M^2)$, since distinct primitive characters give a nonprincipal product $\bar\chi\nu$ of period at most $4M^2$. There are $O(M^2)$ characters. At a fixed height $t$ the phases $p^{\pm it}$ in the two sums are independent of $\chi$. Applying the last inequality, followed by Cauchy--Schwarz over the primes and integration in $t$, gives
+At a fixed height $t$ the phases $p^{\pm it}$ in the two sums are independent of $\chi$. Applying the last inequality, followed by Cauchy--Schwarz over the primes and integration in $t$, gives
 \[
  \sum_{P\le p<2P}|t_{2,p}^{(M)}|
    \ll_d P^{-1/2+0.04}(\log(2P))\,P^{1/2}P^{1/2}M^{1-1.40}
    =P^{0.54}\log(2P)M^{-0.40}.
 \]
-For $M>P^{1/4}$ absolute values on $x=0.08$ give $O_d(P^{0.58}\log(2P)M^{-0.80})$. Summing over dyadic $M$ gives $O_d(P^{0.54}\log(2P))$. After multiplication by $P^{-0.55}\log(2P)$ this is summable over dyadic $P$. Dominated convergence proves \eqref{eq:powers-needed}, including the difference quotients.
+For $M>P^{1/2}$ absolute values on $x=0.08$ give $O_d(P^{0.58}\log(2P)M^{-0.80})$. Summing over dyadic $M$ gives $O_d(P^{0.54}\log(2P))$. After multiplication by $P^{-0.55}\log(2P)$ this is summable over dyadic $P$. Dominated convergence proves \eqref{eq:powers-needed}, including the difference quotients.
 
 The simultaneous map is therefore a contraction of the ball of radius $r_0$ for large $L$. Its fixed point supplies a single parameter $V(\mathbf t_p)$ at each $p$. In each representation $r_j$, the first power sum is exactly $t_{j,p}$, so the identity \eqref{eq:rh-right} and the continuation and zero argument of \Cref{prop:rh} apply with the stated gamma factor and root number. The reciprocal roots are unimodular, which gives the coefficient bounds for $\Sel$. Stirling's formula and \Cref{prop:rh}(iii) give finite order and boundedness of the completions in vertical strips.
 
@@ -2205,7 +2174,7 @@ For these functions $\pair FF$ is bounded, so \Cref{conj:diag} fails under the R
 
 \subsection{Prime elements and unique factorization}
 
-Every nonconstant member of $\Sel$ is a product of primitive functions~\cite[Corollary~3.3]{CG}. If $F=\prod_i P_i^{e_i}$ with distinct primitive $P_i$, then $a_F(p)=\sum_i e_i a_{P_i}(p)$, so \Cref{conj:diag,conj:mixed} would give $n_F=\sum_i e_i^2$ and would recover each $e_i$ from $\pair{F}{P_i}$. In particular they would imply unique factorization in $\Sel$~\cite[Proposition~4.4]{CG}.
+Every nonconstant member of $\Sel$ is a product of primitive functions~\cite[Corollary~3.3]{CG}. \Cref{conj:mixed} would imply both uniqueness of this factorization and the formula $n_F=\sum_i e_i^2$ for $F=\prod_i P_i^{e_i}$ with distinct primitive $P_i$~\cite[Propositions~2.4--2.5]{Mur}. In fact no primitive function has the divisibility property that would give uniqueness.
 
 Recall that a nonunit $P$ of a multiplicative monoid is \emph{prime} if $P\mid FG$ implies $P\mid F$ or $P\mid G$, with divisibility taken in that monoid.
 
@@ -2257,7 +2226,7 @@ For degree $d>3$ the line $\Real s=1-1/d$ separates two counting problems. Conce
 
 For every $F\in\Sel$ of degree $d$, Pintz~\cite{Pin24} proved $N_F(\sigma,T)\ll_{F,\eps}T^{\max(d,2)(1-\sigma)+\eps}$ for $1-\sigma\le1/10$. In degree $d\ge3$ this bound with exponent $d(1-\sigma)$ holds in the whole range where it is nontrivial. The extension is new for $3\le d<10$ and $1/10<1-\sigma<1/d$.
 
-\begin{theorem}\label{thm:densityupper}\label{j6:th:upper}
+\begin{theorem}\label{thm:densityupper}
 For $F\in\Sel$ of degree $d$ we put $d_*=\max(3,d)$. For each fixed $1/2\le\sigma\le1$ and each $\eps>0$,
 \[
    N_F(\sigma,T)\ll_{F,\sigma,\eps} T^{\min(1,d_*(1-\sigma))+\eps}.
@@ -2266,16 +2235,16 @@ For $F\in\Sel$ of degree $d$ we put $d_*=\max(3,d)$. For each fixed $1/2\le\sigm
 
 The proof of \Cref{thm:densityupper} detects zeros with a short mollifier~\cite{Car21}. We need a large values estimate for Dirichlet polynomials and a weighted mean-square bound for the coefficients $\mu_F(n)$ of $1/F(s)=\sum_n\mu_F(n)n^{-s}$.
 
-\begin{lemma}\label{j6:lem:large}
-Let $C>1$ be fixed, $D_0(t)=\sum_{N<n\le CN}c_nn^{-it}$ and $A=\sum_n|c_n|^2$. If $\mathcal J$ is a $1$-separated set of points in an interval of length $O(T)$ with $|D_0|\ge V>0$ on $\mathcal J$, then
+\begin{lemma}[Huxley's large values estimate]\label{j6:lem:large}
+Let $N,T\ge3$, let $C>1$ be fixed and put $D_0(t)=\sum_{N<n\le CN}c_nn^{-it}$ and $A=\sum_{N<n\le CN}|c_n|^2$. If $\mathcal J$ is a $1$-separated set of points in an interval of length $O(T)$ with $|D_0|\ge V>0$ on $\mathcal J$, then
 \[
- |\mathcal J|\ll_C\log(2T)\Big(\frac{AN}{V^2}+\frac{TA^3N}{V^6}\Big),
+ |\mathcal J|\ll_C\log^6(2T)\Big(\frac{AN}{V^2}+\frac{TA^3N}{V^6}\Big),
 \]
 and the measure of $\{t:|D_0(t)|\ge V\}$ in this interval satisfies the same bound.
 \end{lemma}
 
 \begin{proof}
-By the Kusmin--Landau inequality for $1<|h|\le cN$ and van der Corput's second derivative estimate~\cite{Tit} for $|h|>cN$, $|\sum_{N<n\le CN}n^{ih}|\ll_CN/(1+|h|)+\sqrt{|h|}$. If $J$ points of $\mathcal J$ lie in an interval of length $H\ge1$, the Gram matrix of their vectors $(n^{-it})_n$ has row sums $O_C(N\log(2T)+J\sqrt H)$, so that $JV^2\le\sum_t|D_0(t)|^2\ll_CA(N\log(2T)+J\sqrt H)$. With $H=c'V^4/A^2$ the second term is absorbed, and if $H\ge1$ we add over $O(1+T/H)$ intervals; if $H<1$ the trivial bound $O(T)$ is smaller than the claim. The measure bound follows by covering with intervals of radius one about a maximal $1$-separated subset.
+A translation of the time interval changes only the phases of the coefficients. At each point of $\mathcal J$ one of the $O_C(1)$ dyadic blocks has modulus $\gg_C V$. On each block Huxley's estimate in the form of Matom\"aki and Radziwi{\l}{\l}~\cite[Lemma~4.2]{MR} applies with $a_n=nc_n$ and threshold parameter $\asymp_C 1/V$. The measure bound follows by covering the large values set by intervals of radius one about a maximal $1$-separated subset.
 \end{proof}
 
 \begin{lemma}\label{j6:lem:musq}
@@ -2287,16 +2256,15 @@ and the same holds for $|a_F|$ and for finite Dirichlet convolutions of such seq
 \end{lemma}
 
 \begin{proof}
-For $c_0<\theta'<1/2$, Cauchy's estimate on $|z|=p^{-\theta'}$ for $\exp(-\sum_jb_F(p^j)z^j)$, which is bounded there uniformly in $p$, gives $|\mu_F(p^j)|\ll p^{j\theta'}$. This makes the terms in the Euler product of \eqref{j6:eq:musq} summable over $p$ and all sufficiently large $j$. For each remaining $j$, the recurrence $\mu_F(p^j)=-\sum_{k=1}^j a_F(p^k)\mu_F(p^{j-k})$ and the Ramanujan bound give $\mu_F(p^j)\ll_{j,\eta}p^{j\eta/4}$. For finite convolutions Cauchy--Schwarz introduces only a divisor function, which we absorb by using the bounds with $\eta/2$.
+Kaczorowski and Perelli~\cite[pp.~5--6 and 8 of the preprint]{KPconv} give an integer $q=q(F,\eta)$ such that $\mu_F(n)\ll_{F,\eta}n^{\eta/4}$ when $(n,q)=1$. The inverse Euler factors at the primes dividing $q$ have absolutely convergent series at $1/2$. Their coefficients, weighted by $n^{-1/2}$, are therefore square summable. Multiplication gives \eqref{j6:eq:musq}. For $a_F$ the Ramanujan bound suffices. For a finite convolution, Cauchy--Schwarz introduces only a divisor function, absorbed by using the bounds with $\eta/2$.
 \end{proof}
 
 \begin{proof}[Proof of \Cref{thm:densityupper}]
-We may assume $d_*(1-\sigma)<1$, the other case being \eqref{eq:rvm}. Fix $1-1/d_*<u<\sigma$, put $a=1-u<1/3$, and let $X=T^b$ and $Y=T^{d_*/2}$ with a small $b>0$. Let $V_0$ be smooth on $[0,\infty)$, equal to one on $[0,1]$ and to zero on $[2,\infty)$; its Mellin transform is rapidly decreasing in bounded vertical strips away from its only pole, which is simple at $0$ with residue one. Let
+By \eqref{eq:rvm} we may assume $d_*(1-\sigma)<1$. We take $1-1/d_*<u<\sigma$, $a=1-u<1/3$, $X=T^b$ and $Y=T^{d_*/2}$ with a small $b>0$. For a smooth cutoff $V_0$ on $[0,\infty)$ equal to one on $[0,1]$ and to zero on $[2,\infty)$, the Mellin transform decreases rapidly in bounded vertical strips away from its only pole, a simple pole at zero of residue one. We put
 \[
  M(s)=\sum_{n\le X}\mu_F(n)n^{-s},\qquad A_Y(s)=\sum_na_F(n)V_0(n/Y)n^{-s},
 \]
-and $R=FM-1=(F-A_Y)M+(A_YM-1)$,
-and consider $s=v+it$ with $u\le v\le2$, $T/2\le t\le4T$. Note that $|M(s)|\ll X$ by \Cref{j6:lem:musq}.
+and $R=FM-1=(F-A_Y)M+(A_YM-1)$. For $s=v+it$ in the rectangle $u\le v\le2$, $T/2\le t\le4T$, we have $|M(s)|\ll X$ by \Cref{j6:lem:musq}.
 
 \emph{The first term.} Shifting the Mellin integral of $A_Y$ to $\Real(s+z)=1/2$ picks up $F(s)$ and, possibly, a negligible residue at $s+z=1$. By Minkowski's inequality and \Cref{lem:rd-moments} on the critical line,
 \begin{equation}\label{j6:eq:errorU}
@@ -2304,13 +2272,15 @@ and consider $s=v+it$ with $u\le v\le2$, $T/2\le t\le4T$. Note that $|M(s)|\ll X
 \end{equation}
 so that $\int|(F-A_Y)M|^2\dd t\ll T^{d_*a+2b+\eta}$.
 
-\emph{The second term.} The Dirichlet series $A_YM-1$ is supported on $X<n\le2XY$. Let $B_P$ be its part on $P<n\le2P$, and $k$ the least integer with $N=P^k\ge\sqrt T$; then $k\ll_b1$ and $N\le2XY$. The polynomial $N^vB_P(v+it)^k$ is supported on $N<n\le2^kN$ and, by \Cref{j6:lem:musq}, its coefficients have square sum $O_\eta(NT^\eta)$. Applying \Cref{j6:lem:large} with $V=N^vT^{-2k\eta}$, the set where $|B_P|>T^{-2\eta}$ has measure
+\emph{The second term.} The Dirichlet series $A_YM-1$ is supported on $X<n\le2XY$. For its part $B_P$ on a dyadic block $P<n\le2P$ we take the least positive integer $k$ with $N=P^k\ge\sqrt T$. Thus $k\ll_b1$ and $N\le2XY$. The polynomial $N^vB_P(v+it)^k$ is supported on $N<n\le2^kN$ and, by \Cref{j6:lem:musq}, its coefficients have square sum $O_\eta(NT^\eta)$. Applying \Cref{j6:lem:large} with $V=N^vT^{-2k\eta}$ and absorbing $\log^6(2T)$ into $T^{O_b(\eta)}$ gives
 \[
- \ll T^{O_b(\eta)}\big(N^{2a}+TN^{6a-2}\big)\ll T^{O_b(\eta)}\big(T^{d_*a+2b}+T^{3a}\big)\le T^{d_*a+2b+O_b(\eta)},
+ \operatorname{meas}\{t\in[T/2,4T]:|B_P(v+it)|>T^{-2\eta}\}
+ \ll T^{O_b(\eta)}\big(N^{2a}+TN^{6a-2}\big)
+ \ll T^{d_*a+2b+O_b(\eta)},
 \]
-using $N\le2XY$, then $6a<2$ and $N\ge\sqrt T$, and finally $d_*\ge3$.
+since $N^{2a}\le(2XY)^{2a}\ll T^{d_*a+2b}$ and, as $6a<2$ and $N\ge\sqrt T$, we have $TN^{6a-2}\le T^{3a}\le T^{d_*a}$.
 
-\emph{Counting zeros.} As there are $O_b(\log T)$ blocks, the set $\{u\le\Real s\le2,\ T/2\le\Imag s\le4T,\ |R(s)|>T^{-\eta}\}$ has area $\ll T^{d_*a+2b+O_b(\eta)}$. For a zero $\rho$ counted by $N_F(\sigma,T)$, the function $\log(1+T^\eta|R|)$ is subharmonic, at least $\eta\log T$ at $\rho$ because $R(\rho)=-1$, $O(\log T)$ near $\rho$, and at most $\log2$ off this set; so the set covers a fixed proportion of the disc of radius $(\sigma-u)/2$ about $\rho$. These discs overlap at most $O_F(\log T)$ times by \eqref{eq:rvm}. Therefore $N_F(\sigma,T)\ll T^{d_*(1-u)+2b+O_b(\eta)}$, and letting $u\to\sigma$, $b\to0$ and $\eta\to0$ proves the theorem, for $\sigma=1$ as well.
+\emph{Counting zeros.} As there are $O_b(\log T)$ blocks, the set $\{u\le\Real s\le2,\ T/2\le\Imag s\le4T,\ |R(s)|>T^{-\eta}\}$ has area $\ll T^{d_*a+2b+O_b(\eta)}$. At each zero $\rho$ counted by $N_F(\sigma,T)$ we have $R(\rho)=-1$, so the subharmonic function $\log(1+T^\eta|R|)$ is at least $\eta\log T$ there. It is $O(\log T)$ on the disc of radius $(\sigma-u)/2$ about $\rho$ and at most $\log2$ outside the large values set. By the sub-mean inequality this set covers a fixed proportion of each disc. These discs overlap at most $O_F(\log T)$ times by \eqref{eq:rvm}. Therefore $N_F(\sigma,T)\ll T^{d_*(1-u)+2b+O_b(\eta)}$, and letting $u\to\sigma$, $b\to0$ and $\eta\to0$ proves the theorem, for $\sigma=1$ as well.
 \end{proof}
 
 \subsection{A primitive function of real degree}\label{sec:radialsetting}
@@ -2406,12 +2376,11 @@ and for a compactly supported finite measure we put $\widehat\nu(t)=\int j(r(n)t
           |b_\pm^{(l)}(z)|\ll_{d,l}z^{-\alpha-l}\qquad(z\ge1),\label{j6:eq:symbol}\\
  \Th_{\widehat\nu}&=\cR\Th_\nu.\label{j4:eq:reflection}
 \end{align}
-For \eqref{j4:eq:bessel} and \eqref{j6:eq:symbol}, separate the two endpoints of the integral by a smooth partition. After removal of $e^{\mp2\pi iz}$, the $l$th derivative is an oscillatory integral whose amplitude at distance $v$ from that endpoint is $v^{\alpha-1+l}$ times a smooth function vanishing near the opposite endpoint. Integrating absolutely on $v\le1/z$ and by parts an integer number $k>\alpha+l$ of times on the remainder bounds the integral and the boundary terms by $O(z^{-\alpha-l})$. For \eqref{j4:eq:reflection} the beta integral gives
+Indeed, Poisson's integral~\cite[10.9.4]{DLMF} gives $j(z)=\Gamma(D)(\pi z)^{1-D}J_{D-1}(2\pi z)$ for $z>0$. The two Hankel functions in $2J_{D-1}=H^{(1)}_{D-1}+H^{(2)}_{D-1}$ give the two terms of \eqref{j6:eq:symbol}. After removal of the exponentials, the amplitudes are holomorphic and $O_d(|z|^{-\alpha})$ in a fixed sector about the positive real axis for $|z|\ge1$~\cite[10.17.5--10.17.6]{DLMF}. Cauchy's estimates on circles of radius proportional to $z$ give the derivative bounds, and evenness and regularity at zero give \eqref{j4:eq:bessel}. Finally Weber's integral~\cite[10.22.51]{DLMF} with $\nu=D-1$, $b=2\pi r$ and $p^2=\pi y$ gives
 \[
-     j(z)=\sum_{m\ge0}
-         \frac{\Gamma(D)(-\pi^2 z^2)^m}{m!\,\Gamma(D+m)} .
+ \int_0^\infty j(rt)e^{-\pi yt^2}\dd\Omega(t)=y^{-D}e^{-\pi r^2/y}.
 \]
-At $z=rt$ we integrate against $e^{-\pi y t^2}\dd\Omega(t)$. The absolute series after integration sums to $y^{-D}\exp(\pi r^2/y)$, and the signed series gives $y^{-D}\exp(-\pi r^2/y)$. This proves the identity for a point mass, and then by integration for finite measures.
+Integration against $\nu$ gives \eqref{j4:eq:reflection}.
 
 \subsection{A partition into intervals with enough primes}\label{j4:sec:prime}
 
@@ -2452,23 +2421,19 @@ In an ordinary interval $I$ of length $Y\asymp P^{1-u}$ we put
 \]
 The radii are comparable to $B$, their diameter is $O(\varrho)$, and the radii from different $J_r(I)$ have separation $\gg\varrho$. In the initial interval the last two estimates hold with $\varrho=(\Pstar/Q)^{1/d}$, and the radii in the $J_r(I)$ are comparable to this $\varrho$.
 
-We move a point mass at $n\in I$ to primes in $\bigcup_r J_r(I)$ by the least squares interpolation of \Cref{sec:characters}. If $a_I<b_I$ are the endpoints of $I$, put
+To move a point mass at $n\in I$ to primes while preserving the first $k$ radial moments, we use \eqref{eq:ls} with $J=k$ and nodes the primes in $\bigcup_r J_r(I)$. We set the weights at all other primes equal to zero. For endpoints $a_I<b_I$ the coordinate and the resulting measure are
 \[
  t_x=\frac{x^{1/d}-a_I^{1/d}}{b_I^{1/d}-a_I^{1/d}},\qquad
- v_x=(1,t_x,\ldots,t_x^{k-1})^\top .
+ \Dr\delta_n=\sum_{p\in\mathcal P_I} \omega_p(n)\delta_p .
 \]
-With sums over these primes, define
-\[
- \mathsf M_I=\sum_pv_pv_p^\top,\qquad A_p(n)=v_p^\top\mathsf M_I^{-1}v_n\quad(n\in I),\qquad \Dr\delta_n=\sum_pA_p(n)\delta_p,
-\]
-so that $\sum_pA_p(n)P_1(p^{1/d})=P_1(n^{1/d})$ for every polynomial $P_1$ of degree $<k$. One prime from each $J_r(I)$ gives a matrix with rows $v_p^\top$ whose inverse is uniformly bounded by the separation in the $t$ coordinate. There are $\gg Y/\log P$ disjoint such choices, so $\mathsf M_I\gg(Y/\log P)I_k$. With the upper bound $O(Y/\log P)$ for the number of primes in $I$ this gives
+One prime from each $J_r(I)$ gives a matrix with rows $\mathbf v(t_p)^{\mathsf T}$ whose inverse is uniformly bounded by the separation in the $t$ coordinate. There are $\gg Y/\log P$ disjoint such choices, so $B_I\gg(Y/\log P)I_k$. With the upper bound $O(Y/\log P)$ for the number of primes in $I$ this gives
 \begin{equation}\label{j6:eq:grid}
- A_p(n)\ne0\ \Longrightarrow\ p,n\in I\ \text{for the same }I,
- \qquad \sum_p |A_p(n)|\ll1,\quad |A_p(n)|\ll(\log P)/Y ,
+ \omega_p(n)\ne0\ \Longrightarrow\ p,n\in I\ \text{for the same }I,
+ \qquad \sum_p |\omega_p(n)|\ll1,\quad |\omega_p(n)|\ll(\log P)/Y ,
 \end{equation}
 with $P=Y=\Pstar$ in the initial interval. In particular $p>\Pstar/2$.
 
-We identify a real sequence $\bb=(b_p)$ with the measure $\sum_pb_p\delta_p$ and extend $\Dr$ linearly to measures. On each interval $I$, for every polynomial $P_1$ of degree $<k$,
+We identify a real sequence $\bb=(b_p)$ with the measure $\sum_pb_p\delta_p$ and extend $\Dr$ linearly to measures. Since $t_n$ is affine in $n^{1/d}$, \eqref{eq:ls} gives on each $I$, for every polynomial $P_1$ of degree $<k$,
 \begin{equation}\label{j4:eq:exact}
     \int_I P_1(n^{1/d})\dd(\Dr\nu)(n)
      =\int_I P_1(n^{1/d})\dd\nu(n).
@@ -2491,7 +2456,7 @@ and define
 \]
 by forming $\nu-\Dr\nu$ on each interval before transforming and summing. The transforms of the two measures separately need not converge.
 
-\begin{lemma}\label{j4:lem:transform}\label{j6:lem:radbound}
+\begin{lemma}\label{j4:lem:transform}
 For some $\beta>0$ and all sufficiently small fixed $\xi,\eta>0$, the interval sums converge absolutely in $\cF$, and
 \[
        \nx{\cT G}\ll Q^{-\beta}|G|_\eta,\qquad
@@ -2555,13 +2520,7 @@ and $\nu$ is symmetric. The function $F(s)=\sum_na(n)n^{-s}$ belongs to $\Sel$, 
 \end{lemma}
 
 \begin{proof}
-The identity for $\nu$ follows from \eqref{j4:eq:b}. \Cref{j4:lem:transform} and \eqref{j4:eq:reflection} give $\Th_f=\cR\Th_{\mathcal E}$ by \eqref{j4:eq:f}. Since $G$ is symmetric and $\cR^2=I$, so is $\nu$. The coefficients satisfy $|a(n)|\le1$. For $\Real s>1$ the coefficients of $\log F$ at $p^j$ are $b_p^j/j$, which gives the Euler axiom with exponent zero, and since $\sum_p|b_p|/p<\infty$ the product and the Dirichlet series converge absolutely on $\Real s\ge1$ and the product is nonzero there. For $\Real s>1$ termwise Mellin integration gives
-\[
-    (Q\pi^{-D})^s\Gamma(Ds)F(s)
-       =\int_0^\infty y^{Ds}\Th_\nu(y)\frac{\dd y}{y}
-       =J_s(\nu) .
-\]
-At infinity $\Th_\nu(y)\ll_Qe^{-c_Qy}$ for some $c_Q>0$, so the split integral is entire and satisfies the two symmetries in \eqref{j4:eq:family}. Its maximum on $|s|\le B$ is at most $\exp(O_Q((B+1)\log(B+2)))$ by the gamma integral, and division by the completing factor gives an entire function of finite order, since $1/\Gamma$ is entire of order one.
+The identity for $\nu$ follows from \eqref{j4:eq:b}. \Cref{j4:lem:transform} and \eqref{j4:eq:reflection} give $\Th_f=\cR\Th_{\mathcal E}$ by \eqref{j4:eq:f}. Since $G$ is symmetric and $\cR^2=I$, so is $\nu$. The coefficients satisfy $|a(n)|\le1$. For $\Real s>1$ the coefficients of $\log F$ at $p^j$ are $b_p^j/j$, which gives the Euler axiom with exponent zero, and since $\sum_p|b_p|/p<\infty$ the product and the Dirichlet series converge absolutely on $\Real s\ge1$ and the product is nonzero there. The Bochner--Chandrasekharan--Narasimhan modular relation~\cite[Theorem~1.1]{BDGZ}, with $\lambda_n=\mu_n=(n/Q)^{1/D}/2$, $\delta=D$, $x=2\pi y$ and Mellin variable $Ds$, identifies the symmetry of $\nu$ with \eqref{j4:eq:family}. There is no polar term. The completed function is $J_s(\nu)$, since the split Mellin integral agrees with $(Q\pi^{-D})^s\Gamma(Ds)F(s)$ for $\Real s>1$. The decay $\Th_\nu(y)\ll_Q e^{-c_Qy}$ at infinity bounds this entire integral by $\exp(O_Q((B+1)\log(B+2)))$ on $|s|\le B$. Division by the completing factor preserves finite order.
 \end{proof}
 
 To separate the contribution of $G$ from the interpolation error, write
@@ -2817,22 +2776,15 @@ fixed,
 \end{lemma}
 
 \begin{proof}
-Choose $0<\gamma_1<\min(1/4,\eta/4)$ so small that
-$\vartheta(\gamma_1/(1-\gamma_1))^{1-\vartheta}\le1/4$. Complete multiplicativity gives
+With $A=\log(2P)$ and $\lambda=c_W A^{\vartheta-1}$, the completely multiplicative function determined by
 \[
- w(n)=\exp\left(-c_W\sum_{p^j\parallel n}j(\log p)^\vartheta\right).
+ f(p)=
+ \begin{cases}
+ W(p)p^\lambda,&p\le2P,\\
+ 0,&p>2P
+ \end{cases}
 \]
-If every prime factor is $<n^{1-\gamma_1}$, the sum in the exponent is at least
-$(1-\gamma_1)^{\vartheta-1}(\log n)^\vartheta$, since $\sum_{p^j\parallel n}j\log p=\log n$. As $(1-\gamma_1)^{\vartheta-1}>1$, this gives $w(n)\ll W(P)/\log P$.
-
-Otherwise $n=mp$ with $p\ge n^{1-\gamma_1}$ prime and $m\le(2P)^{\gamma_1}$. By concavity,
-\[
- (\log n)^\vartheta-(\log p)^\vartheta
- \le\vartheta(\gamma_1/(1-\gamma_1))^{1-\vartheta}(\log m)^\vartheta .
-\]
-Since $w(m)\le W(m)$, we obtain
-$w(n)\le W(P)W(m)^{3/4}$.
-For each $m$ the possible primes lie in an interval of length $Y/m\gg P^{\eta/2}$. The Brun--Titchmarsh inequality~\cite{MV73} bounds their number by $O_\eta(Y/(m\log P))$. Summing over $m$ gives \eqref{j4:eq:weight} since $\sum_{m\ge1}W(m)^{3/4}/m$ converges.
+takes values in $[0,1]$. For $p\le\sqrt{2P}$ we have $f(p)\le\exp(-c_W(1-2^{\vartheta-1})(\log p)^\vartheta)$, and the remaining primes up to $2P$ have bounded reciprocal sum. Hence \eqref{eq:shiu} gives \eqref{j4:eq:weight}, since $w(n)=n^{-\lambda}f(n)$ on $I$ and $P^{-\lambda}\asymp W(P)$.
 \end{proof}
 
 \begin{lemma}\label{j4:lem:primebound}
@@ -2845,7 +2797,7 @@ The first bound with $\nx f$ replaced by one also holds for a density satisfying
 \end{lemma}
 
 \begin{proof}
-For composites we use \eqref{j4:eq:weight} with \(\eta=1-u_M>0\),
+For composites we use \Cref{j4:lem:weight} with \(\eta=1-u_M>0\),
 then the per-prime bound \(O((\log P)/Y)\) on a full interval.
 Here \(W(P)\asymp W(p)\) throughout \((P,2P]\).
 For a density the contribution of a scale \(P\), including the first
@@ -2977,27 +2929,17 @@ We take now \(P\le T\). Let \(\cJ_0\) be any set of \(R_0\) indices \(j\sim T\).
                           \qquad(P\le T).
 \end{equation}
 
-We give the Gram matrix argument, in the spirit of the
-Hal\'asz--Montgomery inequality \cite{Mon71}.
-We take a maximizing point
-\(s_j=x_j+it_j\) in each \(\cK_j\). Extract the scalar \(P^{-s_j}\)
-from the evaluation of \eqref{j4:eq:expand}. In the remaining
-polynomial we insert a real smooth weight \(w_1(n/P)\) equal to
-one on \([1,2]\) and supported in \((1/2,3)\). We put
-\(W_{jk}(z)=\int_0^\infty w_1(y)^2 y^{z-x_j-x_k}\dd y/y\) and \(v=t_k-t_j\).
-The entries of the Gram matrix of the evaluation vectors are
+For each \(j\in\cJ_0\) choose a maximizing point \(s_j=x_j+it_j\) in \(\cK_j\). We first estimate the operator \(D_T c=(\sum_{P<n\le2P}c_n(n/P)^{-it_j})_{j\in\cJ_0}\). By duality it suffices to bound the row sums in absolute value of the Gram matrix with entries
+\[
+ \sum_{n\ge1}w(n/P)(n/P)^{i(t_k-t_j)},\qquad
+ w(y)=y^{-1/2}(e^{-y/2}-e^{-y}),
+\]
+since \(w\) is positive and bounded below on \([1,2]\). For \(\log^2(5T)\le|t_k-t_j|\le5T\), Kerr's estimate~\cite[Lemma~30]{Ker} with \(N=P\) and \(\sigma=1/2\), together with the Lindel\"of bound for \(\zeta\) under the Riemann hypothesis~\cite{Alp,Tit}, gives \(O_\eps(P^{1/2}T^\eps)\). Each row has only \(O(\log^2(5T))\) closer ordinates, with entries \(O(P)\). The row sum bound gives
 \begin{equation}\label{j4:eq:gram}
- \sum_{n\ge1} w_1(n/P)^2(n/P)^{-x_j-x_k+iv}
-  =\frac1{2\pi i}\int_{(2)} W_{jk}(z)P^{z-iv}\zeta(z-iv)\dd z .
+ \|D_T\|_{\ell^2\to\ell^2}^2\ll_\eps T^\eps(P+R_0 P^{1/2}).
 \end{equation}
-We shift to \(\Real z=1/2+\eps/3\) for fixed \(0<\eps<1\).
-The pole gives \(O(P(1+|v|)^{-2})\) by rapid vertical decay of \(W_{jk}\).
-Here $|v|\ll T$, allowing either sign for each height. On the new line $\zeta(z-iv)\ll_\eps(2+|\Imag z-v|)^{\eps/3}$ by the Riemann hypothesis~\cite{Alp} and \cite[\S14.2]{Tit}. The rapid decay of $W_{jk}$ and $P\le T$ therefore bound the integral by $O_\eps(P^{1/2}T^\eps)$.
 
-For the continuous part of \eqref{j4:eq:expand} the Gram entries
-with Lebesgue measure are \(O(P(1+|v|)^{-2})\) by integration by parts.
-Since there are \(O(1)\) points in any unit height interval, each
-evaluation operator has squared norm \(O_\eps(P+R_0P^{1/2}T^\eps)\).
+After extraction of \(P^{-s_j}\) in \eqref{j4:eq:expand}, the extra factor \((n/P)^{-x_j}\) costs at most a constant in \eqref{j4:eq:gram}. Indeed, the expansion in powers of \(-x_j\log(n/P)\) multiplies the norm by at most \(\sum_{l\ge0}(\log 2)^l/l!=2\). For the continuous part, inserting a smooth cutoff equal to one on \([1,2]\) and supported in \((1/2,3)\) gives Gram entries \(O(P(1+|t_j-t_k|)^{-2})\) by integration by parts, hence squared norm \(O(P)\).
 The squared coefficient norms are \(O(Q^{-2e}P\log^2 P)\) for
 counting or Lebesgue measure. Finally
 \[
@@ -3140,34 +3082,22 @@ This proves the assertion on vertical lines. Integrating the sub-mean inequality
 
 \subsection{The local comparison}
 
-We choose \(t\) uniformly on \([T,2T]\) and put
+Choose \(t\) uniformly on \([T,2T]\) and put
 \[
  B_t=H(s_t),\qquad
  W_t=\frac{S M(s_t)}{|S M(s_t)|},\qquad
  \mu_t=\log|S M(s_t)|.
 \]
-Then \((B_t,W_t)\) converges in distribution to
-\((B_F,W_\infty)\), where \(B_F=\prod_p(1-a(p)\zeta_pp^{-\scrit})^{-1}\) with independent uniform phases \(\zeta_p\) on the unit circle, and \(W_\infty\) is an independent
-uniform phase. The linear terms in the logarithm of the random Euler product converge almost surely by independence, mean zero and square summability. The higher terms converge absolutely.
-Thus \(B_F\) is finite and nonzero almost surely.
-We extend the random prime phases completely multiplicatively to
-all integers. Orthogonality shows that the random Dirichlet
-polynomials converge in mean square, and gives the same limit
-for the products over the first primes by expanding them and
-using \(\sum_n|a(n)|^2 n^{-2\scrit}<\infty\).
+We shall use the joint limit
+\begin{equation}\label{j4:eq:jointlaw}
+ (B_t,W_t)\ \xrightarrow{\ \mathrm{law}\ }\ (B_F,W_\infty),\qquad
+ B_F=\prod_p(1-a(p)\zeta_pp^{-\scrit})^{-1},
+\end{equation}
+where the \(\zeta_p\) and \(W_\infty\) are independent and uniform on the unit circle.
 
-For any fixed set of primes, the phases \(p^{-it}\) are jointly
-equidistributed with \(W_t\). For a Fourier character not using
-\(W_t\) this is rational independence of the logarithms of the
-primes. For one with a nonzero power of \(W_t\) the derivative
-of its phase has size \(\gg\log T\) by \eqref{j4:eq:derivative}
-and the second derivative is bounded by Lemma~\ref{j4:lem:omega}.
-Integration by parts gives the required vanishing average.
-The Weyl criterion and Lemma~\ref{j4:lem:mean} therefore prove
-the joint convergence, first for finite polynomials and then
-by mean-square approximation. By the derivative statement in
-that lemma, \(\sup_{|z|\le r/2}|H'(s_t+z)|\) is bounded
-in probability.
+Extend the phases \(\zeta_p\) completely multiplicatively to \(\zeta_n\). For \(1/2<\tau<\scrit\) the coefficients \(a(n)n^{-\tau}\) are completely multiplicative and square summable. The theorem of Hedenmalm, Lindqvist and Seip~\cite[Theorem~4.6]{HLS}, evaluated at \(\scrit-\tau\), gives almost sure convergence of \(\sum_n a(n)\zeta_n n^{-\scrit}\) to a nonzero limit. By the isometry of~\cite[\S2]{HLS}, the mean square errors for truncation by size and by prime factors are the sums of \(|a(n)|^2 n^{-2\scrit}\) over the omitted integers. Thus the random Euler product has the same limit in mean square.
+
+The prime phases \(p^{-it}\) for any finite set of primes converge jointly to the independent \(\zeta_p\)~\cite[Proposition~3.2.5]{Kow}. For a Fourier character involving a nonzero power of \(W_t\), the phase has first derivative of size \(\gg\log T\) and second derivative \(O(1/T)\) by \eqref{j4:eq:derivative}. Integration by parts gives a vanishing average. The Weyl criterion now gives joint convergence with \(W_t\) for each finite polynomial, and the mean square approximation in \Cref{j4:lem:mean} gives \eqref{j4:eq:jointlaw}. The same lemma shows that \(\sup_{|z|\le r/2}|H'(s_t+z)|\) is bounded in probability.
 
 Since \(D(1-\scrit)=1/2\), \eqref{j4:eq:Mexact} gives uniformly on \(T\le t\le 2T\)
 \begin{equation}\label{j4:eq:q0}
@@ -3304,7 +3234,7 @@ This follows from \Cref{cor:primitive} for the functions in \Cref{thm:density} a
 \pdfbookmark[1]{Open questions}{open-questions}
 \subsection*{Open questions}
 
-Conrey and Ghosh showed that $d_F\ge1$ unless $F=1$~\cite[Theorem~3.1]{CG}. Kaczorowski and Perelli classified the functions of degree one~\cite[Theorem~3 and its corollary]{KP99}, which are the shifts $L(s+i\theta,\chi)$ of Dirichlet $L$-functions, and showed that no function in $\Sel$ has degree strictly between one and two~\cite{KP11}. In degree one this gives Selberg's conjectures A and B. Our construction of the matrices in \Cref{thm:range} starts in degree five.
+\Cref{conj:diag,conj:mixed} hold in degree one~\cite[Corollary to Theorem~3]{KP99}. The construction in \Cref{thm:range} starts in degree five.
 
 \begin{question}
 Do \Cref{conj:diag,conj:mixed} hold in degree two, and for which $2\le d\le4$ does part~(ii) of \Cref{conj:mixed} hold for pairs of primitive functions of degree $d$?
@@ -3318,11 +3248,12 @@ Does \Cref{conj:ps} hold for $\GL_d$ over $\mathbb Q$ when $4\le d\le8$?
 \subsection*{AI Declaration}
 The construction and proof were discovered by OpenAI's GPT-6.3 Astra under the direction of the authors. The manuscript and the Lean formalization were written by Anthropic's Claude Opus~5.5. The authors take full responsibility for the content.
 
-\clearpage
+\Needspace{9\baselineskip}
 \begingroup
 \small
 \pdfbookmark[1]{References}{references}
-\begin{thebibliography}{Hum25}
+\begin{thebibliography}{BDGZ22}
+\setlength{\itemsep}{1.5pt plus 0.5pt minus 0.4pt}
 
 \bibitem[Alp26]{Alp}
 L.~Alp\"oge.
@@ -3333,6 +3264,11 @@ L.~Alp\"oge.
 L.~Alp\"oge et al.
 \newblock \emph{abc, Riemann, Vojta and related theorems, in Lean 4}.
 \newblock Simplified by L.~Sernau, 2026. \href{https://github.com/lsernau/abc-lean}{Lean source}, \texttt{src/Theorems/Bridge/CyclotomicZeta.lean}.
+
+\bibitem[BDGZ22]{BDGZ}
+B.~C. Berndt, A.~Dixit, R.~Gupta and A.~Zaharescu.
+\newblock \href{https://arxiv.org/pdf/2108.13991v1}{A class of identities associated with Dirichlet series satisfying Hecke's functional equation}.
+\newblock \href{https://doi.org/10.1090/proc/16002}{\emph{Proc. Amer. Math. Soc.}} \textbf{150} (2022), no.~11, 4785--4799.
 
 \bibitem[BH95]{BH}
 E.~Bombieri and D.~A. Hejhal.
@@ -3376,7 +3312,7 @@ J.~W. Cogdell.
 
 \bibitem[CPS94]{CPS94}
 J.~W. Cogdell and I.~I. Piatetski-Shapiro.
-\newblock \href{http://www.numdam.org/item/PMIHES_1994__79__157_0/}{Converse theorems for $\mathrm{GL}_n$}.
+\newblock \href{https://www.numdam.org/item/PMIHES_1994__79__157_0/}{Converse theorems for $\mathrm{GL}_n$}.
 \newblock \emph{Inst. Hautes \'Etudes Sci. Publ. Math.} \textbf{79} (1994), 157--214.
 
 \bibitem[CPS02]{CPS}
@@ -3384,10 +3320,40 @@ J.~W. Cogdell and I.~I. Piatetski-Shapiro.
 \newblock \href{https://arxiv.org/pdf/math/0304230}{Converse theorems, functoriality, and applications to number theory}.
 \newblock In \emph{Proceedings of the International Congress of Mathematicians}, Vol.~II, Beijing, 2002, 119--128.
 
+\bibitem[Cor19]{Cor19}
+A.~Corbett.
+\newblock \href{https://arxiv.org/pdf/1706.04988v3}{An explicit conductor formula for $\GL_n\times\GL_1$}.
+\newblock \emph{Rocky Mountain J. Math.} \textbf{49} (2019), no.~4, 1093--1110.
+
 \bibitem[Dav00]{Dav}
 H.~Davenport.
 \newblock \emph{Multiplicative Number Theory}, third edition, revised by H.~L.~Montgomery.
 \newblock Graduate Texts in Mathematics \textbf{74}, Springer, New York, 2000.
+
+\bibitem[DFMR13]{DFMR}
+C.~Delaunay, E.~Fricain, E.~Mosaki and O.~Robert.
+\newblock \href{https://arxiv.org/pdf/1101.1199v1}{Zero free regions for Dirichlet series}.
+\newblock \emph{Trans. Amer. Math. Soc.} \textbf{365} (2013), no.~6, 3227--3253.
+
+\bibitem[DLMF]{DLMF}
+F.~W.~J. Olver et al. (eds.).
+\newblock \href{https://dlmf.nist.gov/10}{\emph{NIST Digital Library of Mathematical Functions}, Chapter~10, Bessel functions}.
+\newblock National Institute of Standards and Technology.
+
+\bibitem[Dok04]{Dok}
+T.~Dokchitser.
+\newblock \href{https://arxiv.org/pdf/math/0207280v1}{Computing special values of motivic $L$-functions}.
+\newblock \emph{Experiment. Math.} \textbf{13} (2004), no.~2, 137--149.
+
+\bibitem[FT96]{FT}
+M.~Filaseta and O.~Trifonov.
+\newblock \href{https://doi.org/10.1112/plms/s3-73.2.241}{The distribution of fractional parts with applications to gap results in number theory}.
+\newblock \emph{Proc. London Math. Soc.} (3) \textbf{73} (1996), no.~2, 241--278.
+
+\bibitem[GMR17]{GMR}
+S.~R. Garcia, J.~Mashreghi and W.~T. Ross.
+\newblock \href{https://arxiv.org/pdf/1512.05444v2}{Finite Blaschke products: a survey}.
+\newblock In \emph{Harmonic Analysis, Function Theory, Operator Theory, and Their Applications}, Theta Ser. Adv. Math., Theta Foundation, 2017, 133--158.
 
 \bibitem[GZ24]{GZ}
 H.~Grobner and S.~{\v Z}unar.
@@ -3398,6 +3364,21 @@ H.~Grobner and S.~{\v Z}unar.
 G.~H. Hardy.
 \newblock Sur les z\'eros de la fonction $\zeta(s)$ de Riemann.
 \newblock \emph{C. R. Acad. Sci. Paris} \textbf{158} (1914), 1012--1014.
+
+\bibitem[HT25]{HT}
+G.~Harcos and J.~Thorner.
+\newblock \href{https://arxiv.org/pdf/2303.16889v6}{A new zero-free region for Rankin--Selberg $L$-functions}.
+\newblock \href{https://doi.org/10.1515/crelle-2025-0009}{\emph{J. Reine Angew. Math.}} \textbf{822} (2025), 179--201.
+
+\bibitem[HLS97]{HLS}
+H.~Hedenmalm, P.~Lindqvist and K.~Seip.
+\newblock \href{https://arxiv.org/pdf/math/9512211v1}{A Hilbert space of Dirichlet series and systems of dilated functions in $L^2(0,1)$}.
+\newblock \emph{Duke Math. J.} \textbf{86} (1997), no.~1, 1--37.
+
+\bibitem[Hum19]{Hum19}
+P.~Humphries.
+\newblock \href{https://arxiv.org/pdf/1502.06885v3}{Spectral multiplicity for Maa{\ss} newforms of non-squarefree level}.
+\newblock \emph{Int. Math. Res. Not. IMRN} (2019), no.~18, 5703--5743.
 
 \bibitem[Hum25]{Hum}
 P.~Humphries.
@@ -3424,6 +3405,11 @@ J.~Kaczorowski and A.~Perelli.
 \newblock \href{https://doi.org/10.2422/2036-2145.201301_003}{Twists, Euler products and a converse theorem for $L$-functions of degree~2}.
 \newblock \emph{Ann. Sc. Norm. Super. Pisa Cl. Sci. (5)} \textbf{14} (2015), no.~2, 441--480.
 
+\bibitem[KP17]{KPconv}
+J.~Kaczorowski and A.~Perelli.
+\newblock \href{https://arxiv.org/pdf/1506.07630v2}{Some remarks on the convergence of the Dirichlet series of $L$-functions and related questions}.
+\newblock \emph{Math. Z.} \textbf{285} (2017), 1345--1355.
+
 \bibitem[KP23a]{KPpolyI}
 J.~Kaczorowski and A.~Perelli.
 \newblock \href{https://arxiv.org/pdf/2303.02417}{Twists by Dirichlet characters and polynomial Euler products of $L$-functions}.
@@ -3438,6 +3424,26 @@ J.~Kaczorowski and A.~Perelli.
 J.~Kaczorowski, A.~Perelli and M.~Radziejewski.
 \newblock \href{https://doi.org/10.4064/aa220721-30-9}{Forbidden conductors of $L$-functions and continued fractions of particular form}.
 \newblock \emph{Acta Arith.} \textbf{210} (2023), 1--21.
+
+\bibitem[Ker19]{Ker}
+B.~Kerr.
+\newblock \href{https://arxiv.org/pdf/1909.12075v1}{Large values of Dirichlet polynomials and zero density estimates for the Riemann zeta function}.
+\newblock arXiv:1909.12075v1, 2019.
+
+\bibitem[Kow21]{Kow}
+E.~Kowalski.
+\newblock \emph{An Introduction to Probabilistic Number Theory}.
+\newblock Cambridge Studies in Advanced Mathematics \textbf{192}, Cambridge University Press, Cambridge, 2021.
+
+\bibitem[LRRY25]{LRRY}
+D.~Levin, J.~M. Ram\'on, J.~Ruiz-\'Alvarez and D.~F. Y\'a\~nez.
+\newblock \href{https://arxiv.org/pdf/2412.02304v1}{Data-dependent moving least squares}.
+\newblock \href{https://doi.org/10.1016/j.apnum.2025.05.002}{\emph{Appl. Numer. Math.}} \textbf{216} (2025), 56--75.
+
+\bibitem[LL12]{LL}
+A.~Lewko and M.~Lewko.
+\newblock \href{https://arxiv.org/pdf/1111.6190v2}{A variational Barban--Davenport--Halberstam theorem}.
+\newblock \emph{J. Number Theory} \textbf{132} (2012), no.~9, 2020--2045.
 
 \bibitem[Liu26]{Liu}
 B.~Liu.
@@ -3454,15 +3460,20 @@ J.~Liu, Y.~Wang and Y.~Ye.
 \newblock \href{https://doi.org/10.1007/s00229-005-0563-4}{A proof of Selberg's orthogonality for automorphic $L$-functions}.
 \newblock \emph{Manuscripta Math.} \textbf{118} (2005), no.~2, 135--149.
 
+\bibitem[MM26]{MM}
+T.~Mandal and S.~Mondal.
+\newblock \href{https://arxiv.org/pdf/2312.04505v2}{On the change of epsilon factors for symmetric square transfers under twisting and applications}.
+\newblock \emph{Monatsh. Math.} \textbf{209} (2026), no.~1, 105--132.
+
+\bibitem[MR20]{MR}
+K.~Matom\"aki and M.~Radziwi{\l}{\l}.
+\newblock \href{https://arxiv.org/pdf/2007.04290v1}{Multiplicative functions in short intervals II}.
+\newblock Preprint, arXiv:2007.04290v1, 2020.
+
 \bibitem[Mer74]{Mer}
 F.~Mertens.
 \newblock \href{https://doi.org/10.1515/crll.1874.78.46}{Ein Beitrag zur analytischen Zahlentheorie}.
 \newblock \emph{J. Reine Angew. Math.} \textbf{78} (1874), 46--62.
-
-\bibitem[Mon71]{Mon71}
-H.~L.~Montgomery.
-\newblock \emph{Topics in Multiplicative Number Theory}.
-\newblock Lecture Notes in Mathematics \textbf{227}, Springer, Berlin, 1971.
 
 \bibitem[Mur94]{Mur}
 M.~Ram Murty.
@@ -3479,10 +3490,10 @@ H.~L. Montgomery and R.~C. Vaughan.
 \newblock \href{https://doi.org/10.1112/jlms/s2-8.1.73}{Hilbert's inequality}.
 \newblock \emph{J. London Math. Soc.} (2) \textbf{8} (1974), 73--82.
 
-\bibitem[MW89]{MW}
-C.~M{\oe}glin and J.-L. Waldspurger.
-\newblock \href{https://www.numdam.org/item/ASENS_1989_4_22_4_605_0.pdf}{Le spectre r\'esiduel de $\GL(n)$}.
-\newblock \emph{Ann. Sci. \'Ecole Norm. Sup.} (4) \textbf{22} (1989), no.~4, 605--674.
+\bibitem[Nie72]{Nie}
+H.~Niederreiter.
+\newblock \href{https://www.numdam.org/item/CM_1972__25_1_93_0/}{On the existence of uniformly distributed sequences in compact spaces}.
+\newblock \emph{Compositio Math.} \textbf{25} (1972), no.~1, 93--99.
 
 \bibitem[O'D14]{OD}
 R.~O'Donnell.
@@ -3491,7 +3502,7 @@ R.~O'Donnell.
 
 \bibitem[Per04]{Per2}
 A.~Perelli.
-\newblock A survey of the Selberg class of $L$-functions, part II.
+\newblock \href{https://www.rivmat.unipr.it/fulltext/2004-3s/pdf/04.pdf}{A survey of the Selberg class of $L$-functions, part II}.
 \newblock \emph{Riv. Mat. Univ. Parma} (7) \textbf{3*} (2004), 83--118.
 
 \bibitem[Per05]{Per1}
@@ -3504,15 +3515,15 @@ J.~Pintz.
 \newblock \href{https://arxiv.org/abs/2408.00617}{On the density hypothesis for the Selberg class}.
 \newblock arXiv:2408.00617, 2024.
 
+\bibitem[Pot40]{Pot}
+H.~S.~A. Potter.
+\newblock \href{https://doi.org/10.1112/plms/s2-46.1.467}{The mean values of certain Dirichlet series, I}.
+\newblock \emph{Proc. London Math. Soc.} (2) \textbf{46} (1940), 467--478.
+
 \bibitem[RS96]{RS}
 Z.~Rudnick and P.~Sarnak.
 \newblock Zeros of principal $L$-functions and random matrix theory.
 \newblock \emph{Duke Math. J.} \textbf{81} (1996), no.~2, 269--322.
-
-\bibitem[RW03]{RW03}
-D.~Ramakrishnan and S.~Wang.
-\newblock \href{https://doi.org/10.1023/A:1021761421232}{On the exceptional zeros of Rankin--Selberg $L$-functions}.
-\newblock \emph{Compos. Math.} \textbf{135} (2003), 211--244.
 
 \bibitem[Sel42]{Sel42}
 A.~Selberg.
@@ -3529,10 +3540,25 @@ A.~Selberg.
 \newblock Old and new conjectures and results about a class of Dirichlet series.
 \newblock In \emph{Proceedings of the Amalfi Conference on Analytic Number Theory} (Maiori, 1989), Universit\`a di Salerno, Salerno, 1992, 367--385; \emph{Collected Papers}, Vol.~II, Springer, Berlin, 1991, 47--63.
 
+\bibitem[Smi26]{Smi}
+K.~Smith.
+\newblock \href{https://arxiv.org/pdf/2612.06113v1}{On Gabriel's convexity theorem and zeros in the extended Selberg class}.
+\newblock arXiv:2612.06113v1, 2026.
+
+\bibitem[Sou09]{Sou09}
+K.~Soundararajan.
+\newblock \href{https://arxiv.org/pdf/math/0612106v2}{Moments of the Riemann zeta-function}.
+\newblock \emph{Ann. of Math.} (2) \textbf{170} (2009), no.~2, 981--993.
+
 \bibitem[Sou26]{Sou}
 A.~Sourmelidis.
 \newblock \href{https://arxiv.org/abs/2605.03665}{Joint extreme values of $L$-functions on and off the critical line}.
-\newblock arXiv:2605.03665, 2026.
+\newblock Preprint, arXiv:2605.03665, 2026.
+
+\bibitem[Sri02]{Sri}
+K.~Srinivas.
+\newblock \href{https://doi.org/10.4064/aa103-3-1}{Distinct zeros of functions in the Selberg class}.
+\newblock \emph{Acta Arith.} \textbf{103} (2002), no.~3, 201--207.
 
 \bibitem[T\'af25]{Taf25}
 C.~T\'afula.
